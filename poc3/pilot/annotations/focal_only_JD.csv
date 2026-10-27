@@ -1,0 +1,33 @@
+item_id,label,answer,note
+F01,criticism,yes,
+F01,defensiveness,no,
+F01,validation,no,
+F01,repair_attempt,no,
+F02,criticism,no,
+F02,defensiveness,needs_context,It typically is defensiveness but could be otherwise. 80% certain.
+F02,validation,no,
+F02,repair_attempt,no,
+F03,criticism,no,
+F03,defensiveness,needs_context,Either is likely.
+F03,validation,no,
+F03,repair_attempt,needs_context,Either is likely.
+F04,criticism,yes,
+F04,defensiveness,no,
+F04,validation,no,
+F04,repair_attempt,no,
+F05,criticism,yes,
+F05,defensiveness,no,
+F05,validation,no,
+F05,repair_attempt,no,
+F06,criticism,no,
+F06,defensiveness,no,
+F06,validation,needs_context,75% likely validation.
+F06,repair_attempt,yes,
+F07,criticism,no,
+F07,defensiveness,no,
+F07,validation,no,
+F07,repair_attempt,yes,
+F08,criticism,no,
+F08,defensiveness,no,
+F08,validation,no,
+F08,repair_attempt,yes,Apology + request = repair attempt.

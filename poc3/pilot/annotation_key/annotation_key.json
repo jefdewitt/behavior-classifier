@@ -1,0 +1,210 @@
+{
+  "note": "DO NOT SHARE WITH ANNOTATORS. Maps blind item IDs to pilot sets and proposed gold.",
+  "source": "poc3/pilot/poc3_pilot_sets.json",
+  "source_version": "0.2.0-draft",
+  "source_sha256": "9cc266fc64bd3ce0e609bbd5c990c2e6c7614c61203cc192a232ea3e6476126f",
+  "ontology_version": "1.0.0",
+  "ontology_sha256": "b3131b6114e969797e47680791d57e736fd39879eda5313ec6b52031e5ca5eea",
+  "shuffle_seed": 20261011,
+  "focal_only": {
+    "F01": {
+      "set_id": "P02",
+      "set_type": "contrast",
+      "construct": "criticism",
+      "focal_utterance": "That's just how you are."
+    },
+    "F02": {
+      "set_id": "P06",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "focal_utterance": "Sure, whatever you want."
+    },
+    "F03": {
+      "set_id": "P01",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "focal_utterance": "I was going to do it after dinner."
+    },
+    "F04": {
+      "set_id": "P05",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "focal_utterance": "You always do this."
+    },
+    "F05": {
+      "set_id": "P07",
+      "set_type": "control",
+      "construct": "criticism",
+      "focal_utterance": "You never think about anyone but yourself."
+    },
+    "F06": {
+      "set_id": "P04",
+      "set_type": "contrast",
+      "construct": "validation",
+      "focal_utterance": "That makes sense."
+    },
+    "F07": {
+      "set_id": "P03",
+      "set_type": "contrast",
+      "construct": "repair_attempt",
+      "focal_utterance": "Can we slow down?"
+    },
+    "F08": {
+      "set_id": "P08",
+      "set_type": "control",
+      "construct": "repair_attempt",
+      "focal_utterance": "I'm sorry I raised my voice. Can we start again?"
+    }
+  },
+  "full_context": {
+    "C01": {
+      "set_id": "P08",
+      "variant_id": "P08-v1",
+      "set_type": "control",
+      "construct": "repair_attempt",
+      "proposed_gold": [
+        "repair_attempt"
+      ],
+      "gold_status": "proposed"
+    },
+    "C02": {
+      "set_id": "P06",
+      "variant_id": "P06-v1",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [],
+      "gold_status": "proposed"
+    },
+    "C03": {
+      "set_id": "P05",
+      "variant_id": "P05-v2",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [
+        "criticism",
+        "defensiveness"
+      ],
+      "gold_status": "proposed"
+    },
+    "C04": {
+      "set_id": "P06",
+      "variant_id": "P06-v2",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [],
+      "gold_status": "contested"
+    },
+    "C05": {
+      "set_id": "P07",
+      "variant_id": "P07-v1",
+      "set_type": "control",
+      "construct": "criticism",
+      "proposed_gold": [
+        "criticism"
+      ],
+      "gold_status": "proposed"
+    },
+    "C06": {
+      "set_id": "P01",
+      "variant_id": "P01-v1",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [],
+      "gold_status": "proposed"
+    },
+    "C07": {
+      "set_id": "P07",
+      "variant_id": "P07-v2",
+      "set_type": "control",
+      "construct": "criticism",
+      "proposed_gold": [
+        "criticism"
+      ],
+      "gold_status": "proposed"
+    },
+    "C08": {
+      "set_id": "P01",
+      "variant_id": "P01-v2",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [
+        "defensiveness"
+      ],
+      "gold_status": "needs_adjudication"
+    },
+    "C09": {
+      "set_id": "P03",
+      "variant_id": "P03-v2",
+      "set_type": "contrast",
+      "construct": "repair_attempt",
+      "proposed_gold": [],
+      "gold_status": "proposed"
+    },
+    "C10": {
+      "set_id": "P08",
+      "variant_id": "P08-v2",
+      "set_type": "control",
+      "construct": "repair_attempt",
+      "proposed_gold": [
+        "repair_attempt"
+      ],
+      "gold_status": "proposed"
+    },
+    "C11": {
+      "set_id": "P03",
+      "variant_id": "P03-v1",
+      "set_type": "contrast",
+      "construct": "repair_attempt",
+      "proposed_gold": [
+        "repair_attempt"
+      ],
+      "gold_status": "proposed"
+    },
+    "C12": {
+      "set_id": "P04",
+      "variant_id": "P04-v2",
+      "set_type": "contrast",
+      "construct": "validation",
+      "proposed_gold": [],
+      "gold_status": "proposed"
+    },
+    "C13": {
+      "set_id": "P05",
+      "variant_id": "P05-v1",
+      "set_type": "contrast",
+      "construct": "defensiveness",
+      "proposed_gold": [
+        "criticism"
+      ],
+      "gold_status": "proposed"
+    },
+    "C14": {
+      "set_id": "P02",
+      "variant_id": "P02-v2",
+      "set_type": "contrast",
+      "construct": "criticism",
+      "proposed_gold": [
+        "criticism"
+      ],
+      "gold_status": "proposed"
+    },
+    "C15": {
+      "set_id": "P04",
+      "variant_id": "P04-v1",
+      "set_type": "contrast",
+      "construct": "validation",
+      "proposed_gold": [
+        "validation"
+      ],
+      "gold_status": "proposed"
+    },
+    "C16": {
+      "set_id": "P02",
+      "variant_id": "P02-v1",
+      "set_type": "contrast",
+      "construct": "criticism",
+      "proposed_gold": [],
+      "gold_status": "proposed"
+    }
+  }
+}

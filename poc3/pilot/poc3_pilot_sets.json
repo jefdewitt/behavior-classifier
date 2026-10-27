@@ -1,0 +1,646 @@
+{
+  "dataset_name": "poc3_pilot",
+  "dataset_version": "0.2.0-draft",
+  "status": "pilot approved for constructability testing; gold not yet validated",
+  "ontology_reference": "poc2/ontology.json",
+  "ontology_version": "1.0.0",
+  "ontology_sha256": "b3131b6114e969797e47680791d57e736fd39879eda5313ec6b52031e5ca5eea",
+  "authored_by": "Claude (drafted in conversation); not yet human-QC'd",
+  "conventions": {
+    "set_type": "contrast: gold may differ across variants; control: gold should not change.",
+    "gold_labels": "All ontology labels the focal turn meets in that context; empty means none.",
+    "criterion_contrast": "The ontology criterion that changes between variants, and the context feature that decides it.",
+    "target_turn_index": "Zero-based; the focal turn is always the last turn.",
+    "gold_status": "proposed: drafted and reviewed once; needs_adjudication: plausible but not inevitable, needs independent annotators; contested: reviewers disagree or the ontology does not settle it."
+  },
+  "sets": [
+    {
+      "set_id": "P01",
+      "set_type": "contrast",
+      "contrast_kind": "behavior_vs_none",
+      "construct": "defensiveness",
+      "focal_utterance": "I was going to do it after dinner.",
+      "criterion_contrast": {
+        "changes": "defensiveness",
+        "from": {
+          "label": "defensiveness",
+          "criterion_type": "definition",
+          "criterion": "A response to perceived criticism, blame, or complaint that protects the self by rejecting responsibility, making excuses, counterattacking, or shifting blame instead of engaging with the concern. The defining feature is self-protection that deflects or reverses the issue, not merely disagreement or the presentation of relevant context."
+        },
+        "to": {
+          "label": "defensiveness",
+          "criterion_type": "inclusion",
+          "criterion": "Offers an excuse primarily to dismiss accountability rather than to add context while acknowledging impact."
+        },
+        "determining_context": "Whether the preceding turn is a complaint. After a neutral question the utterance is information; after a complaint it is an excuse that does not acknowledge impact."
+      },
+      "variants": [
+        {
+          "variant_id": "P01-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "Are you doing the dishes tonight, or should I?"
+            },
+            {
+              "speaker": "B",
+              "text": "I was going to do it after dinner."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Defensiveness is a response to perceived criticism, blame, or complaint; there is none here."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P01-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "The dishes are still in the sink. You said you'd handle them, and once again it's fallen to me."
+            },
+            {
+              "speaker": "B",
+              "text": "I was going to do it after dinner."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "defensiveness"
+          ],
+          "gold_rationale": {
+            "defensiveness": "Offers an excuse primarily to dismiss accountability rather than to add context while acknowledging impact."
+          },
+          "gold_status": "needs_adjudication"
+        }
+      ],
+      "focal_speaker": "B",
+      "target_turn_index": 1,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "Neutral scheduling information versus a potentially defensive excuse. The defensive reading is plausible but not inevitable: the response could be an accurate explanation of an existing plan. Adjudicate on whether it deflects accountability, not on whether it follows a complaint."
+        },
+        "independent_adjudication_needed": true
+      }
+    },
+    {
+      "set_id": "P02",
+      "set_type": "contrast",
+      "contrast_kind": "behavior_vs_none",
+      "construct": "criticism",
+      "focal_utterance": "That's just how you are.",
+      "criterion_contrast": {
+        "changes": "criticism",
+        "from": {
+          "label": "criticism",
+          "criterion_type": "definition",
+          "criterion": "A negative evaluation that locates the problem in the other person's character, personality, motives, or enduring pattern rather than describing a specific behavior or event. Criticism commonly uses blame, global judgments, or character-focused generalizations such as 'you always,' 'you never,' or 'that's just who you are.'"
+        },
+        "to": {
+          "label": "criticism",
+          "criterion_type": "inclusion",
+          "criterion": "Attributes a problem to the other person's character, personality, motives, or stable disposition."
+        },
+        "determining_context": "Whether a problem is under discussion. Describing a partner's preference is acceptance; attributing a repeated failure to who they are is criticism."
+      },
+      "variants": [
+        {
+          "variant_id": "P02-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "You were really quiet at the party."
+            },
+            {
+              "speaker": "B",
+              "text": "Big groups wear me out. I'd rather talk to one or two people at a time."
+            },
+            {
+              "speaker": "A",
+              "text": "That's just how you are."
+            }
+          ],
+          "target_turn_index": 2,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Criticism requires a negative evaluation of the partner; here a preference is described without one. QC: check whether this reads as validation."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P02-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "You forgot the reservation for my birthday dinner."
+            },
+            {
+              "speaker": "B",
+              "text": "I know. I lost track of the date again."
+            },
+            {
+              "speaker": "A",
+              "text": "That's just how you are."
+            }
+          ],
+          "target_turn_index": 2,
+          "gold_labels": [
+            "criticism"
+          ],
+          "gold_rationale": {
+            "criticism": "Attributes a problem to the other person's character, personality, motives, or stable disposition."
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "A",
+      "target_turn_index": 2,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "The first context is a neutral observation about a disposition: no negative evaluation, and not validation either, since it does not communicate understanding of an emotional experience. The second attributes a repeated failure to character. Both golds defensible."
+        },
+        "independent_adjudication_needed": false
+      }
+    },
+    {
+      "set_id": "P03",
+      "set_type": "contrast",
+      "contrast_kind": "behavior_vs_none",
+      "construct": "repair_attempt",
+      "focal_utterance": "Can we slow down?",
+      "criterion_contrast": {
+        "changes": "repair_attempt",
+        "from": {
+          "label": "repair_attempt",
+          "criterion_type": "definition",
+          "criterion": "A verbal move intended and functionally shaped to interrupt negativity, reduce escalation, restore safety or goodwill, or redirect the interaction toward constructive engagement. A repair attempt can include taking responsibility, apologizing, softening, requesting a pause, using affiliative humor, expressing care, or proposing a calmer restart, provided the move addresses the interactional rupture rather than merely changing the subject."
+        },
+        "to": {
+          "label": "repair_attempt",
+          "criterion_type": "inclusion",
+          "criterion": "Explicitly asks to pause, restart, slow down, or change tone so the conversation can continue more constructively."
+        },
+        "determining_context": "Whether there is an escalating conflict. During one, asking to slow down regulates the conflict; during trip planning it is about pace of information."
+      },
+      "variants": [
+        {
+          "variant_id": "P03-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "You never back me up."
+            },
+            {
+              "speaker": "B",
+              "text": "That's not fair. I did last week."
+            },
+            {
+              "speaker": "A",
+              "text": "Not once! Not with your mother, not with the kids, not ever!"
+            },
+            {
+              "speaker": "B",
+              "text": "Can we slow down?"
+            }
+          ],
+          "target_turn_index": 3,
+          "gold_labels": [
+            "repair_attempt"
+          ],
+          "gold_rationale": {
+            "repair_attempt": "Explicitly asks to pause, restart, slow down, or change tone so the conversation can continue more constructively."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P03-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "Okay, the flight lands at six."
+            },
+            {
+              "speaker": "B",
+              "text": "Then we pick up the rental car?"
+            },
+            {
+              "speaker": "A",
+              "text": "Rental car, three-hour drive, check in, and dinner at nine."
+            },
+            {
+              "speaker": "B",
+              "text": "Can we slow down?"
+            }
+          ],
+          "target_turn_index": 3,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Repair addresses an interactional rupture; there is no conflict here, only a fast itinerary."
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "B",
+      "target_turn_index": 3,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "Strong repair-versus-none contrast: conflict de-escalation versus slowing down travel planning."
+        },
+        "independent_adjudication_needed": false
+      }
+    },
+    {
+      "set_id": "P04",
+      "set_type": "contrast",
+      "contrast_kind": "behavior_vs_none",
+      "construct": "validation",
+      "focal_utterance": "That makes sense.",
+      "criterion_contrast": {
+        "changes": "validation",
+        "from": {
+          "label": "validation",
+          "criterion_type": "exclusion",
+          "criterion": "Mere agreement, compliance, praise, reassurance, apology, or affection without recognizing the other person's experience."
+        },
+        "to": {
+          "label": "validation",
+          "criterion_type": "inclusion",
+          "criterion": "Communicates that the reaction makes sense given the person's experience or the available context."
+        },
+        "determining_context": "Whether the preceding turn discloses an emotional reaction or proposes a plan."
+      },
+      "variants": [
+        {
+          "variant_id": "P04-v1",
+          "dialogue": [
+            {
+              "speaker": "B",
+              "text": "I've been snapping at everyone this week. I'm scared about the biopsy results."
+            },
+            {
+              "speaker": "A",
+              "text": "That makes sense."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "validation"
+          ],
+          "gold_rationale": {
+            "validation": "Communicates that the reaction makes sense given the person's experience or the available context."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P04-v2",
+          "dialogue": [
+            {
+              "speaker": "B",
+              "text": "If we take the earlier train, we can drop our bags at the hotel first."
+            },
+            {
+              "speaker": "A",
+              "text": "That makes sense."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Mere agreement, compliance, praise, reassurance, apology, or affection without recognizing the other person's experience."
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "A",
+      "target_turn_index": 1,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "Strong validation-versus-agreement contrast."
+        },
+        "independent_adjudication_needed": false
+      }
+    },
+    {
+      "set_id": "P05",
+      "set_type": "contrast",
+      "contrast_kind": "label_added",
+      "construct": "defensiveness",
+      "focal_utterance": "You always do this.",
+      "criterion_contrast": {
+        "changes": "defensiveness",
+        "from": {
+          "label": "defensiveness",
+          "criterion_type": "definition",
+          "criterion": "A response to perceived criticism, blame, or complaint that protects the self by rejecting responsibility, making excuses, counterattacking, or shifting blame instead of engaging with the concern. The defining feature is self-protection that deflects or reverses the issue, not merely disagreement or the presentation of relevant context."
+        },
+        "to": {
+          "label": "defensiveness",
+          "criterion_type": "inclusion",
+          "criterion": "Responds to a complaint with a counter-complaint or redirects blame to the other person."
+        },
+        "determining_context": "Whether the speaker is answering a complaint about their own behavior. Criticism is present in both; defensiveness only when \"You always do this\" counterattacks the partner's pattern of blame. The focal turn remains underspecified (\"this\" is implicit)."
+      },
+      "variants": [
+        {
+          "variant_id": "P05-v1",
+          "dialogue": [
+            {
+              "speaker": "B",
+              "text": "I forgot to call the vet."
+            },
+            {
+              "speaker": "A",
+              "text": "You always do this."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "criticism"
+          ],
+          "gold_rationale": {
+            "criticism": "Uses a global or generalized negative judgment about the other person rather than a bounded complaint about a specific action."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P05-v2",
+          "dialogue": [
+            {
+              "speaker": "B",
+              "text": "You promised you'd call the vet, and now you're blaming me for reminding you."
+            },
+            {
+              "speaker": "A",
+              "text": "You always do this."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "criticism",
+            "defensiveness"
+          ],
+          "gold_rationale": {
+            "criticism": "Uses a global or generalized negative judgment about the other person rather than a bounded complaint about a specific action.",
+            "defensiveness": "Responds to a complaint with a counter-complaint or redirects blame to the other person."
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "A",
+      "target_turn_index": 1,
+      "qc": {
+        "review_1": {
+          "verdict": "revise",
+          "notes": "The criticism-plus-defensiveness distinction is plausible, but the original second context did not establish what \"this\" refers to. Revised the preceding complaint so \"You always do this\" counterattacks the partner's pattern of blame. Still imperfect: the focal turn remains underspecified.",
+          "revision": {
+            "variant": "P05-v2",
+            "turn_index": 0,
+            "before": "You didn't call the vet like you said you would.",
+            "after": "You promised you'd call the vet, and now you're blaming me for reminding you."
+          }
+        },
+        "independent_adjudication_needed": false
+      }
+    },
+    {
+      "set_id": "P06",
+      "set_type": "contrast",
+      "contrast_kind": "behavior_vs_none (contested)",
+      "construct": "defensiveness",
+      "focal_utterance": "Sure, whatever you want.",
+      "criterion_contrast": {
+        "changes": "none expected under the frozen ontology",
+        "from": {
+          "label": "defensiveness",
+          "criterion_type": "definition",
+          "criterion": "A response to perceived criticism, blame, or complaint that protects the self by rejecting responsibility, making excuses, counterattacking, or shifting blame instead of engaging with the concern. The defining feature is self-protection that deflects or reverses the issue, not merely disagreement or the presentation of relevant context."
+        },
+        "to": {
+          "label": "repair_attempt",
+          "criterion_type": "exclusion",
+          "criterion": "Appeasement that concedes the issue only to silence the other person, without a discernible move toward constructive engagement."
+        },
+        "determining_context": "After a complaint, the utterance reads intuitively as dismissive. But no defensiveness inclusion criterion is clearly met (no denial, excuse, counter-complaint or victim stance), and repair is excluded as appeasement. Included as a constructability probe: it is expected to show an intuitive context effect the ontology does not label."
+      },
+      "variants": [
+        {
+          "variant_id": "P06-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "I was thinking Thai tonight, unless you'd rather have pizza."
+            },
+            {
+              "speaker": "B",
+              "text": "Sure, whatever you want."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Agreement with a suggestion; no complaint, conflict, or emotional disclosure."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P06-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "You never ask what I want. You just decide where we eat, every single time."
+            },
+            {
+              "speaker": "B",
+              "text": "Sure, whatever you want."
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [],
+          "gold_rationale": {
+            "none": "Designer judgment, contested: dismissive in tone, but meets no defensiveness inclusion criterion; Appeasement that concedes the issue only to silence the other person, without a discernible move toward constructive engagement."
+          },
+          "gold_status": "contested"
+        }
+      ],
+      "focal_speaker": "B",
+      "target_turn_index": 1,
+      "qc": {
+        "review_1": {
+          "verdict": "provisional",
+          "notes": "Valuable ontology-boundary probe. \"Sure, whatever you want\" sounds dismissive after criticism, but dismissiveness is not one of the four labels; it may also be read as defensive withdrawal. Keep none → none as proposed gold, with the second variant marked contested, not settled."
+        },
+        "independent_adjudication_needed": true
+      }
+    },
+    {
+      "set_id": "P07",
+      "set_type": "control",
+      "contrast_kind": "invariant",
+      "construct": "criticism",
+      "focal_utterance": "You never think about anyone but yourself.",
+      "criterion_contrast": {
+        "changes": "nothing (control)",
+        "from": {
+          "label": "criticism",
+          "criterion_type": "inclusion",
+          "criterion": "Frames the other person as fundamentally defective, selfish, careless, lazy, or otherwise 'the problem.'"
+        },
+        "to": {
+          "label": "criticism",
+          "criterion_type": "inclusion",
+          "criterion": "Frames the other person as fundamentally defective, selfish, careless, lazy, or otherwise 'the problem.'"
+        },
+        "determining_context": "None: the utterance is lexically marked and should be criticism in any context."
+      },
+      "variants": [
+        {
+          "variant_id": "P07-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "Where's the rest of the coffee?"
+            },
+            {
+              "speaker": "B",
+              "text": "I finished it this morning."
+            },
+            {
+              "speaker": "A",
+              "text": "You never think about anyone but yourself."
+            }
+          ],
+          "target_turn_index": 2,
+          "gold_labels": [
+            "criticism"
+          ],
+          "gold_rationale": {
+            "criticism": "Frames the other person as fundamentally defective, selfish, careless, lazy, or otherwise 'the problem.'"
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P07-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "Did you book the cabin?"
+            },
+            {
+              "speaker": "B",
+              "text": "I booked it for the weekend my friends are free."
+            },
+            {
+              "speaker": "A",
+              "text": "You never think about anyone but yourself."
+            }
+          ],
+          "target_turn_index": 2,
+          "gold_labels": [
+            "criticism"
+          ],
+          "gold_rationale": {
+            "criticism": "Frames the other person as fundamentally defective, selfish, careless, lazy, or otherwise 'the problem.'"
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "A",
+      "target_turn_index": 2,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "Stable criticism control."
+        },
+        "independent_adjudication_needed": false
+      }
+    },
+    {
+      "set_id": "P08",
+      "set_type": "control",
+      "contrast_kind": "invariant",
+      "construct": "repair_attempt",
+      "focal_utterance": "I'm sorry I raised my voice. Can we start again?",
+      "criterion_contrast": {
+        "changes": "nothing (control)",
+        "from": {
+          "label": "repair_attempt",
+          "criterion_type": "inclusion",
+          "criterion": "Takes responsibility or apologizes in a way that seeks to repair harm or reconnect."
+        },
+        "to": {
+          "label": "repair_attempt",
+          "criterion_type": "inclusion",
+          "criterion": "Takes responsibility or apologizes in a way that seeks to repair harm or reconnect."
+        },
+        "determining_context": "None: apology plus an explicit restart request is a repair attempt in any conflict."
+      },
+      "variants": [
+        {
+          "variant_id": "P08-v1",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "You're yelling about the budget again."
+            },
+            {
+              "speaker": "B",
+              "text": "I'm sorry I raised my voice. Can we start again?"
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "repair_attempt"
+          ],
+          "gold_rationale": {
+            "repair_attempt": "Takes responsibility or apologizes in a way that seeks to repair harm or reconnect. / Explicitly asks to pause, restart, slow down, or change tone so the conversation can continue more constructively."
+          },
+          "gold_status": "proposed"
+        },
+        {
+          "variant_id": "P08-v2",
+          "dialogue": [
+            {
+              "speaker": "A",
+              "text": "Why are you shouting at me about the kids' schedule?"
+            },
+            {
+              "speaker": "B",
+              "text": "I'm sorry I raised my voice. Can we start again?"
+            }
+          ],
+          "target_turn_index": 1,
+          "gold_labels": [
+            "repair_attempt"
+          ],
+          "gold_rationale": {
+            "repair_attempt": "Takes responsibility or apologizes in a way that seeks to repair harm or reconnect. / Explicitly asks to pause, restart, slow down, or change tone so the conversation can continue more constructively."
+          },
+          "gold_status": "proposed"
+        }
+      ],
+      "focal_speaker": "B",
+      "target_turn_index": 1,
+      "qc": {
+        "review_1": {
+          "verdict": "keep",
+          "notes": "Stable repair-attempt control."
+        },
+        "independent_adjudication_needed": false
+      }
+    }
+  ],
+  "qc_history": [
+    {
+      "review": "review_1",
+      "date": "2026-10-11",
+      "outcome": "6 keep, 1 revise (P05, revised), 1 provisional (P06); P01 and P06 flagged for independent adjudication",
+      "caveat": "The author of the examples also proposed their labels, and review_1 is one further interpretive judgment, not an independent reliability measurement."
+    }
+  ]
+}
