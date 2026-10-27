@@ -4,8 +4,12 @@ A repo for an ML POC to analyze and classify conversational patterns.
 
 ## POCs
 
-- [poc1/](poc1/README.md) — define the four labels, build a baseline classifier, add theory grounding, and run it against a live audio-derived transcript.
-- [poc2/](poc2/poc2_instructions_README.md) — evaluate the four behaviors against a frozen synthetic test set with baseline, grounding, and context experiments.
+For a high-level overview of what each POC tested, found, and where the project is heading, see [poc_rundown.md](poc_rundown.md).
+
+- [poc1/](poc1/poc1_instructions_README.md) — define the four labels, build a baseline classifier, add theory grounding, and run it against a live audio-derived transcript.
+- [poc2/](poc2/poc2_instructions_README.md) — evaluate the four behaviors against a frozen synthetic test set with baseline, grounding, and context-ablation experiments. Frozen.
+- [poc3/](poc3/poc3_instructions_README.md) — a small minimal-pair study of whether preceding context changes the correct label for the same words. Done.
+- [poc4/](poc4/poc4_instructions_README.md) — dataset survey for training and evaluating a classifier (Phase 0 done); a deferred human-annotation study is proposed in [poc4/future_work.md](poc4/future_work.md).
 
 ## Future Work
 
