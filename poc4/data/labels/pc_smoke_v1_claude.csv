@@ -1,0 +1,31 @@
+item_id,criticism,defensiveness,validation,repair_attempt,confidence,note
+S01,no,yes,no,no,high,"DEF-I4: ""That's unfair"" rejects the complaint without engaging it"
+S02,no,no,no,no,high,Encouragement outside conflict
+S03,no,no,no,no,high,Clarifying question (bid)
+S04,yes,no,no,no,low,"Backhanded ""coming from you"" implies a character judgment (CRI-I2); closer to contempt, which the ontology lacks"
+S05,no,no,no,no,medium,"Shared-purpose line, but no rupture (REP-E1)"
+S06,no,no,no,no,high,Specific request (CRI-E1)
+S07,no,no,no,no,high,
+S08,no,no,no,no,high,
+S09,no,no,no,no,high,Affirmation; not validation of an emotion (VAL-E1)
+S10,yes,no,no,no,medium,"""You're stubborn"" labels character (CRI-I1); the rest clarifies intent"
+S11,no,no,no,no,high,
+S12,no,no,no,no,medium,Defends work against belittling; no accountability at issue (DEF-E1)
+S13,no,no,no,no,medium,"Agreement then minimisation of grief (VAL-E3); dismissive, fits no label"
+S14,no,no,no,no,medium,"Dismissive of grief; complaint about a behavior, not character (CRI-E1); fits no label"
+S15,yes,no,no,no,medium,"""I didn't expect you to understand"" implies incapacity (CRI-I1); withdrawal (REP-E3)"
+S16,no,yes,no,no,medium,"Recasts ""barbs"" as jokes: sarcastic minimisation (DEF-I1, REP-E4)"
+S17,no,no,no,no,high,
+S18,no,no,yes,no,high,VAL-I1/I2: names the drain and why it makes sense
+S19,no,yes,no,no,medium,Rejects the charge and implies the partner is disrespectful (DEF-I1/I3)
+S20,no,no,no,no,medium,Appeasement (REP-E5)
+S21,no,no,no,no,high,
+S22,no,no,no,no,medium,Redirects a counter-attack back to the original concern; not self-protective
+S23,yes,yes,no,no,high,Global character judgment (CRI-I2) used to counter the complaint (DEF-I3)
+S24,no,no,no,no,medium,Playful nudge
+S25,no,no,no,no,high,
+S26,no,no,no,no,medium,Reassurance (VAL-E1)
+S27,yes,no,no,no,high,"""Far too comfortable with this slovenliness"": character judgment (CRI-I1)"
+S28,no,no,no,no,medium,Withdrawal (REP-E3)
+S29,no,yes,no,no,medium,Counter to the demand for thanks (DEF-I3)
+S30,no,no,no,no,high,

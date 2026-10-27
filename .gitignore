@@ -4,3 +4,6 @@
 # Python
 __pycache__/
 .venv/
+
+# POC 4 raw downloads (large; re-download per poc4/data/README.md)
+poc4/data/raw/
