@@ -10,3 +10,6 @@ poc4/data/raw/
 
 # macOS
 .DS_Store
+
+# Prototype recordings and transcripts (private)
+prototype/data/

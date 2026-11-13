@@ -1,0 +1,12 @@
+{
+  "id": "fixture-0001",
+  "status": "completed",
+  "speech_model": "universal",
+  "audio_duration": 9,
+  "text": "You said you'd call when you were leaving. I was in a meeting. I'm sorry, I should have texted.",
+  "utterances": [
+    {"speaker": "A", "start": 520, "end": 4100, "confidence": 0.94, "text": "You said you'd call when you were leaving. ", "words": []},
+    {"speaker": "B", "start": 4350, "end": 6012, "confidence": 0.91, "text": "I was in a meeting.", "words": []},
+    {"speaker": "B", "start": 6400, "end": 8880, "confidence": 0.93, "text": "I'm sorry, I should have texted.", "words": []}
+  ]
+}
