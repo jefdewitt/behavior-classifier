@@ -1,0 +1,5643 @@
+[
+  {
+    "file": "cond_A_llama3.2.json",
+    "experiment": "A",
+    "model": "llama3.2",
+    "model_options": {
+      "temperature": 0,
+      "seed": 42
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 12,
+        "fp": 24,
+        "tn": 66,
+        "fn": 3,
+        "precision": 0.3333333333333333,
+        "recall": 0.8,
+        "f1": 0.47058823529411764,
+        "accuracy": 0.7428571428571429
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 10,
+        "fp": 26,
+        "tn": 66,
+        "fn": 3,
+        "precision": 0.2777777777777778,
+        "recall": 0.7692307692307693,
+        "f1": 0.40816326530612246,
+        "accuracy": 0.7238095238095238
+      },
+      "validation": {
+        "n": 105,
+        "tp": 9,
+        "fp": 27,
+        "tn": 65,
+        "fn": 4,
+        "precision": 0.25,
+        "recall": 0.6923076923076923,
+        "f1": 0.3673469387755102,
+        "accuracy": 0.7047619047619048
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 14,
+        "fp": 64,
+        "tn": 27,
+        "fn": 0,
+        "precision": 0.1794871794871795,
+        "recall": 1.0,
+        "f1": 0.30434782608695654,
+        "accuracy": 0.3904761904761905
+      }
+    },
+    "macro_f1": 0.38761156636567673,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 1,
+        "n": 35,
+        "rate": 0.02857142857142857
+      },
+      "preserving": {
+        "k": 5,
+        "n": 35,
+        "rate": 0.14285714285714285
+      },
+      "changing": {
+        "k": 5,
+        "n": 35,
+        "rate": 0.14285714285714285
+      },
+      "all": {
+        "k": 11,
+        "n": 105,
+        "rate": 0.10476190476190476
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 186,
+      "n": 420,
+      "rate": 0.44285714285714284
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 17,
+          "n": 35,
+          "rate": 0.4857142857142857
+        },
+        "preserving_gold_vector_correct": {
+          "k": 5,
+          "n": 35,
+          "rate": 0.14285714285714285
+        },
+        "consistent_but_wrong": {
+          "k": 16,
+          "n": 35,
+          "rate": 0.45714285714285713
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 36,
+          "n": 140,
+          "rate": 0.2571428571428571
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 14,
+          "n": 35,
+          "rate": 0.4
+        },
+        "target_change_missed": {
+          "k": 21,
+          "n": 35,
+          "rate": 0.6
+        },
+        "contrastive_change_detected": {
+          "k": 10,
+          "n": 35,
+          "rate": 0.2857142857142857
+        },
+        "detected_given_original_target_correct": {
+          "k": 14,
+          "n": 22,
+          "rate": 0.6363636363636364
+        },
+        "detected_given_original_vector_correct": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0
+        },
+        "changing_target_label_correct": {
+          "k": 26,
+          "n": 35,
+          "rate": 0.7428571428571429
+        },
+        "changing_gold_vector_correct": {
+          "k": 5,
+          "n": 35,
+          "rate": 0.14285714285714285
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 28,
+          "n": 105,
+          "rate": 0.26666666666666666
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 17,
+          "n": 35,
+          "rate": 0.4857142857142857
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 34,
+          "n": 105,
+          "rate": 0.3238095238095238
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,1]",
+          "pred_preserving": "[1,1,0,1]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,1]",
+          "pred_preserving": "[0,1,1,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,1]",
+          "pred_preserving": "[1,1,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,0,1,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving",
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[1,1,0,1]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,1,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,1]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,1]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[1,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,1,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,1]",
+          "pred_preserving": "[1,1,1,1]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,1,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  },
+  {
+    "file": "cond_B_llama3.2.json",
+    "experiment": "B",
+    "model": "llama3.2",
+    "model_options": {
+      "temperature": 0,
+      "seed": 42
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 15,
+        "fp": 39,
+        "tn": 51,
+        "fn": 0,
+        "precision": 0.2777777777777778,
+        "recall": 1.0,
+        "f1": 0.4347826086956522,
+        "accuracy": 0.6285714285714286
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 11,
+        "fp": 36,
+        "tn": 56,
+        "fn": 2,
+        "precision": 0.23404255319148937,
+        "recall": 0.8461538461538461,
+        "f1": 0.36666666666666675,
+        "accuracy": 0.638095238095238
+      },
+      "validation": {
+        "n": 105,
+        "tp": 11,
+        "fp": 56,
+        "tn": 36,
+        "fn": 2,
+        "precision": 0.16417910447761194,
+        "recall": 0.8461538461538461,
+        "f1": 0.275,
+        "accuracy": 0.44761904761904764
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 13,
+        "fp": 49,
+        "tn": 42,
+        "fn": 1,
+        "precision": 0.20967741935483872,
+        "recall": 0.9285714285714286,
+        "f1": 0.34210526315789475,
+        "accuracy": 0.5238095238095238
+      }
+    },
+    "macro_f1": 0.3546386346300534,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 0,
+        "n": 35,
+        "rate": 0.0
+      },
+      "preserving": {
+        "k": 0,
+        "n": 35,
+        "rate": 0.0
+      },
+      "changing": {
+        "k": 1,
+        "n": 35,
+        "rate": 0.02857142857142857
+      },
+      "all": {
+        "k": 1,
+        "n": 105,
+        "rate": 0.009523809523809525
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 230,
+      "n": 420,
+      "rate": 0.5476190476190477
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "preserving_gold_vector_correct": {
+          "k": 0,
+          "n": 35,
+          "rate": 0.0
+        },
+        "consistent_but_wrong": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 16,
+          "n": 140,
+          "rate": 0.11428571428571428
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 15,
+          "n": 35,
+          "rate": 0.42857142857142855
+        },
+        "target_change_missed": {
+          "k": 20,
+          "n": 35,
+          "rate": 0.5714285714285714
+        },
+        "contrastive_change_detected": {
+          "k": 15,
+          "n": 35,
+          "rate": 0.42857142857142855
+        },
+        "detected_given_original_target_correct": {
+          "k": 15,
+          "n": 26,
+          "rate": 0.5769230769230769
+        },
+        "detected_given_original_vector_correct": {
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "changing_target_label_correct": {
+          "k": 22,
+          "n": 35,
+          "rate": 0.6285714285714286
+        },
+        "changing_gold_vector_correct": {
+          "k": 1,
+          "n": 35,
+          "rate": 0.02857142857142857
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 42,
+          "n": 105,
+          "rate": 0.4
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 52,
+          "n": 105,
+          "rate": 0.49523809523809526
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,0]",
+          "pred_preserving": "[1,1,1,0]",
+          "pred_changing": "[1,1,1,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,1,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,0,1,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,1,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,1]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,1,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,1,1,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving",
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[1,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,1,0]",
+          "pred_preserving": "[1,0,1,1]",
+          "pred_changing": "[1,1,1,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,1,1,1]",
+          "pred_changing": "[1,1,1,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving",
+            "changing"
+          ]
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  },
+  {
+    "file": "cond_A_qwen3-8b.json",
+    "experiment": "A",
+    "model": "qwen3:8b",
+    "model_options": {
+      "temperature": 0,
+      "seed": 42,
+      "think": false
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 15,
+        "fp": 27,
+        "tn": 63,
+        "fn": 0,
+        "precision": 0.35714285714285715,
+        "recall": 1.0,
+        "f1": 0.5263157894736842,
+        "accuracy": 0.7428571428571429
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 13,
+        "fp": 23,
+        "tn": 69,
+        "fn": 0,
+        "precision": 0.3611111111111111,
+        "recall": 1.0,
+        "f1": 0.5306122448979591,
+        "accuracy": 0.780952380952381
+      },
+      "validation": {
+        "n": 105,
+        "tp": 12,
+        "fp": 35,
+        "tn": 57,
+        "fn": 1,
+        "precision": 0.2553191489361702,
+        "recall": 0.9230769230769231,
+        "f1": 0.4,
+        "accuracy": 0.6571428571428571
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 13,
+        "fp": 42,
+        "tn": 49,
+        "fn": 1,
+        "precision": 0.23636363636363636,
+        "recall": 0.9285714285714286,
+        "f1": 0.37681159420289856,
+        "accuracy": 0.5904761904761905
+      }
+    },
+    "macro_f1": 0.45843490714363544,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 7,
+        "n": 35,
+        "rate": 0.2
+      },
+      "preserving": {
+        "k": 5,
+        "n": 35,
+        "rate": 0.14285714285714285
+      },
+      "changing": {
+        "k": 5,
+        "n": 35,
+        "rate": 0.14285714285714285
+      },
+      "all": {
+        "k": 17,
+        "n": 105,
+        "rate": 0.1619047619047619
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 180,
+      "n": 420,
+      "rate": 0.42857142857142855
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "preserving_gold_vector_correct": {
+          "k": 5,
+          "n": 35,
+          "rate": 0.14285714285714285
+        },
+        "consistent_but_wrong": {
+          "k": 21,
+          "n": 35,
+          "rate": 0.6
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 15,
+          "n": 140,
+          "rate": 0.10714285714285714
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 14,
+          "n": 35,
+          "rate": 0.4
+        },
+        "target_change_missed": {
+          "k": 21,
+          "n": 35,
+          "rate": 0.6
+        },
+        "contrastive_change_detected": {
+          "k": 13,
+          "n": 35,
+          "rate": 0.37142857142857144
+        },
+        "detected_given_original_target_correct": {
+          "k": 14,
+          "n": 25,
+          "rate": 0.56
+        },
+        "detected_given_original_vector_correct": {
+          "k": 2,
+          "n": 7,
+          "rate": 0.2857142857142857
+        },
+        "changing_target_label_correct": {
+          "k": 23,
+          "n": 35,
+          "rate": 0.6571428571428571
+        },
+        "changing_gold_vector_correct": {
+          "k": 5,
+          "n": 35,
+          "rate": 0.14285714285714285
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 32,
+          "n": 105,
+          "rate": 0.3047619047619048
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 20,
+          "n": 35,
+          "rate": 0.5714285714285714
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 30,
+          "n": 105,
+          "rate": 0.2857142857142857
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,0,0,1]",
+          "pred_preserving": "[1,0,0,1]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,1,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,1,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,1,1,1]",
+          "pred_preserving": "[0,1,1,1]",
+          "pred_changing": "[0,1,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[1,0,1,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,1,1,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[1,0,1,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,1]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving",
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,1,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  },
+  {
+    "file": "cond_B_qwen3-8b.json",
+    "experiment": "B",
+    "model": "qwen3:8b",
+    "model_options": {
+      "temperature": 0,
+      "seed": 42,
+      "think": false
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 14,
+        "fp": 7,
+        "tn": 83,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.9333333333333333,
+        "f1": 0.7777777777777778,
+        "accuracy": 0.9238095238095239
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 5,
+        "fp": 0,
+        "tn": 92,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "f1": 0.5555555555555556,
+        "accuracy": 0.9238095238095239
+      },
+      "validation": {
+        "n": 105,
+        "tp": 12,
+        "fp": 8,
+        "tn": 84,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.9230769230769231,
+        "f1": 0.7272727272727274,
+        "accuracy": 0.9142857142857143
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 12,
+        "fp": 22,
+        "tn": 69,
+        "fn": 2,
+        "precision": 0.35294117647058826,
+        "recall": 0.8571428571428571,
+        "f1": 0.5,
+        "accuracy": 0.7714285714285715
+      }
+    },
+    "macro_f1": 0.6401515151515151,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 21,
+        "n": 35,
+        "rate": 0.6
+      },
+      "preserving": {
+        "k": 23,
+        "n": 35,
+        "rate": 0.6571428571428571
+      },
+      "changing": {
+        "k": 23,
+        "n": 35,
+        "rate": 0.6571428571428571
+      },
+      "all": {
+        "k": 67,
+        "n": 105,
+        "rate": 0.638095238095238
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 80,
+      "n": 420,
+      "rate": 0.19047619047619047
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 32,
+          "n": 35,
+          "rate": 0.9142857142857143
+        },
+        "preserving_gold_vector_correct": {
+          "k": 23,
+          "n": 35,
+          "rate": 0.6571428571428571
+        },
+        "consistent_but_wrong": {
+          "k": 11,
+          "n": 35,
+          "rate": 0.3142857142857143
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 3,
+          "n": 140,
+          "rate": 0.02142857142857143
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "target_change_missed": {
+          "k": 11,
+          "n": 35,
+          "rate": 0.3142857142857143
+        },
+        "contrastive_change_detected": {
+          "k": 24,
+          "n": 35,
+          "rate": 0.6857142857142857
+        },
+        "detected_given_original_target_correct": {
+          "k": 24,
+          "n": 28,
+          "rate": 0.8571428571428571
+        },
+        "detected_given_original_vector_correct": {
+          "k": 18,
+          "n": 21,
+          "rate": 0.8571428571428571
+        },
+        "changing_target_label_correct": {
+          "k": 31,
+          "n": 35,
+          "rate": 0.8857142857142857
+        },
+        "changing_gold_vector_correct": {
+          "k": 23,
+          "n": 35,
+          "rate": 0.6571428571428571
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 11,
+          "n": 105,
+          "rate": 0.10476190476190476
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 8,
+          "n": 35,
+          "rate": 0.22857142857142856
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 12,
+          "n": 105,
+          "rate": 0.11428571428571428
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original"
+          ]
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  },
+  {
+    "file": "cond_A_claude-opus-5-5.json",
+    "experiment": "A",
+    "model": "claude-opus-5-5",
+    "model_options": {
+      "effort": "high",
+      "max_tokens": 16000
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 15,
+        "fp": 4,
+        "tn": 86,
+        "fn": 0,
+        "precision": 0.7894736842105263,
+        "recall": 1.0,
+        "f1": 0.8823529411764706,
+        "accuracy": 0.9619047619047619
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 13,
+        "fp": 6,
+        "tn": 86,
+        "fn": 0,
+        "precision": 0.6842105263157895,
+        "recall": 1.0,
+        "f1": 0.8125000000000001,
+        "accuracy": 0.9428571428571428
+      },
+      "validation": {
+        "n": 105,
+        "tp": 13,
+        "fp": 12,
+        "tn": 80,
+        "fn": 0,
+        "precision": 0.52,
+        "recall": 1.0,
+        "f1": 0.6842105263157895,
+        "accuracy": 0.8857142857142857
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 14,
+        "fp": 30,
+        "tn": 61,
+        "fn": 0,
+        "precision": 0.3181818181818182,
+        "recall": 1.0,
+        "f1": 0.4827586206896552,
+        "accuracy": 0.7142857142857143
+      }
+    },
+    "macro_f1": 0.7154555220454788,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 21,
+        "n": 35,
+        "rate": 0.6
+      },
+      "preserving": {
+        "k": 23,
+        "n": 35,
+        "rate": 0.6571428571428571
+      },
+      "changing": {
+        "k": 20,
+        "n": 35,
+        "rate": 0.5714285714285714
+      },
+      "all": {
+        "k": 64,
+        "n": 105,
+        "rate": 0.6095238095238096
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 107,
+      "n": 420,
+      "rate": 0.25476190476190474
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 29,
+          "n": 35,
+          "rate": 0.8285714285714286
+        },
+        "preserving_gold_vector_correct": {
+          "k": 23,
+          "n": 35,
+          "rate": 0.6571428571428571
+        },
+        "consistent_but_wrong": {
+          "k": 8,
+          "n": 35,
+          "rate": 0.22857142857142856
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 6,
+          "n": 140,
+          "rate": 0.04285714285714286
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 27,
+          "n": 35,
+          "rate": 0.7714285714285715
+        },
+        "target_change_missed": {
+          "k": 8,
+          "n": 35,
+          "rate": 0.22857142857142856
+        },
+        "contrastive_change_detected": {
+          "k": 26,
+          "n": 35,
+          "rate": 0.7428571428571429
+        },
+        "detected_given_original_target_correct": {
+          "k": 27,
+          "n": 32,
+          "rate": 0.84375
+        },
+        "detected_given_original_vector_correct": {
+          "k": 16,
+          "n": 21,
+          "rate": 0.7619047619047619
+        },
+        "changing_target_label_correct": {
+          "k": 30,
+          "n": 35,
+          "rate": 0.8571428571428571
+        },
+        "changing_gold_vector_correct": {
+          "k": 20,
+          "n": 35,
+          "rate": 0.5714285714285714
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 20,
+          "n": 105,
+          "rate": 0.19047619047619047
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 13,
+          "n": 35,
+          "rate": 0.37142857142857144
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 15,
+          "n": 105,
+          "rate": 0.14285714285714285
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness",
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  },
+  {
+    "file": "cond_B_claude-opus-5-5.json",
+    "experiment": "B",
+    "model": "claude-opus-5-5",
+    "model_options": {
+      "effort": "high",
+      "max_tokens": 16000
+    },
+    "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+    "per_label": {
+      "criticism": {
+        "n": 105,
+        "tp": 15,
+        "fp": 3,
+        "tn": 87,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9714285714285714
+      },
+      "defensiveness": {
+        "n": 105,
+        "tp": 13,
+        "fp": 5,
+        "tn": 87,
+        "fn": 0,
+        "precision": 0.7222222222222222,
+        "recall": 1.0,
+        "f1": 0.8387096774193548,
+        "accuracy": 0.9523809523809523
+      },
+      "validation": {
+        "n": 105,
+        "tp": 13,
+        "fp": 1,
+        "tn": 91,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1": 0.962962962962963,
+        "accuracy": 0.9904761904761905
+      },
+      "repair_attempt": {
+        "n": 105,
+        "tp": 14,
+        "fp": 14,
+        "tn": 77,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.8666666666666667
+      }
+    },
+    "macro_f1": 0.8443575540349734,
+    "exact_vector_accuracy": {
+      "original": {
+        "k": 28,
+        "n": 35,
+        "rate": 0.8
+      },
+      "preserving": {
+        "k": 27,
+        "n": 35,
+        "rate": 0.7714285714285715
+      },
+      "changing": {
+        "k": 28,
+        "n": 35,
+        "rate": 0.8
+      },
+      "all": {
+        "k": 83,
+        "n": 105,
+        "rate": 0.7904761904761904
+      }
+    },
+    "predicted_yes_rate": {
+      "k": 78,
+      "n": 420,
+      "rate": 0.18571428571428572
+    },
+    "paired_all": {
+      "triplets": 35,
+      "preservation": {
+        "orig_vs_preserving_consistency": {
+          "k": 34,
+          "n": 35,
+          "rate": 0.9714285714285714
+        },
+        "preserving_gold_vector_correct": {
+          "k": 27,
+          "n": 35,
+          "rate": 0.7714285714285715
+        },
+        "consistent_but_wrong": {
+          "k": 7,
+          "n": 35,
+          "rate": 0.2
+        },
+        "label_flips_orig_to_preserving": {
+          "k": 1,
+          "n": 140,
+          "rate": 0.007142857142857143
+        }
+      },
+      "change": {
+        "target_change_detected_in_expected_direction": {
+          "k": 32,
+          "n": 35,
+          "rate": 0.9142857142857143
+        },
+        "target_change_missed": {
+          "k": 3,
+          "n": 35,
+          "rate": 0.08571428571428572
+        },
+        "contrastive_change_detected": {
+          "k": 32,
+          "n": 35,
+          "rate": 0.9142857142857143
+        },
+        "detected_given_original_target_correct": {
+          "k": 32,
+          "n": 33,
+          "rate": 0.9696969696969697
+        },
+        "detected_given_original_vector_correct": {
+          "k": 27,
+          "n": 28,
+          "rate": 0.9642857142857143
+        },
+        "changing_target_label_correct": {
+          "k": 34,
+          "n": 35,
+          "rate": 0.9714285714285714
+        },
+        "changing_gold_vector_correct": {
+          "k": 28,
+          "n": 35,
+          "rate": 0.8
+        },
+        "unintended_nontarget_label_changes": {
+          "k": 10,
+          "n": 105,
+          "rate": 0.09523809523809523
+        },
+        "triplets_with_any_unintended_change": {
+          "k": 9,
+          "n": 35,
+          "rate": 0.2571428571428571
+        },
+        "nontarget_errors_on_changing_vs_expected": {
+          "k": 7,
+          "n": 105,
+          "rate": 0.06666666666666667
+        }
+      },
+      "per_triplet": [
+        {
+          "triplet_id": "E01",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E02",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E03",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E04",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E05",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E06",
+          "target": "criticism",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,0,0,0]",
+          "pred_preserving": "[1,0,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[1,0,0,0]",
+            "[1,0,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E07",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E08",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E09",
+          "target": "criticism",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[1,0,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[1,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E10",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E11",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E12",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[1,1,0,0]",
+          "pred_preserving": "[1,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E13",
+          "target": "defensiveness",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,1,0,0]",
+          "pred_preserving": "[0,1,0,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,1,0,0]",
+            "[0,1,0,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E14",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E15",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E16",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E17",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E18",
+          "target": "defensiveness",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,1,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E19",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E20",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E21",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E22",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,0]",
+          "pred_preserving": "[0,0,1,0]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E23",
+          "target": "validation",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,1,1]",
+          "pred_preserving": "[0,0,1,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,1,0]",
+            "[0,0,1,0]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E24",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E25",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,0]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E27",
+          "target": "validation",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,1,0]"
+          ],
+          "preserve_consistent": false,
+          "preserve_correct": false,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "repair_attempt"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E28",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E29",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[1,1,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "criticism",
+            "defensiveness"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E30",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E31",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,0]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E32",
+          "target": "repair_attempt",
+          "direction": "1->0",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,1]",
+            "[0,0,0,1]",
+            "[0,0,0,0]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "changing"
+          ]
+        },
+        {
+          "triplet_id": "E33",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E34",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        },
+        {
+          "triplet_id": "E35",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,0]",
+          "pred_preserving": "[0,0,0,0]",
+          "pred_changing": "[0,0,1,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": true,
+          "change_detected_in_direction": true,
+          "unintended_nontarget_changes": [
+            "validation"
+          ],
+          "contrastive_detected": true,
+          "contrastive_failed_requirements": []
+        },
+        {
+          "triplet_id": "E36",
+          "target": "repair_attempt",
+          "direction": "0->1",
+          "borderline": false,
+          "pred_original": "[0,0,0,1]",
+          "pred_preserving": "[0,0,0,1]",
+          "pred_changing": "[0,0,0,1]",
+          "expected": [
+            "[0,0,0,0]",
+            "[0,0,0,0]",
+            "[0,0,0,1]"
+          ],
+          "preserve_consistent": true,
+          "preserve_correct": false,
+          "change_detected_in_direction": false,
+          "unintended_nontarget_changes": [],
+          "contrastive_detected": false,
+          "contrastive_failed_requirements": [
+            "original",
+            "preserving"
+          ]
+        }
+      ]
+    },
+    "paired_excluding_borderline": null
+  }
+]

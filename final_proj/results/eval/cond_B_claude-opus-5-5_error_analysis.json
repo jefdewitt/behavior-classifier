@@ -1,0 +1,57 @@
+{
+  "experiment": "B",
+  "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "E32_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Right after a character attack, A neither escalates nor defends and instead turns toward the impact on B. This redirects the exchange toward constructive engagement on the grievance itself. With no apology or explicit acknowledgment of the rupture, the repair is implicit, so confidence is moderate. Turn 4 is not used as evidence.",
+      "evidence": "What happened while you were waiting?"
+    },
+    {
+      "id": "E34_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A softens their earlier Saturday claim and reframes the disagreement as a joint check, which de-escalates the mild conflict. The cleaning offer alone would be only a practical solution, and the rupture is minor, so confidence is moderate.",
+      "evidence": "I may have the day wrong. Let's check the calendar"
+    },
+    {
+      "id": "E34_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Self-softening concession plus collaborative 'let's' framing turns a blame exchange into shared fact-finding and lowers escalation. It is borderline because there is no apology or expression of care, and the cleaning offer is mainly practical.",
+      "evidence": "I might be wrong about the day. Let's check the calendar"
+    },
+    {
+      "id": "E36_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Borderline. A takes unprompted responsibility for the legitimate part of B's complaint, which reciprocates B's concession and keeps the correction from becoming a counterattack. The line also serves A's precision goal, so confidence is limited.",
+      "evidence": "Tuesday I didn't text, and that was on me."
+    },
+    {
+      "id": "E36_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Right after correcting B, A volunteers ownership of the legitimate part of B's complaint, which keeps the exchange cooperative. The confidence is low because there is no apology or warmth, the tension had already eased, and the line could be read as simple factual accuracy.",
+      "evidence": "Tuesday I didn't text, and that's my fault."
+    }
+  ]
+}

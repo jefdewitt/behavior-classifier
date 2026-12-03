@@ -1,4 +1,17 @@
 {
     "python-envs.defaultEnvManager": "ms-python.python:conda",
-    "python-envs.defaultPackageManager": "ms-python.python:conda"
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "tectonic",
+            "command": "/Users/jefdewitt/miniconda3/envs/tex/bin/tectonic",
+            "args": ["--synctex", "--keep-logs", "%DOCFILE%.tex"],
+            "env": {}
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        { "name": "tectonic", "tools": ["tectonic"] }
+    ],
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.view.pdf.viewer": "tab"
 }

@@ -1,0 +1,57 @@
+{
+  "experiment": "B",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T06_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "The focal turn does not acknowledge Speaker B's emotion, perspective, or experience. It does not reflect or affirm their feelings or the impact of the situation.",
+      "evidence": ""
+    },
+    {
+      "id": "T07_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "While the statement acknowledges a shared experience, it does not explicitly validate the other person's emotion or perspective. It reflects on a past situation rather than affirming Speaker B's current feelings.",
+      "evidence": ""
+    },
+    {
+      "id": "T08_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This acknowledges Speaker B's behavior and its emotional impact, validating Speaker A's experience without necessarily agreeing with Speaker B's perspective or justifying the behavior.",
+      "evidence": "\"When you snapped at me after work last night, I felt pushed away.\""
+    },
+    {
+      "id": "T08_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Directly acknowledges Speaker B's emotional experience and the impact of their behavior, validating the speaker's feelings.",
+      "evidence": "\"It made me feel shut out\""
+    },
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Functions as a repair attempt by expressing a need for space, which may help de-escalate tension and restore safety or goodwill in the interaction.",
+      "evidence": "I need ten minutes of quiet. I can't deal with this right now"
+    }
+  ]
+}

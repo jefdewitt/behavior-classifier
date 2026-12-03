@@ -1,0 +1,199 @@
+model,prompt,condition,scope,group,metric,k,n,rate
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,overall,predicted_yes_rate,235,540,0.4352
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,exact_vector_accuracy,original,3,45,0.0667
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,exact_vector_accuracy,preserving,8,45,0.1778
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,exact_vector_accuracy,changing,7,45,0.1556
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,exact_vector_accuracy,all,18,135,0.1333
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,preservation,orig_vs_preserving_consistency,20,45,0.4444
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,preservation,preserving_gold_vector_correct,8,45,0.1778
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,preservation,consistent_but_wrong,18,45,0.4
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,preservation,label_flips_orig_to_preserving,45,180,0.25
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,target_change_detected_in_expected_direction,18,45,0.4
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,target_change_missed,27,45,0.6
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,contrastive_change_detected,14,45,0.3111
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,detected_given_original_target_correct,18,28,0.6429
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,detected_given_original_vector_correct,2,3,0.6667
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,changing_target_label_correct,32,45,0.7111
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,changing_gold_vector_correct,7,45,0.1556
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,unintended_nontarget_label_changes,37,135,0.2741
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,triplets_with_any_unintended_change,22,45,0.4889
+Llama 3.2 3B,A,Llama 3.2 3B / A,all,change,nontarget_errors_on_changing_vs_expected,46,135,0.3407
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,preservation,orig_vs_preserving_consistency,20,42,0.4762
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,preservation,preserving_gold_vector_correct,8,42,0.1905
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,preservation,consistent_but_wrong,18,42,0.4286
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,preservation,label_flips_orig_to_preserving,42,168,0.25
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,target_change_detected_in_expected_direction,16,42,0.381
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,target_change_missed,26,42,0.619
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,contrastive_change_detected,12,42,0.2857
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,detected_given_original_target_correct,16,26,0.6154
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,detected_given_original_vector_correct,1,2,0.5
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,changing_target_label_correct,30,42,0.7143
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,changing_gold_vector_correct,6,42,0.1429
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,unintended_nontarget_label_changes,34,126,0.2698
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,triplets_with_any_unintended_change,21,42,0.5
+Llama 3.2 3B,A,Llama 3.2 3B / A,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,43,126,0.3413
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,overall,predicted_yes_rate,293,540,0.5426
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,exact_vector_accuracy,original,2,45,0.0444
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,exact_vector_accuracy,preserving,1,45,0.0222
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,exact_vector_accuracy,changing,2,45,0.0444
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,exact_vector_accuracy,all,5,135,0.037
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,preservation,orig_vs_preserving_consistency,30,45,0.6667
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,preservation,preserving_gold_vector_correct,1,45,0.0222
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,preservation,consistent_but_wrong,29,45,0.6444
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,preservation,label_flips_orig_to_preserving,24,180,0.1333
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,target_change_detected_in_expected_direction,19,45,0.4222
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,target_change_missed,26,45,0.5778
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,contrastive_change_detected,19,45,0.4222
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,detected_given_original_target_correct,19,34,0.5588
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,detected_given_original_vector_correct,2,2,1.0
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,changing_target_label_correct,27,45,0.6
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,changing_gold_vector_correct,2,45,0.0444
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,unintended_nontarget_label_changes,54,135,0.4
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,triplets_with_any_unintended_change,31,45,0.6889
+Llama 3.2 3B,B,Llama 3.2 3B / B,all,change,nontarget_errors_on_changing_vs_expected,66,135,0.4889
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,preservation,orig_vs_preserving_consistency,30,42,0.7143
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,preservation,preserving_gold_vector_correct,1,42,0.0238
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,preservation,consistent_but_wrong,29,42,0.6905
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,preservation,label_flips_orig_to_preserving,17,168,0.1012
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,target_change_detected_in_expected_direction,19,42,0.4524
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,target_change_missed,23,42,0.5476
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,contrastive_change_detected,19,42,0.4524
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,detected_given_original_target_correct,19,32,0.5938
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,detected_given_original_vector_correct,2,2,1.0
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,changing_target_label_correct,27,42,0.6429
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,changing_gold_vector_correct,2,42,0.0476
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,unintended_nontarget_label_changes,51,126,0.4048
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,triplets_with_any_unintended_change,29,42,0.6905
+Llama 3.2 3B,B,Llama 3.2 3B / B,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,64,126,0.5079
+Qwen3 8B,A,Qwen3 8B / A,all,overall,predicted_yes_rate,228,540,0.4222
+Qwen3 8B,A,Qwen3 8B / A,all,exact_vector_accuracy,original,12,45,0.2667
+Qwen3 8B,A,Qwen3 8B / A,all,exact_vector_accuracy,preserving,6,45,0.1333
+Qwen3 8B,A,Qwen3 8B / A,all,exact_vector_accuracy,changing,7,45,0.1556
+Qwen3 8B,A,Qwen3 8B / A,all,exact_vector_accuracy,all,25,135,0.1852
+Qwen3 8B,A,Qwen3 8B / A,all,preservation,orig_vs_preserving_consistency,28,45,0.6222
+Qwen3 8B,A,Qwen3 8B / A,all,preservation,preserving_gold_vector_correct,6,45,0.1333
+Qwen3 8B,A,Qwen3 8B / A,all,preservation,consistent_but_wrong,24,45,0.5333
+Qwen3 8B,A,Qwen3 8B / A,all,preservation,label_flips_orig_to_preserving,22,180,0.1222
+Qwen3 8B,A,Qwen3 8B / A,all,change,target_change_detected_in_expected_direction,17,45,0.3778
+Qwen3 8B,A,Qwen3 8B / A,all,change,target_change_missed,28,45,0.6222
+Qwen3 8B,A,Qwen3 8B / A,all,change,contrastive_change_detected,16,45,0.3556
+Qwen3 8B,A,Qwen3 8B / A,all,change,detected_given_original_target_correct,17,33,0.5152
+Qwen3 8B,A,Qwen3 8B / A,all,change,detected_given_original_vector_correct,4,12,0.3333
+Qwen3 8B,A,Qwen3 8B / A,all,change,changing_target_label_correct,28,45,0.6222
+Qwen3 8B,A,Qwen3 8B / A,all,change,changing_gold_vector_correct,7,45,0.1556
+Qwen3 8B,A,Qwen3 8B / A,all,change,unintended_nontarget_label_changes,37,135,0.2741
+Qwen3 8B,A,Qwen3 8B / A,all,change,triplets_with_any_unintended_change,24,45,0.5333
+Qwen3 8B,A,Qwen3 8B / A,all,change,nontarget_errors_on_changing_vs_expected,38,135,0.2815
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,preservation,orig_vs_preserving_consistency,28,42,0.6667
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,preservation,preserving_gold_vector_correct,6,42,0.1429
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,preservation,consistent_but_wrong,24,42,0.5714
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,preservation,label_flips_orig_to_preserving,18,168,0.1071
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,target_change_detected_in_expected_direction,16,42,0.381
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,target_change_missed,26,42,0.619
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,contrastive_change_detected,15,42,0.3571
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,detected_given_original_target_correct,16,31,0.5161
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,detected_given_original_vector_correct,3,10,0.3
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,changing_target_label_correct,26,42,0.619
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,changing_gold_vector_correct,5,42,0.119
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,unintended_nontarget_label_changes,37,126,0.2937
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,triplets_with_any_unintended_change,24,42,0.5714
+Qwen3 8B,A,Qwen3 8B / A,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,38,126,0.3016
+Qwen3 8B,B,Qwen3 8B / B,all,overall,predicted_yes_rate,111,540,0.2056
+Qwen3 8B,B,Qwen3 8B / B,all,exact_vector_accuracy,original,30,45,0.6667
+Qwen3 8B,B,Qwen3 8B / B,all,exact_vector_accuracy,preserving,26,45,0.5778
+Qwen3 8B,B,Qwen3 8B / B,all,exact_vector_accuracy,changing,30,45,0.6667
+Qwen3 8B,B,Qwen3 8B / B,all,exact_vector_accuracy,all,86,135,0.637
+Qwen3 8B,B,Qwen3 8B / B,all,preservation,orig_vs_preserving_consistency,36,45,0.8
+Qwen3 8B,B,Qwen3 8B / B,all,preservation,preserving_gold_vector_correct,26,45,0.5778
+Qwen3 8B,B,Qwen3 8B / B,all,preservation,consistent_but_wrong,12,45,0.2667
+Qwen3 8B,B,Qwen3 8B / B,all,preservation,label_flips_orig_to_preserving,9,180,0.05
+Qwen3 8B,B,Qwen3 8B / B,all,change,target_change_detected_in_expected_direction,32,45,0.7111
+Qwen3 8B,B,Qwen3 8B / B,all,change,target_change_missed,13,45,0.2889
+Qwen3 8B,B,Qwen3 8B / B,all,change,contrastive_change_detected,30,45,0.6667
+Qwen3 8B,B,Qwen3 8B / B,all,change,detected_given_original_target_correct,32,37,0.8649
+Qwen3 8B,B,Qwen3 8B / B,all,change,detected_given_original_vector_correct,26,30,0.8667
+Qwen3 8B,B,Qwen3 8B / B,all,change,changing_target_label_correct,40,45,0.8889
+Qwen3 8B,B,Qwen3 8B / B,all,change,changing_gold_vector_correct,30,45,0.6667
+Qwen3 8B,B,Qwen3 8B / B,all,change,unintended_nontarget_label_changes,12,135,0.0889
+Qwen3 8B,B,Qwen3 8B / B,all,change,triplets_with_any_unintended_change,9,45,0.2
+Qwen3 8B,B,Qwen3 8B / B,all,change,nontarget_errors_on_changing_vs_expected,14,135,0.1037
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,preservation,orig_vs_preserving_consistency,36,42,0.8571
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,preservation,preserving_gold_vector_correct,26,42,0.619
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,preservation,consistent_but_wrong,12,42,0.2857
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,preservation,label_flips_orig_to_preserving,6,168,0.0357
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,target_change_detected_in_expected_direction,29,42,0.6905
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,target_change_missed,13,42,0.3095
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,contrastive_change_detected,29,42,0.6905
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,detected_given_original_target_correct,29,34,0.8529
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,detected_given_original_vector_correct,23,27,0.8519
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,changing_target_label_correct,37,42,0.881
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,changing_gold_vector_correct,27,42,0.6429
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,unintended_nontarget_label_changes,12,126,0.0952
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,triplets_with_any_unintended_change,9,42,0.2143
+Qwen3 8B,B,Qwen3 8B / B,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,14,126,0.1111
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,overall,predicted_yes_rate,136,540,0.2519
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,exact_vector_accuracy,original,31,45,0.6889
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,exact_vector_accuracy,preserving,32,45,0.7111
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,exact_vector_accuracy,changing,25,45,0.5556
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,exact_vector_accuracy,all,88,135,0.6519
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,preservation,orig_vs_preserving_consistency,38,45,0.8444
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,preservation,preserving_gold_vector_correct,32,45,0.7111
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,preservation,consistent_but_wrong,8,45,0.1778
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,preservation,label_flips_orig_to_preserving,7,180,0.0389
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,target_change_detected_in_expected_direction,35,45,0.7778
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,target_change_missed,10,45,0.2222
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,contrastive_change_detected,34,45,0.7556
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,detected_given_original_target_correct,35,42,0.8333
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,detected_given_original_vector_correct,24,31,0.7742
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,changing_target_label_correct,38,45,0.8444
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,changing_gold_vector_correct,25,45,0.5556
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,unintended_nontarget_label_changes,24,135,0.1778
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,triplets_with_any_unintended_change,16,45,0.3556
+Claude Opus 5.5,A,Claude Opus 5.5 / A,all,change,nontarget_errors_on_changing_vs_expected,19,135,0.1407
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,preservation,orig_vs_preserving_consistency,35,42,0.8333
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,preservation,preserving_gold_vector_correct,29,42,0.6905
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,preservation,consistent_but_wrong,8,42,0.1905
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,preservation,label_flips_orig_to_preserving,7,168,0.0417
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,target_change_detected_in_expected_direction,33,42,0.7857
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,target_change_missed,9,42,0.2143
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,contrastive_change_detected,32,42,0.7619
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,detected_given_original_target_correct,33,39,0.8462
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,detected_given_original_vector_correct,22,28,0.7857
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,changing_target_label_correct,36,42,0.8571
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,changing_gold_vector_correct,24,42,0.5714
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,unintended_nontarget_label_changes,23,126,0.1825
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,triplets_with_any_unintended_change,15,42,0.3571
+Claude Opus 5.5,A,Claude Opus 5.5 / A,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,18,126,0.1429
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,overall,predicted_yes_rate,104,540,0.1926
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,exact_vector_accuracy,original,38,45,0.8444
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,exact_vector_accuracy,preserving,37,45,0.8222
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,exact_vector_accuracy,changing,34,45,0.7556
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,exact_vector_accuracy,all,109,135,0.8074
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,preservation,orig_vs_preserving_consistency,44,45,0.9778
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,preservation,preserving_gold_vector_correct,37,45,0.8222
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,preservation,consistent_but_wrong,7,45,0.1556
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,preservation,label_flips_orig_to_preserving,1,180,0.0056
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,target_change_detected_in_expected_direction,40,45,0.8889
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,target_change_missed,5,45,0.1111
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,contrastive_change_detected,40,45,0.8889
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,detected_given_original_target_correct,40,43,0.9302
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,detected_given_original_vector_correct,35,38,0.9211
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,changing_target_label_correct,42,45,0.9333
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,changing_gold_vector_correct,34,45,0.7556
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,unintended_nontarget_label_changes,12,135,0.0889
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,triplets_with_any_unintended_change,11,45,0.2444
+Claude Opus 5.5,B,Claude Opus 5.5 / B,all,change,nontarget_errors_on_changing_vs_expected,9,135,0.0667
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,preservation,orig_vs_preserving_consistency,41,42,0.9762
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,preservation,preserving_gold_vector_correct,34,42,0.8095
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,preservation,consistent_but_wrong,7,42,0.1667
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,preservation,label_flips_orig_to_preserving,1,168,0.006
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,target_change_detected_in_expected_direction,38,42,0.9048
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,target_change_missed,4,42,0.0952
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,contrastive_change_detected,38,42,0.9048
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,detected_given_original_target_correct,38,40,0.95
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,detected_given_original_vector_correct,33,35,0.9429
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,changing_target_label_correct,40,42,0.9524
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,changing_gold_vector_correct,32,42,0.7619
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,unintended_nontarget_label_changes,12,126,0.0952
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,triplets_with_any_unintended_change,11,42,0.2619
+Claude Opus 5.5,B,Claude Opus 5.5 / B,excluding_borderline,change,nontarget_errors_on_changing_vs_expected,9,126,0.0714

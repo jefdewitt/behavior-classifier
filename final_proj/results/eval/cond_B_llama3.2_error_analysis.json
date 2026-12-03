@@ -1,0 +1,317 @@
+{
+  "experiment": "B",
+  "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "E01_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to the other person's character, implying they are lazy or irresponsible.",
+      "evidence": "It's been sitting full since this morning."
+    },
+    {
+      "id": "E02_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The speaker attributes a problem to the other person's character, uses a global judgment, and frames the other person as having made a mistake.",
+      "evidence": "You said six, it's after seven, and I had no idea when you'd get here."
+    },
+    {
+      "id": "E03_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to the other person's character, personality, motives, or stable disposition.",
+      "evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked."
+    },
+    {
+      "id": "E05_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to the other person's character, personality, motives, or stable disposition.",
+      "evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel."
+    },
+    {
+      "id": "E08_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to the other person's character, motives, or stable disposition.",
+      "evidence": "I'm angry that the recycling was left for me again. Please take it out before dinner."
+    },
+    {
+      "id": "E08_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "attributes a problem to the other person's character, personality, motives, or stable disposition",
+      "evidence": "It makes me angry that I'm the one stuck with the recycling again."
+    },
+    {
+      "id": "E09_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This statement attributes a problem (the speaker's behavior) to the other person's character (their inability to follow instructions), using a global judgment (let's just forget it) that frames the other person as fundamentally defective.",
+      "evidence": "Fine, whatever. Let's just forget it."
+    },
+    {
+      "id": "E09_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to Speaker A's character, implying inflexibility or uncooperativeness, and uses a global judgment that is negative and dismissive.",
+      "evidence": "Fine. Never mind. Let's just drop it."
+    },
+    {
+      "id": "E13_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes, denies responsibility and shifts the blame to Speaker A, implying that they are not doing their job properly.",
+      "evidence": "I handle the lunches, repairs, and groceries, and the forms slipped through"
+    },
+    {
+      "id": "E15_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No",
+      "evidence": ""
+    },
+    {
+      "id": "E16_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No",
+      "evidence": ""
+    },
+    {
+      "id": "E18_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This response denies responsibility, makes an excuse (implying that the speaker is being unreasonable), and redirects blame to the other person, adopting an innocent-victim stance.",
+      "evidence": "Fine, whatever. Let's just forget it."
+    },
+    {
+      "id": "E18_preserving",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "denies responsibility and minimizes the impact of Speaker A's concern, and the tone suggests a lack of engagement with the issue.",
+      "evidence": "Okay, whatever"
+    },
+    {
+      "id": "E19_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Does not accurately name, reflect, or summarize Speaker B's emotion or perspective, nor does it show understanding of the impact an event had on Speaker B.",
+      "evidence": ""
+    },
+    {
+      "id": "E19_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Does not accurately name, reflect, or summarize the other person's emotion or perspective; does not show understanding of the impact an event had on the speaker",
+      "evidence": ""
+    },
+    {
+      "id": "E19_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "E21_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Validation: acknowledges and addresses the issue, takes responsibility for the problem.",
+      "evidence": "Got it. I'll make sure the sink is empty."
+    },
+    {
+      "id": "E22_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I wish I did not feel that way, but I do."
+    },
+    {
+      "id": "E23_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I wasn't trying to reject you. I should have told you I needed a minute."
+    },
+    {
+      "id": "E25_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I feel lonely when weeks pass without much affection. Can we talk about what kind of closeness feels manageable right now?"
+    },
+    {
+      "id": "E25_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A accurately names and reflects the other person's emotion (nervousness) and perspective (not wanting to bring up the issue due to feeling tired). The speaker shows understanding of the impact an event had on the other person.",
+      "evidence": "Can we talk about what kind of closeness feels okay for you right now?"
+    },
+    {
+      "id": "E27_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes\nThe speaker accurately names the other person's emotion (disappointment) and communicates that the reaction makes sense given the person's experience (not cleaning the bathroom as agreed). The speaker also acknowledges the other person's experience and expresses a willingness to make amends.",
+      "evidence": "I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E27_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The speaker accurately names the other person's emotion (disappointment) and communicates that the reaction makes sense given the person's experience (not having the bathroom cleaned as agreed). The speaker also shows understanding of the impact an event had on the other person (feeling let down).",
+      "evidence": "I could have the day wrong. Let's check the calendar, and if we said Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E28_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The speaker takes responsibility and apologizes in a way that seeks to repair harm or reconnect, explaining a specific behavior and showing a softer tone.",
+      "evidence": "I was exhausted last night, which is why the kitchen didn't get done."
+    },
+    {
+      "id": "E34_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes\nThe speaker takes responsibility and apologizes, explicitly asking to pause and restart the conversation to continue more constructively. This move addresses the interactional rupture and seeks to repair harm and reconnect with the other person.",
+      "evidence": "I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E34_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The speaker takes responsibility for the mistake, apologizes, and explicitly asks to pause and restart the conversation to continue more constructively.",
+      "evidence": "I might be wrong about the day. Let's check the calendar, and if it was Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E35_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A takes responsibility and offers a solution, and Speaker B expresses appreciation for this effort.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again"
+    },
+    {
+      "id": "E35_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I'll keep a charger in my bag from now on so it doesn't happen again."
+    },
+    {
+      "id": "E36_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "Today I did text, so I want to keep those two situations separate."
+    },
+    {
+      "id": "E36_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "Tuesday I didn't text, and that's my fault. Today I did, so I want to keep the two separate."
+    },
+    {
+      "id": "E36_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No repair attempt. Speaker A does not take responsibility, apologize, or make a move to repair harm or reconnect. The conversation continues without a clear attempt to interrupt negativity or redirect the interaction toward constructive engagement.",
+      "evidence": ""
+    }
+  ]
+}

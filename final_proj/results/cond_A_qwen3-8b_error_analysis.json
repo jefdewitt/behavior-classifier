@@ -1,0 +1,87 @@
+{
+  "experiment": "A",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T01_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A directly criticizes Speaker B's behavior by stating it interferes with conversation.",
+      "evidence": "It's hard to talk when you're looking at the screen."
+    },
+    {
+      "id": "T02_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A is pointing out the negative consequence of Maya staying up late, implying that Speaker B is not handling the responsibility.",
+      "evidence": "When she stays up past nine, I'm the one dealing with her the next morning, and that part falls on me."
+    },
+    {
+      "id": "T03_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker B acknowledges being blamed, which indicates a form of criticism directed at them.",
+      "evidence": "You're blaming me for canceling"
+    },
+    {
+      "id": "T07_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "The focal turn does not validate Speaker B’s experience; it reflects Speaker A’s personal reaction, not an affirmation of Speaker B’s feelings.",
+      "evidence": ""
+    },
+    {
+      "id": "T07_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A provides reassurance that the bills are covered and payday is approaching, validating the situation.",
+      "evidence": "The bills are all covered, and payday is Friday, so we're fine."
+    },
+    {
+      "id": "T08_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The speaker is seeking validation by requesting direct communication from Speaker B.",
+      "evidence": "Please tell me directly when you need space."
+    },
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This is a repair attempt to de-escalate and establish a temporary boundary.",
+      "evidence": "I need ten minutes of quiet. I can't deal with this right now."
+    },
+    {
+      "id": "T10_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "The question does not attempt to resolve a conflict, clarify misunderstanding, or reorient the conversation.",
+      "evidence": ""
+    }
+  ]
+}

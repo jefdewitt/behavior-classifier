@@ -1,0 +1,27 @@
+{
+  "experiment": "B",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This is an explicit, time-bounded pause request during an escalating exchange, so it reads as a temporary break rather than an exit. Confidence is limited because there is no stated plan to return, no acknowledgment of B's complaint, and \"I can't deal with this\" leans toward escaping discomfort.",
+      "evidence": "I need ten minutes of quiet."
+    },
+    {
+      "id": "T10_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A drops the escalating 'I should not have to...' exchange and asks a bounded question about B's unmet need, which steers the conflict toward constructive engagement. The repair is implicit, with no apology or statement of care.",
+      "evidence": "What did you need from me tonight?"
+    }
+  ]
+}

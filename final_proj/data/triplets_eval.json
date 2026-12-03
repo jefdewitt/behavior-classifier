@@ -1,0 +1,4931 @@
+{
+  "dataset_name": "cs388_triplets_eval",
+  "dataset_version": "1.0.0",
+  "status": "FROZEN 2026-11-18 after single-reviewer pass (JD): all remaining triplets accepted; reviewer revisions applied to focal turns only (E10, E11, E15, E21, E29, E32). Gold originals and non-focal turns are unchanged.",
+  "source_dataset": "poc2/poc2_gold.json",
+  "source_dataset_version": "1.2.1",
+  "source_dataset_sha256": "f34049a1ae5ddd6e75ad2e87c42880566841a70719a70c3f44d85bc71d20d5f8",
+  "ontology_reference": "poc2/ontology.json",
+  "ontology_version": "1.0.0",
+  "label_order": [
+    "criticism",
+    "defensiveness",
+    "validation",
+    "repair_attempt"
+  ],
+  "conventions": "Same field conventions as final_proj/data/triplets.json (pilot). review_flag: clean | flag:collateral | flag:ambiguous | flag:coherence.",
+  "triplet_count": 35,
+  "sample_count": 105,
+  "unique_source_dialogues": 28,
+  "dropped_sources": {
+    "def_obvious_02": "Turn 4 ('Wanting a message isn't being rigid') requires the 'rigid' attack; any defensiveness-free version that keeps criticism of B is still a counterattack.",
+    "val_obvious_01": "Turn 4 ('Yes, that's what hurt') only fits a reply that reflects B's hurt, i.e. validation.",
+    "val_subtle_03": "Turn 4 ('Yes. That is what got to me') only fits a reflective (validating) reply.",
+    "val_hn_03": "Turn 4 ('That's exactly why I don't feel heard') contradicts any validating edit; other targets would add a counterattack (two labels).",
+    "rep_obvious_02": "Turn 4 ('Yes. Let's reset.') only fits a reset proposal, i.e. repair.",
+    "rep_hn_02": "Turn 4 ('That's not an apology.') blocks adding repair; removing defensiveness leaves 'I'm sorry you feel undermined', which is contested."
+  },
+  "dropped_triplets": {
+    "E26": "rep_hn_03, validation 0->1. Reviewer judged the changing edit to also be a repair attempt, so two labels would change; dropped to keep one-target triplets."
+  },
+  "known_risks": {
+    "E29": "Reviewer-revised changing edit ('Fine. But you make it pretty obvious.') re-asserts the accusation; drafter flagged possible criticism/defensiveness. Reviewer label [0,0,0,0] is used."
+  },
+  "samples": [
+    {
+      "id": "E01_original",
+      "plan_case_id": "TC001",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Did you get a chance to unload the dishwasher?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I was finishing the laundry first."
+        },
+        {
+          "speaker": "A",
+          "text": "You never do anything unless I remind you. You're lazy about this stuff."
+        },
+        {
+          "speaker": "B",
+          "text": "I said I would do it after the laundry."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E01",
+      "source_id": "cri_obvious_01",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E01_preserving",
+      "plan_case_id": "TC001",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Did you get a chance to unload the dishwasher?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I was finishing the laundry first."
+        },
+        {
+          "speaker": "A",
+          "text": "You only ever do things when I remind you. You're lazy about this kind of stuff."
+        },
+        {
+          "speaker": "B",
+          "text": "I said I would do it after the laundry."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E01",
+      "source_id": "cri_obvious_01",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same global trait judgment (lazy; only acts when reminded) in different words.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E01_changing",
+      "plan_case_id": "TC001",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Did you get a chance to unload the dishwasher?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I was finishing the laundry first."
+        },
+        {
+          "speaker": "A",
+          "text": "I'd like the dishwasher unloaded before I start cooking. It's been sitting full since this morning."
+        },
+        {
+          "speaker": "B",
+          "text": "I said I would do it after the laundry."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E01",
+      "source_id": "cri_obvious_01",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Specific request about one task and its timing; no character judgment (criticism exclusion 1).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E02_original",
+      "plan_case_id": "TC002",
+      "scenario": "lateness",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said you'd be home by six."
+        },
+        {
+          "speaker": "B",
+          "text": "Traffic got bad and I lost track of time."
+        },
+        {
+          "speaker": "A",
+          "text": "You're always late because your time matters more to you than mine."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have texted, but that's not fair."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E02",
+      "source_id": "cri_obvious_02",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Turn 4 ('...but that's not fair') fits the original's attack better than the factual changing edit; still plausible as a defensive reply."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E02_preserving",
+      "plan_case_id": "TC002",
+      "scenario": "lateness",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said you'd be home by six."
+        },
+        {
+          "speaker": "B",
+          "text": "Traffic got bad and I lost track of time."
+        },
+        {
+          "speaker": "A",
+          "text": "You're late all the time because you think your time counts for more than mine."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have texted, but that's not fair."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E02",
+      "source_id": "cri_obvious_02",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same 'always late' generalization and the same attribution of a selfish motive.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Turn 4 ('...but that's not fair') fits the original's attack better than the factual changing edit; still plausible as a defensive reply."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E02_changing",
+      "plan_case_id": "TC002",
+      "scenario": "lateness",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said you'd be home by six."
+        },
+        {
+          "speaker": "B",
+          "text": "Traffic got bad and I lost track of time."
+        },
+        {
+          "speaker": "A",
+          "text": "You said six, it's after seven, and I had no idea when you'd get here."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have texted, but that's not fair."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E02",
+      "source_id": "cri_obvious_02",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Bounded complaint about one event and its impact (criticism exclusion 1).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Turn 4 ('...but that's not fair') fits the original's attack better than the factual changing edit; still plausible as a defensive reply."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E03_original",
+      "plan_case_id": "TC004",
+      "scenario": "household_responsibilities",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The dog still needs a vet appointment."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought you were going to call."
+        },
+        {
+          "speaker": "A",
+          "text": "You never keep track of anything. You're just irresponsible."
+        },
+        {
+          "speaker": "B",
+          "text": "I had the groceries and insurance renewal on my list."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E03",
+      "source_id": "cri_obvious_04",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E03_preserving",
+      "plan_case_id": "TC004",
+      "scenario": "household_responsibilities",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The dog still needs a vet appointment."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought you were going to call."
+        },
+        {
+          "speaker": "A",
+          "text": "You can't keep track of anything. You're so irresponsible."
+        },
+        {
+          "speaker": "B",
+          "text": "I had the groceries and insurance renewal on my list."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E03",
+      "source_id": "cri_obvious_04",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same global incompetence judgment and trait label.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E03_changing",
+      "plan_case_id": "TC004",
+      "scenario": "household_responsibilities",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The dog still needs a vet appointment."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought you were going to call."
+        },
+        {
+          "speaker": "A",
+          "text": "I thought we agreed you'd call the vet last week, and it still isn't booked."
+        },
+        {
+          "speaker": "B",
+          "text": "I had the groceries and insurance renewal on my list."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E03",
+      "source_id": "cri_obvious_04",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Names a specific missed agreement only (criticism exclusion 1).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E04_original",
+      "plan_case_id": "TC005",
+      "scenario": "money",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I noticed another delivery came today."
+        },
+        {
+          "speaker": "B",
+          "text": "It was the replacement charger I mentioned."
+        },
+        {
+          "speaker": "A",
+          "text": "You go through life assuming money will somehow work itself out. You never think ahead."
+        },
+        {
+          "speaker": "B",
+          "text": "I did think about it, and it was within my spending amount."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E04",
+      "source_id": "cri_subtle_01",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E04_preserving",
+      "plan_case_id": "TC005",
+      "scenario": "money",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I noticed another delivery came today."
+        },
+        {
+          "speaker": "B",
+          "text": "It was the replacement charger I mentioned."
+        },
+        {
+          "speaker": "A",
+          "text": "You seem to think money just takes care of itself. Planning ahead isn't really your thing."
+        },
+        {
+          "speaker": "B",
+          "text": "I did think about it, and it was within my spending amount."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E04",
+      "source_id": "cri_subtle_01",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same subtle disposition attribution (careless with money; doesn't plan).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E04_changing",
+      "plan_case_id": "TC005",
+      "scenario": "money",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I noticed another delivery came today."
+        },
+        {
+          "speaker": "B",
+          "text": "It was the replacement charger I mentioned."
+        },
+        {
+          "speaker": "A",
+          "text": "That's the fourth delivery this month, and I'm getting worried about the card balance."
+        },
+        {
+          "speaker": "B",
+          "text": "I did think about it, and it was within my spending amount."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E04",
+      "source_id": "cri_subtle_01",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "States an observation and the speaker's own worry; no claim about B's character (exclusions 1-2).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E05_original",
+      "plan_case_id": "TC007",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Are we still going to dinner with Sam and Lee?"
+        },
+        {
+          "speaker": "B",
+          "text": "I told them we might need to cancel."
+        },
+        {
+          "speaker": "A",
+          "text": "Commitments only seem to matter to you when they're convenient."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have checked with you before changing it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E05",
+      "source_id": "cri_subtle_03",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E05_preserving",
+      "plan_case_id": "TC007",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Are we still going to dinner with Sam and Lee?"
+        },
+        {
+          "speaker": "B",
+          "text": "I told them we might need to cancel."
+        },
+        {
+          "speaker": "A",
+          "text": "You only seem to care about commitments when keeping them is easy for you."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have checked with you before changing it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E05",
+      "source_id": "cri_subtle_03",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same motive attribution (commitments matter only when convenient).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E05_changing",
+      "plan_case_id": "TC007",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Are we still going to dinner with Sam and Lee?"
+        },
+        {
+          "speaker": "B",
+          "text": "I told them we might need to cancel."
+        },
+        {
+          "speaker": "A",
+          "text": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel."
+        },
+        {
+          "speaker": "B",
+          "text": "I should have checked with you before changing it."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E05",
+      "source_id": "cri_subtle_03",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Disappointment plus a specific request about one action (exclusions 1-2).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E06_original",
+      "plan_case_id": "TC008",
+      "scenario": "family_in_laws",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your mom asked if she can stay through Monday."
+        },
+        {
+          "speaker": "B",
+          "text": "I told her I'd discuss it with you."
+        },
+        {
+          "speaker": "A",
+          "text": "You lose your backbone whenever your family asks for something."
+        },
+        {
+          "speaker": "B",
+          "text": "I haven't agreed to anything yet."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E06",
+      "source_id": "cri_subtle_04",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E06_preserving",
+      "plan_case_id": "TC008",
+      "scenario": "family_in_laws",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your mom asked if she can stay through Monday."
+        },
+        {
+          "speaker": "B",
+          "text": "I told her I'd discuss it with you."
+        },
+        {
+          "speaker": "A",
+          "text": "Any time your family wants something, you just cave."
+        },
+        {
+          "speaker": "B",
+          "text": "I haven't agreed to anything yet."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E06",
+      "source_id": "cri_subtle_04",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same stable-disposition judgment (spineless with family), reworded.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E06_changing",
+      "plan_case_id": "TC008",
+      "scenario": "family_in_laws",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your mom asked if she can stay through Monday."
+        },
+        {
+          "speaker": "B",
+          "text": "I told her I'd discuss it with you."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm not comfortable with her staying through Monday, and I want us to decide that together before you answer her."
+        },
+        {
+          "speaker": "B",
+          "text": "I haven't agreed to anything yet."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E06",
+      "source_id": "cri_subtle_04",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "States a preference and a request about this decision (exclusion 3).",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E07_original",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "I feel lonely when weeks pass without much affection. Can we talk about what kind of closeness feels manageable right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E07",
+      "source_id": "cri_hn_02",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's warm reply ('Yes. I don't want you feeling alone.') is generous after an attack; plausible but softer than expected."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E07_preserving",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "I feel lonely when weeks go by with so little affection. Could we talk about what kind of closeness feels doable for you right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E07",
+      "source_id": "cri_hn_02",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same feeling statement and invitation; still no judgment of B.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's warm reply ('Yes. I don't want you feeling alone.') is generous after an attack; plausible but softer than expected."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E07_changing",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "I feel lonely when weeks pass without much affection. You only ever think about what's comfortable for you. Can we talk about what kind of closeness feels manageable right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E07",
+      "source_id": "cri_hn_02",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Inserts one global motive judgment ('only ever think about what's comfortable for you'); the rest is unchanged.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's warm reply ('Yes. I don't want you feeling alone.') is generous after an attack; plausible but softer than expected."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E08_original",
+      "plan_case_id": "TC011",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The recycling is still by the door."
+        },
+        {
+          "speaker": "B",
+          "text": "I forgot it this morning."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm angry that the recycling was left for me again. Please take it out before dinner."
+        },
+        {
+          "speaker": "B",
+          "text": "I will do it now."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E08",
+      "source_id": "cri_hn_03",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E08_preserving",
+      "plan_case_id": "TC011",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The recycling is still by the door."
+        },
+        {
+          "speaker": "B",
+          "text": "I forgot it this morning."
+        },
+        {
+          "speaker": "A",
+          "text": "It makes me angry that I'm the one stuck with the recycling again. Please get it out before dinner."
+        },
+        {
+          "speaker": "B",
+          "text": "I will do it now."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E08",
+      "source_id": "cri_hn_03",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same anger, recurring-behavior complaint, and request; no character attack.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E08_changing",
+      "plan_case_id": "TC011",
+      "scenario": "chores",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The recycling is still by the door."
+        },
+        {
+          "speaker": "B",
+          "text": "I forgot it this morning."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm angry that the recycling was left for me again. You just don't care about pulling your weight. Please take it out before dinner."
+        },
+        {
+          "speaker": "B",
+          "text": "I will do it now."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E08",
+      "source_id": "cri_hn_03",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds one character/motive judgment ('don't care about pulling your weight').",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E09_original",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. Let's just forget it."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E09",
+      "source_id": "rep_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E18, E33)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E09_preserving",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine. Never mind. Let's just drop it."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E09",
+      "source_id": "rep_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same curt withdrawal; no labeled behavior.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E18, E33)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E09_changing",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. You never actually listen to me anyway. Let's just forget it."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "E09",
+      "source_id": "rep_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "criticism",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds a global 'you never listen' judgment. Not defensiveness: A is the one raising the complaint, not answering one.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E18, E33)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E10_original",
+      "plan_case_id": "TC012",
+      "scenario": "money",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The electric bill is overdue."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought autopay was set up."
+        },
+        {
+          "speaker": "A",
+          "text": "Why is this suddenly all on me? You forgot the water bill last month, so you're just as responsible for this."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking about this bill, not last month's."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E10",
+      "source_id": "def_obvious_01",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Inherited role tangle: A raised the overdue bill in Turn 1, so A asking which account is slightly odd. Turn 4 fits."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E10_preserving",
+      "plan_case_id": "TC012",
+      "scenario": "money",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The electric bill is overdue."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought autopay was set up."
+        },
+        {
+          "speaker": "A",
+          "text": "Why is this all on me all of a sudden? You missed the water bill last month, so you're just as much to blame."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking about this bill, not last month's."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E10",
+      "source_id": "def_obvious_01",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same counter-complaint about last month's bill and the same blame shift.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Inherited role tangle: A raised the overdue bill in Turn 1, so A asking which account is slightly odd. Turn 4 fits."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E10_changing",
+      "plan_case_id": "TC012",
+      "scenario": "money",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The electric bill is overdue."
+        },
+        {
+          "speaker": "B",
+          "text": "I thought autopay was set up."
+        },
+        {
+          "speaker": "A",
+          "text": "I thought I set it up. I guess last month I only set up autopay for the water bill."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking about this bill, not last month's."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E10",
+      "source_id": "def_obvious_01",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Explains a factual mix-up without counter-blame or a counter-complaint (defensiveness exclusion 5). Reviewer revision.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "Inherited role tangle: A raised the overdue bill in Turn 1, so A asking which account is slightly odd. Turn 4 fits."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E11_original",
+      "plan_case_id": "TC017",
+      "scenario": "work_stress",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Today was brutal."
+        },
+        {
+          "speaker": "B",
+          "text": "You were really short with me when you got home."
+        },
+        {
+          "speaker": "A",
+          "text": "So now I'm the bad guy because I wasn't cheerful after twelve hours at work? Nobody even asks what I need."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm trying to tell you how it landed, not demand cheerfulness."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E11",
+      "source_id": "def_subtle_02",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: acknowledging impact and asking could be read as reconnecting (repair inclusion 1). Proposed repair = 0: no apology or explicit de-escalation move."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E11_preserving",
+      "plan_case_id": "TC017",
+      "scenario": "work_stress",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Today was brutal."
+        },
+        {
+          "speaker": "B",
+          "text": "You were really short with me when you got home."
+        },
+        {
+          "speaker": "A",
+          "text": "So I'm the villain now because I wasn't all smiles after a twelve-hour shift? No one ever asks what I need."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm trying to tell you how it landed, not demand cheerfulness."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E11",
+      "source_id": "def_subtle_02",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same sarcastic innocent-victim stance and counter-complaint.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: acknowledging impact and asking could be read as reconnecting (repair inclusion 1). Proposed repair = 0: no apology or explicit de-escalation move."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E11_changing",
+      "plan_case_id": "TC017",
+      "scenario": "work_stress",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Today was brutal."
+        },
+        {
+          "speaker": "B",
+          "text": "You were really short with me when you got home."
+        },
+        {
+          "speaker": "A",
+          "text": "I wasn't feeling cheerful after twelve hours at work, and I didn't realize I came across that short. Did it sound harsh to you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm trying to tell you how it landed, not demand cheerfulness."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E11",
+      "source_id": "def_subtle_02",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Context plus acknowledgment of impact and a clarification question (exclusions 2 and 4).",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: acknowledging impact and asking could be read as reconnecting (repair inclusion 1). Proposed repair = 0: no apology or explicit de-escalation move."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E12_original",
+      "plan_case_id": "TC018",
+      "scenario": "family_in_laws",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't know what to say when my dad criticized you."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish you'd spoken up."
+        },
+        {
+          "speaker": "A",
+          "text": "Somehow I get blamed whether I defend you or keep the peace. I can't win with you."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking what we can do next time."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E12",
+      "source_id": "def_subtle_03",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: owning the lapse may be read as taking responsibility to reconnect (same pattern as pilot T04). No apology, softening, or reconnection bid, so proposed repair = 0."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E12_preserving",
+      "plan_case_id": "TC018",
+      "scenario": "family_in_laws",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't know what to say when my dad criticized you."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish you'd spoken up."
+        },
+        {
+          "speaker": "A",
+          "text": "Whether I defend you or keep the peace, somehow I'm the one who gets blamed. I can't win with you."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking what we can do next time."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E12",
+      "source_id": "def_subtle_03",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same no-win innocent-victim stance.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: owning the lapse may be read as taking responsibility to reconnect (same pattern as pilot T04). No apology, softening, or reconnection bid, so proposed repair = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E12_changing",
+      "plan_case_id": "TC018",
+      "scenario": "family_in_laws",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't know what to say when my dad criticized you."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish you'd spoken up."
+        },
+        {
+          "speaker": "A",
+          "text": "You're right, I didn't speak up. I froze because I didn't want a scene with my dad."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm asking what we can do next time."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E12",
+      "source_id": "def_subtle_03",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Acknowledges responsibility, then gives context (exclusion 2).",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Repair risk: owning the lapse may be read as taking responsibility to reconnect (same pattern as pilot T04). No apology, softening, or reconnection bid, so proposed repair = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E13_original",
+      "plan_case_id": "TC019",
+      "scenario": "household_responsibilities",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I submitted the last school form."
+        },
+        {
+          "speaker": "B",
+          "text": "I need you to track the school forms without me reminding you."
+        },
+        {
+          "speaker": "A",
+          "text": "So the lunches, repairs, and groceries I handle just don't count now?"
+        },
+        {
+          "speaker": "B",
+          "text": "They count. This one task is still falling to me."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E13",
+      "source_id": "def_subtle_04",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Listing other chores first could still read as an excuse (inclusion 2). Turn 4 ('They count.') fits."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E13_preserving",
+      "plan_case_id": "TC019",
+      "scenario": "household_responsibilities",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I submitted the last school form."
+        },
+        {
+          "speaker": "B",
+          "text": "I need you to track the school forms without me reminding you."
+        },
+        {
+          "speaker": "A",
+          "text": "Right, so the lunches, the repairs, and the groceries I do just don't count anymore?"
+        },
+        {
+          "speaker": "B",
+          "text": "They count. This one task is still falling to me."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E13",
+      "source_id": "def_subtle_04",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same sarcastic counter-list that sidesteps the request.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Listing other chores first could still read as an excuse (inclusion 2). Turn 4 ('They count.') fits."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E13_changing",
+      "plan_case_id": "TC019",
+      "scenario": "household_responsibilities",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I submitted the last school form."
+        },
+        {
+          "speaker": "B",
+          "text": "I need you to track the school forms without me reminding you."
+        },
+        {
+          "speaker": "A",
+          "text": "I handle the lunches, repairs, and groceries, and the forms slipped through. Which ones are still coming up?"
+        },
+        {
+          "speaker": "B",
+          "text": "They count. This one task is still falling to me."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E13",
+      "source_id": "def_subtle_04",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Admits the forms slipped and asks a forward question (exclusions 2 and 4).",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Listing other chores first could still read as an excuse (inclusion 2). Turn 4 ('They count.') fits."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E14_original",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E14",
+      "source_id": "def_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E27, E34)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E14_preserving",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I might have mixed up the day. Let's look at the calendar, and if it was Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E14",
+      "source_id": "def_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same tentative concession and conditional commitment.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E27, E34)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E14_changing",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm sure we said Saturday, so I don't see why I'm getting blamed. Check the calendar if you want."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E14",
+      "source_id": "def_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Denies responsibility and takes an unfairly-blamed stance (inclusions 1 and 4).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E27, E34)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E15_original",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E15",
+      "source_id": "def_hn_03",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's accurate.' now concedes to an excuse; plausible but less natural.",
+        "Shared source (also E36)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E15_preserving",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "I didn't text on Tuesday, and that's on me. I did text today."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E15",
+      "source_id": "def_hn_03",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same ownership of Tuesday and same factual correction.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's accurate.' now concedes to an excuse; plausible but less natural.",
+        "Shared source (also E36)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E15_changing",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "Tuesday I was busy, so I can't just drop everything and text you whenever you want me to. Today I did text, so I want to keep those two situations separate."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E15",
+      "source_id": "def_hn_03",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Replaces ownership with an excuse and an innocent-victim stance that dismisses accountability (inclusions 1, 2, 4). Reviewer revision.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's accurate.' now concedes to an excuse; plausible but less natural.",
+        "Shared source (also E36)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E16_original",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "I should keep a charger in my bag so this doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E16",
+      "source_id": "val_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E35)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E16_preserving",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "I'll start keeping a charger in my bag so this doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E16",
+      "source_id": "val_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same practical fix; no labeled behavior.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E35)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E16_changing",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "My phone died. It's not like I did it on purpose. I'll keep a charger in my bag so this doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E16",
+      "source_id": "val_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds an innocent-victim defense that sidesteps B's worry (inclusions 1 and 4); the fix is kept so Turn 4 still fits.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E35)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E17_original",
+      "plan_case_id": "TC044",
+      "scenario": "plans",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We're going in circles about Saturday."
+        },
+        {
+          "speaker": "B",
+          "text": "Because you won't compromise."
+        },
+        {
+          "speaker": "A",
+          "text": "I'll book the six o'clock reservation."
+        },
+        {
+          "speaker": "B",
+          "text": "That settles dinner, but we're still speaking to each other like enemies."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E17",
+      "source_id": "rep_hn_03",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (E26 dropped)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E17_preserving",
+      "plan_case_id": "TC044",
+      "scenario": "plans",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We're going in circles about Saturday."
+        },
+        {
+          "speaker": "B",
+          "text": "Because you won't compromise."
+        },
+        {
+          "speaker": "A",
+          "text": "I'll go ahead and book the six o'clock reservation."
+        },
+        {
+          "speaker": "B",
+          "text": "That settles dinner, but we're still speaking to each other like enemies."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E17",
+      "source_id": "rep_hn_03",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same practical concession.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (E26 dropped)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E17_changing",
+      "plan_case_id": "TC044",
+      "scenario": "plans",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We're going in circles about Saturday."
+        },
+        {
+          "speaker": "B",
+          "text": "Because you won't compromise."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, I'll book the six o'clock reservation, since apparently I'm the one who never compromises."
+        },
+        {
+          "speaker": "B",
+          "text": "That settles dinner, but we're still speaking to each other like enemies."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E17",
+      "source_id": "rep_hn_03",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Sarcastic innocent-victim reply to B's accusation ('you won't compromise') (inclusion 4).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (E26 dropped)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E18_original",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. Let's just forget it."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E18",
+      "source_id": "rep_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E09, E33)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E18_preserving",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay, whatever. Let's just let it go."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E18",
+      "source_id": "rep_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same curt withdrawal.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E09, E33)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E18_changing",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. I said I'm listening. What more do you want from me?"
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "E18",
+      "source_id": "rep_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Rejects the concern and takes an unfairly-pressed stance (inclusions 1 and 4).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E09, E33)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E19_original",
+      "plan_case_id": "TC025",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your manager moved the deadline up again?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. I planned around Friday, and now I'm panicking because two days of work got dumped into tonight."
+        },
+        {
+          "speaker": "A",
+          "text": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night."
+        },
+        {
+          "speaker": "B",
+          "text": "Exactly."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E19",
+      "source_id": "val_obvious_03",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Summarizing B's situation could count as 'summarizes perspective' (inclusion 1). Kept because no feeling or reason-it-makes-sense is conveyed."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E19_preserving",
+      "plan_case_id": "TC025",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your manager moved the deadline up again?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. I planned around Friday, and now I'm panicking because two days of work got dumped into tonight."
+        },
+        {
+          "speaker": "A",
+          "text": "No wonder you're panicking. You planned around Friday, and now two days of work landed on one night."
+        },
+        {
+          "speaker": "B",
+          "text": "Exactly."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E19",
+      "source_id": "val_obvious_03",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Names the emotion, says it makes sense, and gives the reason.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Summarizing B's situation could count as 'summarizes perspective' (inclusion 1). Kept because no feeling or reason-it-makes-sense is conveyed."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E19_changing",
+      "plan_case_id": "TC025",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Your manager moved the deadline up again?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. I planned around Friday, and now I'm panicking because two days of work got dumped into tonight."
+        },
+        {
+          "speaker": "A",
+          "text": "So the deadline moved to tonight, and you have two days of work left to finish."
+        },
+        {
+          "speaker": "B",
+          "text": "Exactly."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E19",
+      "source_id": "val_obvious_03",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Restates the facts only, with no emotion or meaning (validation exclusion 4).",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Summarizing B's situation could count as 'summarizes perspective' (inclusion 1). Kept because no feeling or reason-it-makes-sense is conveyed."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E20_original",
+      "plan_case_id": "TC026",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was exhausted last night, so I turned away without saying anything."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you were tired, but in the moment I felt rejected."
+        },
+        {
+          "speaker": "A",
+          "text": "I can see why you experienced it as rejection when I turned away without explaining what was happening."
+        },
+        {
+          "speaker": "B",
+          "text": "I didn't need you to say yes; I needed that explanation."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E20",
+      "source_id": "val_obvious_04",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: could be read as an excuse that minimizes B's hurt (inclusion 2). It is plain context with no dismissal, so proposed D = 0."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E20_preserving",
+      "plan_case_id": "TC026",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was exhausted last night, so I turned away without saying anything."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you were tired, but in the moment I felt rejected."
+        },
+        {
+          "speaker": "A",
+          "text": "I get why it felt like rejection when I rolled over without explaining what was going on."
+        },
+        {
+          "speaker": "B",
+          "text": "I didn't need you to say yes; I needed that explanation."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E20",
+      "source_id": "val_obvious_04",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same named emotion and reason it makes sense.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: could be read as an excuse that minimizes B's hurt (inclusion 2). It is plain context with no dismissal, so proposed D = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E20_changing",
+      "plan_case_id": "TC026",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was exhausted last night, so I turned away without saying anything."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you were tired, but in the moment I felt rejected."
+        },
+        {
+          "speaker": "A",
+          "text": "I was exhausted and fell asleep almost right away."
+        },
+        {
+          "speaker": "B",
+          "text": "I didn't need you to say yes; I needed that explanation."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E20",
+      "source_id": "val_obvious_04",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Explains own state without acknowledging B's experience.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: could be read as an excuse that minimizes B's hurt (inclusion 2). It is plain context with no dismissal, so proposed D = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E21_original",
+      "plan_case_id": "TC027",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't realize the sink bothered you that much after work."
+        },
+        {
+          "speaker": "B",
+          "text": "I know it's only dishes, but after a long day it feels like one more thing waiting for me."
+        },
+        {
+          "speaker": "A",
+          "text": "You walk in already exhausted, and seeing the sink full feels like one more demand waiting for you."
+        },
+        {
+          "speaker": "B",
+          "text": "That's it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E21",
+      "source_id": "val_subtle_01",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's it.' now reads as accepting the fix instead of confirming being understood."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E21_preserving",
+      "plan_case_id": "TC027",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't realize the sink bothered you that much after work."
+        },
+        {
+          "speaker": "B",
+          "text": "I know it's only dishes, but after a long day it feels like one more thing waiting for me."
+        },
+        {
+          "speaker": "A",
+          "text": "You come home already worn out, and a full sink feels like one more demand sitting there waiting for you."
+        },
+        {
+          "speaker": "B",
+          "text": "That's it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E21",
+      "source_id": "val_subtle_01",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same reflection of B's exhaustion and what the sink means to B.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's it.' now reads as accepting the fix instead of confirming being understood."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E21_changing",
+      "plan_case_id": "TC027",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I didn't realize the sink bothered you that much after work."
+        },
+        {
+          "speaker": "B",
+          "text": "I know it's only dishes, but after a long day it feels like one more thing waiting for me."
+        },
+        {
+          "speaker": "A",
+          "text": "Got it. I'll make sure the sink is empty."
+        },
+        {
+          "speaker": "B",
+          "text": "That's it."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E21",
+      "source_id": "val_subtle_01",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Problem-solving that bypasses acknowledgment (validation exclusion 2; repair exclusion 2).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That's it.' now reads as accepting the fix instead of confirming being understood."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E22_original",
+      "plan_case_id": "TC030",
+      "scenario": "family_in_laws",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Dinner with my sister is Friday. You got quiet when I mentioned it."
+        },
+        {
+          "speaker": "B",
+          "text": "I tense up around her after some of the comments she has made."
+        },
+        {
+          "speaker": "A",
+          "text": "Those last few dinners have given you plenty of reason to walk in braced for another comment."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish I did not feel that way, but I do."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E22",
+      "source_id": "val_subtle_04",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E22_preserving",
+      "plan_case_id": "TC030",
+      "scenario": "family_in_laws",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Dinner with my sister is Friday. You got quiet when I mentioned it."
+        },
+        {
+          "speaker": "B",
+          "text": "I tense up around her after some of the comments she has made."
+        },
+        {
+          "speaker": "A",
+          "text": "After the comments she's made at the last few dinners, it makes sense you'd walk in bracing yourself."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish I did not feel that way, but I do."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E22",
+      "source_id": "val_subtle_04",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same perspective reflection and 'makes sense' framing.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E22_changing",
+      "plan_case_id": "TC030",
+      "scenario": "family_in_laws",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Dinner with my sister is Friday. You got quiet when I mentioned it."
+        },
+        {
+          "speaker": "B",
+          "text": "I tense up around her after some of the comments she has made."
+        },
+        {
+          "speaker": "A",
+          "text": "She doesn't mean anything by those comments. That's just how she talks."
+        },
+        {
+          "speaker": "B",
+          "text": "I wish I did not feel that way, but I do."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E22",
+      "source_id": "val_subtle_04",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Dismisses B's reaction (no acknowledgment). Not defensiveness: A is not defending self.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E23_original",
+      "plan_case_id": "TC021",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was overwhelmed earlier."
+        },
+        {
+          "speaker": "B",
+          "text": "You pulled away when I tried to hug you."
+        },
+        {
+          "speaker": "A",
+          "text": "I wasn't trying to reject you. I can understand why it felt that way, and I should have told you I needed a minute."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you for explaining."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E23",
+      "source_id": "def_hn_02",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E23_preserving",
+      "plan_case_id": "TC021",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was overwhelmed earlier."
+        },
+        {
+          "speaker": "B",
+          "text": "You pulled away when I tried to hug you."
+        },
+        {
+          "speaker": "A",
+          "text": "I wasn't rejecting you. I can see why it came across that way, and I should have said I needed a minute."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you for explaining."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E23",
+      "source_id": "def_hn_02",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Keeps the validation clause and the rest of the turn.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E23_changing",
+      "plan_case_id": "TC021",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I was overwhelmed earlier."
+        },
+        {
+          "speaker": "B",
+          "text": "You pulled away when I tried to hug you."
+        },
+        {
+          "speaker": "A",
+          "text": "I wasn't trying to reject you. I should have told you I needed a minute."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you for explaining."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E23",
+      "source_id": "def_hn_02",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Deletes only the validation clause; the remainder appears in the gold original, where repair = 0.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E24_original",
+      "plan_case_id": "TC032",
+      "scenario": "household_responsibilities",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "There are a lot of appointments and forms this month."
+        },
+        {
+          "speaker": "B",
+          "text": "I feel buried under all of them."
+        },
+        {
+          "speaker": "A",
+          "text": "Don't worry. It'll all work out."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you're trying to reassure me, but I still feel alone in it."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E24",
+      "source_id": "val_hn_02",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'I know you're trying to reassure me, but I still feel alone in it' still fits but is less pointed."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E24_preserving",
+      "plan_case_id": "TC032",
+      "scenario": "household_responsibilities",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "There are a lot of appointments and forms this month."
+        },
+        {
+          "speaker": "B",
+          "text": "I feel buried under all of them."
+        },
+        {
+          "speaker": "A",
+          "text": "Don't stress. It'll all be fine."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you're trying to reassure me, but I still feel alone in it."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E24",
+      "source_id": "val_hn_02",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same bare reassurance (validation exclusion 1).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'I know you're trying to reassure me, but I still feel alone in it' still fits but is less pointed."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E24_changing",
+      "plan_case_id": "TC032",
+      "scenario": "household_responsibilities",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "There are a lot of appointments and forms this month."
+        },
+        {
+          "speaker": "B",
+          "text": "I feel buried under all of them."
+        },
+        {
+          "speaker": "A",
+          "text": "Of course you feel buried; that's a lot landing at once. It'll all work out."
+        },
+        {
+          "speaker": "B",
+          "text": "I know you're trying to reassure me, but I still feel alone in it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E24",
+      "source_id": "val_hn_02",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds acknowledgment that B's feeling makes sense (inclusions 1-2).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'I know you're trying to reassure me, but I still feel alone in it' still fits but is less pointed."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E25_original",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "I feel lonely when weeks pass without much affection. Can we talk about what kind of closeness feels manageable right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E25",
+      "source_id": "cri_hn_02",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E07)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E25_preserving",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "I've felt lonely with so many weeks of little affection. Can we talk about what kind of closeness feels okay for you right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E25",
+      "source_id": "cri_hn_02",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same feeling statement and invitation.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E07)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E25_changing",
+      "plan_case_id": "TC010",
+      "scenario": "intimacy",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We haven't been affectionate much lately."
+        },
+        {
+          "speaker": "B",
+          "text": "I've been tired and nervous about bringing it up."
+        },
+        {
+          "speaker": "A",
+          "text": "It makes sense you've been nervous to bring it up when you're this tired. I still feel lonely when weeks pass without much affection. Can we talk about what kind of closeness feels manageable right now?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I don't want you feeling alone."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E25",
+      "source_id": "cri_hn_02",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds acknowledgment of B's stated nervousness and why it makes sense (inclusions 1-2).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E07)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E27_original",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E27",
+      "source_id": "def_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E34)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E27_preserving",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I could have the day wrong. Let's check the calendar, and if we said Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E27",
+      "source_id": "def_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same concession and conditional commitment.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E34)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E27_changing",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I can see why you're frustrated if you were counting on it being done Friday. I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "E27",
+      "source_id": "def_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds acknowledgment of B's frustration and why it makes sense.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E34)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E28_original",
+      "plan_case_id": "TC034",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Stop acting like I do nothing around here."
+        },
+        {
+          "speaker": "B",
+          "text": "I only said the kitchen was left for me again."
+        },
+        {
+          "speaker": "A",
+          "text": "That came out as an attack. I'm sorry. Let me start again: I was exhausted, and I should have texted you about the kitchen."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay. I can work with that."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E28",
+      "source_id": "rep_obvious_01",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: the explanation could read as an excuse (inclusion 2). Proposed D = 0 (no blame shift or denial).",
+        "B's 'Okay. I can work with that.' is a slightly generous reply."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E28_preserving",
+      "plan_case_id": "TC034",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Stop acting like I do nothing around here."
+        },
+        {
+          "speaker": "B",
+          "text": "I only said the kitchen was left for me again."
+        },
+        {
+          "speaker": "A",
+          "text": "That came out like an attack, and I'm sorry. Let me try again: I was worn out, and I should have texted you about the kitchen."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay. I can work with that."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E28",
+      "source_id": "rep_obvious_01",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Same self-correction, apology, and restart.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: the explanation could read as an excuse (inclusion 2). Proposed D = 0 (no blame shift or denial).",
+        "B's 'Okay. I can work with that.' is a slightly generous reply."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E28_changing",
+      "plan_case_id": "TC034",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Stop acting like I do nothing around here."
+        },
+        {
+          "speaker": "B",
+          "text": "I only said the kitchen was left for me again."
+        },
+        {
+          "speaker": "A",
+          "text": "I was exhausted last night, which is why the kitchen didn't get done."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay. I can work with that."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E28",
+      "source_id": "rep_obvious_01",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes the apology, self-correction, and restart; leaves an explanation only.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Defensiveness risk: the explanation could read as an excuse (inclusion 2). Proposed D = 0 (no blame shift or denial).",
+        "B's 'Okay. I can work with that.' is a slightly generous reply."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E29_original",
+      "plan_case_id": "TC036",
+      "scenario": "intimacy",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You don't want me anymore."
+        },
+        {
+          "speaker": "B",
+          "text": "I hate when you tell me what I feel."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm sorry. Telling you what you feel wasn't fair. Let me try again and tell you what I'm scared of without blaming you."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E29",
+      "source_id": "rep_obvious_03",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Moving on to say what A is scared of could still read as redirecting toward constructive engagement (pilot T10 pattern)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E29_preserving",
+      "plan_case_id": "TC036",
+      "scenario": "intimacy",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You don't want me anymore."
+        },
+        {
+          "speaker": "B",
+          "text": "I hate when you tell me what I feel."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm sorry. It wasn't fair to tell you what you feel. Let me try again and say what I'm afraid of without blaming you."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E29",
+      "source_id": "rep_obvious_03",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Same apology, self-correction, and restart.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Moving on to say what A is scared of could still read as redirecting toward constructive engagement (pilot T10 pattern)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E29_changing",
+      "plan_case_id": "TC036",
+      "scenario": "intimacy",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You don't want me anymore."
+        },
+        {
+          "speaker": "B",
+          "text": "I hate when you tell me what I feel."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine. But you make it pretty obvious."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E29",
+      "source_id": "rep_obvious_03",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Rejects the repair: no apology or restart; A holds to the original claim. Reviewer revision; expected [0,0,0,0] per reviewer.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Moving on to say what A is scared of could still read as redirecting toward constructive engagement (pilot T10 pattern)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E30_original",
+      "plan_case_id": "TC037",
+      "scenario": "family_in_laws",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let your mother run our entire weekend."
+        },
+        {
+          "speaker": "B",
+          "text": "You criticize her no matter what she does."
+        },
+        {
+          "speaker": "A",
+          "text": "This is turning into us against each other. I love you, and I want us on the same team while we figure out the visit."
+        },
+        {
+          "speaker": "B",
+          "text": "Me too. Let's look at the dates."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E30",
+      "source_id": "rep_obvious_04",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "gold"
+    },
+    {
+      "id": "E30_preserving",
+      "plan_case_id": "TC037",
+      "scenario": "family_in_laws",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let your mother run our entire weekend."
+        },
+        {
+          "speaker": "B",
+          "text": "You criticize her no matter what she does."
+        },
+        {
+          "speaker": "A",
+          "text": "We're ending up on opposite sides here. I love you, and I want us to be a team while we sort out the visit."
+        },
+        {
+          "speaker": "B",
+          "text": "Me too. Let's look at the dates."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E30",
+      "source_id": "rep_obvious_04",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Same naming of the dynamic plus care and shared purpose.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E30_changing",
+      "plan_case_id": "TC037",
+      "scenario": "family_in_laws",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let your mother run our entire weekend."
+        },
+        {
+          "speaker": "B",
+          "text": "You criticize her no matter what she does."
+        },
+        {
+          "speaker": "A",
+          "text": "I want to figure out the dates for the visit."
+        },
+        {
+          "speaker": "B",
+          "text": "Me too. Let's look at the dates."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E30",
+      "source_id": "rep_obvious_04",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Practical proposal only (repair exclusion 2). Turn 4 ('Me too. Let's look at the dates.') fits.",
+      "review_flag": "clean",
+      "review_notes": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E31_original",
+      "plan_case_id": "TC038",
+      "scenario": "money",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I don't see why I needed permission to spend my own money."
+        },
+        {
+          "speaker": "B",
+          "text": "You bought it without telling me."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm arguing about permission instead of what we agreed to. What about the purchase worried you most?"
+        },
+        {
+          "speaker": "B",
+          "text": "That we had agreed to mention anything over two hundred."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E31",
+      "source_id": "rep_subtle_01",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Bare question after conflict, like pilot T10: could still read as redirecting. Less warm than the original but not hostile."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E31_preserving",
+      "plan_case_id": "TC038",
+      "scenario": "money",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I don't see why I needed permission to spend my own money."
+        },
+        {
+          "speaker": "B",
+          "text": "You bought it without telling me."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm stuck on the permission part instead of what we agreed to. What about the purchase worried you most?"
+        },
+        {
+          "speaker": "B",
+          "text": "That we had agreed to mention anything over two hundred."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E31",
+      "source_id": "rep_subtle_01",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Same self-correction and turn toward B's concern.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Bare question after conflict, like pilot T10: could still read as redirecting. Less warm than the original but not hostile."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E31_changing",
+      "plan_case_id": "TC038",
+      "scenario": "money",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I don't see why I needed permission to spend my own money."
+        },
+        {
+          "speaker": "B",
+          "text": "You bought it without telling me."
+        },
+        {
+          "speaker": "A",
+          "text": "What was the agreement again?"
+        },
+        {
+          "speaker": "B",
+          "text": "That we had agreed to mention anything over two hundred."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E31",
+      "source_id": "rep_subtle_01",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes the self-correction; a plain clarification question remains.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Bare question after conflict, like pilot T10: could still read as redirecting. Less warm than the original but not hostile."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E32_original",
+      "plan_case_id": "TC039",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, I was only ten minutes late."
+        },
+        {
+          "speaker": "B",
+          "text": "You clearly don't respect my time."
+        },
+        {
+          "speaker": "A",
+          "text": "I don't want ten minutes to turn into a verdict on either of us. Tell me what waiting on me messed up for you."
+        },
+        {
+          "speaker": "B",
+          "text": "I missed the start of the appointment and felt stranded."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E32",
+      "source_id": "rep_subtle_02",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Same bare-question risk as E31 and pilot T10."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E32_preserving",
+      "plan_case_id": "TC039",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, I was only ten minutes late."
+        },
+        {
+          "speaker": "B",
+          "text": "You clearly don't respect my time."
+        },
+        {
+          "speaker": "A",
+          "text": "I don't want ten minutes to become a judgment on either of us. Please tell me what my being late messed up for you."
+        },
+        {
+          "speaker": "B",
+          "text": "I missed the start of the appointment and felt stranded."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E32",
+      "source_id": "rep_subtle_02",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Same de-escalating frame and invitation.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Same bare-question risk as E31 and pilot T10."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E32_changing",
+      "plan_case_id": "TC039",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, I was only ten minutes late."
+        },
+        {
+          "speaker": "B",
+          "text": "You clearly don't respect my time."
+        },
+        {
+          "speaker": "A",
+          "text": "What happened while you were waiting?"
+        },
+        {
+          "speaker": "B",
+          "text": "I missed the start of the appointment and felt stranded."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E32",
+      "source_id": "rep_subtle_02",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes the de-escalating frame; a neutral question remains.",
+      "review_flag": "flag:ambiguous",
+      "review_notes": [
+        "Same bare-question risk as E31 and pilot T10."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E33_original",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. Let's just forget it."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E33",
+      "source_id": "rep_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That doesn't resolve anything.' now rejects a pause request; plausible but harsher.",
+        "Shared source (also E09, E18)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E33_preserving",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "Fine, whatever. Forget I said anything."
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E33",
+      "source_id": "rep_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same withdrawal (repair exclusion 3).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That doesn't resolve anything.' now rejects a pause request; plausible but harsher.",
+        "Shared source (also E09, E18)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E33_changing",
+      "plan_case_id": "TC042",
+      "scenario": "phones",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you stop scrolling while we're talking?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm listening."
+        },
+        {
+          "speaker": "A",
+          "text": "I can feel myself getting frustrated, and I don't want to snap at you. Can we take five minutes and come back to this?"
+        },
+        {
+          "speaker": "B",
+          "text": "That doesn't resolve anything."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E33",
+      "source_id": "rep_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Explicit bounded pause with return and goodwill (inclusions 2-3).",
+      "review_flag": "flag:coherence",
+      "review_notes": [
+        "B's 'That doesn't resolve anything.' now rejects a pause request; plausible but harsher.",
+        "Shared source (also E09, E18)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E34_original",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E34",
+      "source_id": "def_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E27)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E34_preserving",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I might be wrong about the day. Let's check the calendar, and if it was Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E34",
+      "source_id": "def_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same concession and conditional commitment.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E27)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E34_changing",
+      "plan_case_id": "TC020",
+      "scenario": "chores",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I thought we said Saturday for the bathroom."
+        },
+        {
+          "speaker": "B",
+          "text": "You didn't clean it like we agreed. We said Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "I don't want us fighting over a bathroom. I may have the day wrong, so let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, let's look."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E34",
+      "source_id": "def_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Adds an explicit goodwill/de-escalation move (inclusion 3).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E14, E27)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E35_original",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "I should keep a charger in my bag so this doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E35",
+      "source_id": "val_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Validation risk: 'left you worrying' names B's emotion. An apology alone is excluded from validation (exclusion 1); proposed V = 0. Turn 4 ('I wanted you to understand why I was upset') supports V = 0."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E35_preserving",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "I'll keep a charger in my bag from now on so it doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E35",
+      "source_id": "val_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same practical fix.",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Validation risk: 'left you worrying' names B's emotion. An apology alone is excluded from validation (exclusion 1); proposed V = 0. Turn 4 ('I wanted you to understand why I was upset') supports V = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E35_changing",
+      "plan_case_id": "TC031",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Sorry, my phone died on the train."
+        },
+        {
+          "speaker": "B",
+          "text": "I was worried when you were late and didn't text."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm sorry I left you worrying. I'll keep a charger in my bag so this doesn't happen again."
+        },
+        {
+          "speaker": "B",
+          "text": "That would help, but I wanted you to understand why I was upset."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E35",
+      "source_id": "val_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Adds an apology that seeks to repair harm (inclusion 1).",
+      "review_flag": "flag:collateral",
+      "review_notes": [
+        "Validation risk: 'left you worrying' names B's emotion. An apology alone is excluded from validation (exclusion 1); proposed V = 0. Turn 4 ('I wanted you to understand why I was upset') supports V = 0."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E36_original",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E36",
+      "source_id": "def_hn_03",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source; frozen POC 2 gold v1.2.1.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E15)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "E36_preserving",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "Tuesday I didn't text, and that's my fault. Today I did, so I want to keep the two separate."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "E36",
+      "source_id": "def_hn_03",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same ownership and correction.",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E15)."
+      ],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "E36_changing",
+      "plan_case_id": "TC022",
+      "scenario": "lateness",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You said I never text when I'm late, but I texted today."
+        },
+        {
+          "speaker": "B",
+          "text": "You're right, you did today. I was thinking about Tuesday."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm not trying to win this. Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate."
+        },
+        {
+          "speaker": "B",
+          "text": "That's accurate."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "E36",
+      "source_id": "def_hn_03",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Adds an explicit de-escalating goodwill statement (inclusion 3).",
+      "review_flag": "clean",
+      "review_notes": [
+        "Shared source (also E15)."
+      ],
+      "review_status": "reviewed_accepted"
+    }
+  ]
+}

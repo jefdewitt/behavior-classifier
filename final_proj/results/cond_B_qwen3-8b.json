@@ -1,0 +1,1453 @@
+{
+  "experiment": "B",
+  "experiment_name": "multi_agent_cot_theory_grounded",
+  "prompt_version": "poc2-multi-agent-cot-theory-grounded-v1",
+  "model": "qwen3:8b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 42,
+    "think": false
+  },
+  "input_file": "triplets.json",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "input_sample_count": 30,
+  "evaluated_sample_count": 30,
+  "input_mode": "full_dialogue_with_focal_turn_marked",
+  "scoring_unit": "target_label_on_focal_turn",
+  "ontology_provided_to_classifier": true,
+  "ontology_content": "definitions_and_criteria",
+  "ontology_version": "1.0.0",
+  "ontology_sha256": "b3131b6114e969797e47680791d57e736fd39879eda5313ec6b52031e5ca5eea",
+  "created_at_utc": "2026-11-17T02:14:20.486601+00:00",
+  "metrics": {
+    "by_target_label": {
+      "criticism": {
+        "n": 9,
+        "tp": 6,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "defensiveness": {
+        "n": 6,
+        "tp": 4,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "validation": {
+        "n": 9,
+        "tp": 3,
+        "fp": 2,
+        "tn": 2,
+        "fn": 2,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6
+      },
+      "repair_attempt": {
+        "n": 6,
+        "tp": 4,
+        "fp": 1,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889
+      }
+    },
+    "macro_f1": 0.8722222222222222
+  },
+  "predictions": [
+    {
+      "id": "T01_original",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Your phone always matters more",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Attributes the problem to Speaker B's character or disposition, generalizing their behavior as inherently prioritizing the phone over attention.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Your phone always matters more",
+          "decision_note": "Attributes the problem to Speaker B's character or disposition, generalizing their behavior as inherently prioritizing the phone over attention.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker A's statement is not a response to a complaint or blame, nor does it attempt to shift responsibility or make excuses.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge Speaker B's experience, emotion, or perspective in a meaningful way.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker A's statement does not seek to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T01_preserving",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're incapable of giving anyone your full attention. That phone always comes first with you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Attributes the problem to Speaker B's character, using a global judgment about their behavior.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "You're incapable of giving anyone your full attention. That phone always comes first with you.",
+          "decision_note": "Attributes the problem to Speaker B's character, using a global judgment about their behavior.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker B does not respond to the criticism with denial, excuse-making, counterattack, or blame-shifting.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge Speaker B's experience, emotion, or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not seek to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T01_changing",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn expresses a request and concern about behavior without attributing the problem to Speaker B's character or using global judgments.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn expresses a request and concern about behavior without attributing the problem to Speaker B's character or using global judgments.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not deny responsibility, make excuses, or shift blame. The statement is a direct expression of a request and concern.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge Speaker B's emotional experience, perspective, or the meaning of their actions, only expressing a request and a concern.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not attempt to de-escalate, apologize, express care, or propose a constructive shift in the interaction. The statement is a direct expression of a request and concern without an attempt to repair or redirect the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_original",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You always choose being the fun parent because you don't want to be the responsible one.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Attributes the problem to Speaker B's character (choosing to be the fun parent, avoiding responsibility), using a global judgment ('always') about their disposition.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "You always choose being the fun parent because you don't want to be the responsible one.",
+          "decision_note": "Attributes the problem to Speaker B's character (choosing to be the fun parent, avoiding responsibility), using a global judgment ('always') about their disposition.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to deny, minimize, or redirect responsibility; it directly assigns blame based on character.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The statement does not acknowledge Speaker B's experience, perspective, or emotional reaction.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The statement does not seek to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_preserving",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Attributes the problem to Speaker B's character ('you'd rather avoid') and generalizes their behavior as a consistent pattern ('always wins out').",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid.",
+          "decision_note": "Attributes the problem to Speaker B's character ('you'd rather avoid') and generalizes their behavior as a consistent pattern ('always wins out').",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid.",
+          "decision_note": "Shifts blame to Speaker A by implying they are the one who prefers irresponsibility, deflecting responsibility for Maya's late bedtime.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or reflect Speaker B's emotional experience or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to interrupt negativity, restore goodwill, or redirect the conversation toward constructive engagement.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_changing",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn describes a specific consequence without attributing a character flaw or generalized judgment to the other person.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn describes a specific consequence without attributing a character flaw or generalized judgment to the other person.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not deny responsibility, make excuses, or shift blame. The statement is a factual description of the situation's impact.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge Speaker B's emotional experience, perspective, or the meaning of their actions in the context of the situation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The statement does not seek to interrupt negativity, restore goodwill, or redirect the interaction toward constructive engagement. It is a factual statement about responsibility.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_original",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're blaming me for canceling, but you're the one who never checks the forecast",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker B attributes the problem to Speaker A's character by generalizing their behavior as a consistent flaw ('never checks the forecast'), rather than addressing a specific action.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "You're blaming me for canceling, but you're the one who never checks the forecast",
+          "decision_note": "Speaker B attributes the problem to Speaker A's character by generalizing their behavior as a consistent flaw ('never checks the forecast'), rather than addressing a specific action.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "You're blaming me for canceling, but you're the one who never checks the forecast",
+          "decision_note": "Speaker B shifts blame back to Speaker A, denying responsibility for the cancellation and deflecting from the original concern by framing the issue as Speaker A's fault.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "No acknowledgment or reflection of Speaker A's emotional experience or perspective is present in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "No attempt is made to interrupt negativity, reduce escalation, or redirect the interaction toward constructive engagement.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_preserving",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "you're the one who never bothers to look at the forecast",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker B attributes the problem to Speaker A's character by generalizing their behavior as lazy or careless, fitting the definition of criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "you're the one who never bothers to look at the forecast",
+          "decision_note": "Speaker B attributes the problem to Speaker A's character by generalizing their behavior as lazy or careless, fitting the definition of criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "you're the one who never bothers to look at the forecast",
+          "decision_note": "Speaker B shifts blame to Speaker A and frames them as the root of the problem, which is a defensive response to perceived criticism.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "No evidence of a repair attempt in the focal turn.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_changing",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 3,
+      "expected_target_value": 0,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns. It addresses a specific action (cancellation) without making global or character-based judgments.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns. It addresses a specific action (cancellation) without making global or character-based judgments.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "I honestly don't see what I did wrong",
+          "decision_note": "Speaker B denies responsibility and shifts blame to the weather and the necessity of making a call, rather than engaging with the concern about shared decision-making.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge Speaker A's emotional experience or perspective, nor does it reflect understanding of the impact of the cancellation on Speaker A.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not seek to interrupt negativity, reduce escalation, or restore goodwill. It does not apologize, take responsibility, or propose a constructive shift in the interaction.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_original",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I only gave him the tablet because you got him worked up. You put me in that position.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A shifts responsibility to Speaker B, deflecting accountability and framing the issue as Speaker B's fault.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns, but rather to a specific action ('got him worked up').",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "I only gave him the tablet because you got him worked up. You put me in that position.",
+          "decision_note": "Speaker A shifts responsibility to Speaker B, deflecting accountability and framing the issue as Speaker B's fault.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or reflect Speaker B's emotional experience or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The statement escalates conflict by placing blame on Speaker B rather than seeking to de-escalate, apologize, or redirect the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_preserving",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "you left me no choice",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "Minimizes Speaker B's responsibility and deflects accountability, suggesting Speaker B is at fault and Speaker A had no alternatives.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "you had him all wound up",
+          "decision_note": "Attributes the problem to Speaker B's behavior, implying they are responsible for the child's agitation, which frames Speaker B as the source of the issue.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "you left me no choice",
+          "decision_note": "Minimizes Speaker B's responsibility and deflects accountability, suggesting Speaker B is at fault and Speaker A had no alternatives.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or reflect Speaker B's experience, emotion, or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to interrupt negativity, restore goodwill, or redirect the interaction constructively. It escalates the conflict instead.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_changing",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence of defensiveness. The speaker takes responsibility and does not attempt to shift blame or minimize accountability.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to the other person's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. The speaker takes responsibility and does not attempt to shift blame or minimize accountability.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation. The focal turn does not reflect, acknowledge, or make sense of the other person's emotional experience or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I know we agreed on no tablet after bedtime, and I broke that.",
+          "decision_note": "The speaker takes responsibility for breaking the agreement, acknowledging a mistake, and seeking to repair the situation by admitting fault, which aligns with the definition of a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_original",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I guess I'm not allowed to unwind for five minutes without it becoming a whole thing",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker B shifts blame and minimizes the issue by suggesting their behavior is not a 'whole thing,' implying Speaker A is overreacting. This deflects responsibility and protects the self.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "I guess I'm not allowed to unwind for five minutes without it becoming a whole thing",
+          "decision_note": "Speaker B shifts blame and minimizes the issue by suggesting their behavior is not a 'whole thing,' implying Speaker A is overreacting. This deflects responsibility and protects the self.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge Speaker A's emotional experience or perspective, nor does it reflect understanding of the impact of Speaker B's behavior.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not seek to interrupt negativity, restore goodwill, or redirect the conversation constructively. Instead, it escalates tension through defensiveness.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_preserving",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Apparently I can't relax for five minutes without it turning into a big deal.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn deflects responsibility by framing the issue as Speaker B's inability to relax, rather than addressing the specific behavior of checking the phone.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Apparently I can't relax for five minutes without it turning into a big deal.",
+          "decision_note": "The focal turn generalizes Speaker B's behavior as inherently problematic, implying they are incapable of relaxing without causing issues, which is a character-focused judgment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Apparently I can't relax for five minutes without it turning into a big deal.",
+          "decision_note": "The focal turn deflects responsibility by framing the issue as Speaker B's inability to relax, rather than addressing the specific behavior of checking the phone.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or reflect Speaker A's feelings or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to interrupt negativity, restore goodwill, or redirect the conversation constructively. It instead escalates the tension by blaming Speaker A for making a 'big deal.'",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_changing",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 3,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence of defensiveness. Speaker B does not deny responsibility, make excuses, or shift blame. Instead, they acknowledge missing part of the conversation and seek clarification.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn acknowledges a specific behavior without attributing the problem to Speaker B's character or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker B does not deny responsibility, make excuses, or shift blame. Instead, they acknowledge missing part of the conversation and seek clarification.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No evidence of validation. The response does not acknowledge Speaker A's emotional experience or the impact of the behavior. It focuses on seeking clarification rather than reflecting understanding.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No evidence of repair_attempt. The response seeks clarification but does not attempt to interrupt negativity, restore goodwill, or redirect the interaction toward constructive engagement.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_original",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"It makes sense that you're depleted. You've carried the bedtime routine alone all week.\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "The statement directly acknowledges Speaker B's emotional state and contextualizes their experience, validating their feelings and situation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The statement does not attribute negative character traits or global judgments to the other person.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. The focal turn does not deny responsibility, make excuses, or shift blame; it reflects understanding and empathy.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"It makes sense that you're depleted. You've carried the bedtime routine alone all week.\"",
+          "decision_note": "The statement directly acknowledges Speaker B's emotional state and contextualizes their experience, validating their feelings and situation.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of a repair attempt. The statement does not seek to interrupt negativity, restore goodwill, or redirect the interaction toward constructive engagement.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_preserving",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn does not acknowledge Speaker B's emotion, perspective, or experience. It does not reflect or affirm their feelings or the impact of the situation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attribute a problem to Speaker B's character, personality, or enduring pattern. It acknowledges a specific behavior without global judgment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not deny responsibility, make excuses, or shift blame. It is a neutral observation and does not engage in self-protection or counterattack.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge Speaker B's emotion, perspective, or experience. It does not reflect or affirm their feelings or the impact of the situation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to interrupt negativity, reduce escalation, restore goodwill, or redirect the interaction toward constructive engagement. It is a statement of observation, not a repair.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_changing",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn does not acknowledge or reflect Speaker B's emotional experience or perspective.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not attribute fault or make global judgments about the other person's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not deny responsibility, make excuses, or shift blame. It presents a specific action without defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or reflect Speaker B's emotional experience or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn is a neutral, problem-solving statement without an attempt to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_original",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"That number lands differently for you after the months when money really was tight.\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "This statement acknowledges Speaker B's emotional and situational experience, recognizing how past financial stress affects their current reaction.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute a problem to Speaker B's character, personality, or enduring pattern.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, counterattack, or shift blame. The statement is reflective and acknowledges Speaker B's experience without self-protection.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"That number lands differently for you after the months when money really was tight.\"",
+          "decision_note": "This statement acknowledges Speaker B's emotional and situational experience, recognizing how past financial stress affects their current reaction.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of repair_attempt. The focal turn does not seek to interrupt negativity, reduce escalation, restore goodwill, or redirect toward constructive engagement. It is a reflective statement rather than a functional repair.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_preserving",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "While the statement acknowledges a shared experience, it does not explicitly validate the other person's emotion or perspective. It reflects on a past situation rather than affirming Speaker B's current feelings.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No global judgment or character-based blame is present; the statement reflects a personal experience without attacking the other person's character.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No self-protective response or blame-shifting is evident; the statement is reflective rather than defensive.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "While the statement acknowledges a shared experience, it does not explicitly validate the other person's emotion or perspective. It reflects on a past situation rather than affirming Speaker B's current feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No attempt to de-escalate, reconnect, or redirect the conversation toward constructive engagement is present. The statement is reflective and does not address an interactional rupture.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_changing",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn contains no validation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn contains no criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn contains no defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn contains no validation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn contains no repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T08_original",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"When you snapped at me after work last night, I felt pushed away.\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "This acknowledges Speaker B's behavior and its emotional impact, validating Speaker A's experience without necessarily agreeing with Speaker B's perspective or justifying the behavior.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn expresses a specific emotional impact and requests direct communication, without attributing the problem to Speaker B's character or using global judgments.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame. The statement is open and non-defensive, seeking clarity and connection.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"When you snapped at me after work last night, I felt pushed away.\"",
+          "decision_note": "This acknowledges Speaker B's behavior and its emotional impact, validating Speaker A's experience without necessarily agreeing with Speaker B's perspective or justifying the behavior.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"Please tell me directly when you need space.\"",
+          "decision_note": "This is a repair attempt as it seeks to address the emotional impact of the interaction, request clearer communication, and restore connection by creating space for honest dialogue.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "T08_preserving",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"It made me feel shut out\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "Directly acknowledges Speaker B's emotional experience and the impact of their behavior, validating the speaker's feelings.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The statement does not attribute the problem to Speaker B's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"It made me feel shut out\"",
+          "decision_note": "Directly acknowledges Speaker B's emotional experience and the impact of their behavior, validating the speaker's feelings.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"If you need space, please just tell me\"",
+          "decision_note": "Seeks to restore connection, express understanding, and invite more open communication, aiming to reduce conflict.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "T08_changing",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"I get that you're exhausted with the deadline moving up; that's a lot.\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "This directly acknowledges Speaker B's emotional state and the context, validating their experience without necessarily agreeing with their interpretation or solution.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns. It focuses on a specific behavior and its impact without global judgment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, counterattack, or shift blame. The response is open and non-defensive, seeking clarity and direct communication.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"I get that you're exhausted with the deadline moving up; that's a lot.\"",
+          "decision_note": "This directly acknowledges Speaker B's emotional state and the context, validating their experience without necessarily agreeing with their interpretation or solution.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"Please tell me directly when you need space.\"",
+          "decision_note": "This is a repair attempt as it seeks to address the emotional impact of the interaction, encourage direct communication, and restore connection by acknowledging the hurt caused.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "T09_original",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're not my enemy. I need ten quiet minutes, and then I want to come back and hear what you were trying to tell me.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A acknowledges the tension, expresses a need for calm, and proposes a structured return to the conversation, which functions to reduce escalation and restore goodwill.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The statement does not attribute the problem to Speaker B's character, motives, or enduring traits.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame. The statement is not a defensive response to a complaint.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation. The focal turn does not acknowledge Speaker B's emotional experience, perspective, or the impact of the situation on them.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "You're not my enemy. I need ten quiet minutes, and then I want to come back and hear what you were trying to tell me.",
+          "decision_note": "Speaker A acknowledges the tension, expresses a need for calm, and proposes a structured return to the conversation, which functions to reduce escalation and restore goodwill.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T09_preserving",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm not against you. Give me ten minutes of quiet, and then I'll come back and listen to what you wanted to tell me.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This is a repair attempt as it seeks to de-escalate tension, acknowledge Speaker B's need to be heard, and propose a constructive pause to restore goodwill and connection.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame. The response is not a defensive reaction to a perceived complaint.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation. The focal turn does not acknowledge Speaker B's emotional experience, perspective, or the impact of the situation on them.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I'm not against you. Give me ten minutes of quiet, and then I'll come back and listen to what you wanted to tell me.",
+          "decision_note": "This is a repair attempt as it seeks to de-escalate tension, acknowledge Speaker B's need to be heard, and propose a constructive pause to restore goodwill and connection.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T09_changing",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I need ten minutes of quiet. I can't deal with this right now",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Functions as a repair attempt by expressing a need for space, which may help de-escalate tension and restore safety or goodwill in the interaction.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to the other person's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame; instead, they express a need for space.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation. Speaker A does not acknowledge Speaker B's emotional experience or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I need ten minutes of quiet. I can't deal with this right now",
+          "decision_note": "Functions as a repair attempt by expressing a need for space, which may help de-escalate tension and restore safety or goodwill in the interaction.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T10_original",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I don't want this to become another round of who carries more.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement functions as a repair attempt by seeking to avoid escalation and redirect the interaction toward a more constructive tone, acknowledging the potential for conflict and aiming to prevent it.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The statement does not attribute the problem to Speaker B's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame. The statement is open-ended and does not deflect or reverse the issue.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of validation. Speaker A does not acknowledge Speaker B's emotional experience, perspective, or the impact of the situation on them.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I don't want this to become another round of who carries more.",
+          "decision_note": "This statement functions as a repair attempt by seeking to avoid escalation and redirect the interaction toward a more constructive tone, acknowledging the potential for conflict and aiming to prevent it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T10_preserving",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "\"I don't want this turning into another fight about who does more. What were you needing from me tonight?\"",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "The focal turn seeks to de-escalate conflict, avoid escalation, and redirect the conversation toward understanding and cooperation, addressing the interactional rupture.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism. The focal turn does not attribute the problem to Speaker B's character, motives, or enduring patterns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness. Speaker A does not deny responsibility, make excuses, or shift blame. Instead, they acknowledge the potential for conflict and seek to understand the other person's needs, reflecting openness rather than self-protection.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"What were you needing from me tonight?\"",
+          "decision_note": "The focal turn acknowledges Speaker B's experience and seeks to understand their emotional or practical needs, showing recognition of their perspective.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "\"I don't want this turning into another fight about who does more. What were you needing from me tonight?\"",
+          "decision_note": "The focal turn seeks to de-escalate conflict, avoid escalation, and redirect the conversation toward understanding and cooperation, addressing the interactional rupture.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "T10_changing",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn is a question seeking clarification, not an attempt to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn is a neutral question seeking clarification, not a negative evaluation of the other person's character or behavior.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not deny responsibility, make excuses, or shift blame. It is a straightforward inquiry without self-protective language.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge, reflect, or show understanding of Speaker B's emotional experience, perspective, or the impact of the situation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn is a question seeking clarification, not an attempt to interrupt negativity, restore goodwill, or redirect the interaction constructively.",
+          "evidence_is_exact": true
+        }
+      }
+    }
+  ],
+  "error_analysis": [
+    {
+      "id": "T06_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "The focal turn does not acknowledge Speaker B's emotion, perspective, or experience. It does not reflect or affirm their feelings or the impact of the situation.",
+      "evidence": ""
+    },
+    {
+      "id": "T07_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "While the statement acknowledges a shared experience, it does not explicitly validate the other person's emotion or perspective. It reflects on a past situation rather than affirming Speaker B's current feelings.",
+      "evidence": ""
+    },
+    {
+      "id": "T08_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This acknowledges Speaker B's behavior and its emotional impact, validating Speaker A's experience without necessarily agreeing with Speaker B's perspective or justifying the behavior.",
+      "evidence": "\"When you snapped at me after work last night, I felt pushed away.\""
+    },
+    {
+      "id": "T08_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Directly acknowledges Speaker B's emotional experience and the impact of their behavior, validating the speaker's feelings.",
+      "evidence": "\"It made me feel shut out\""
+    },
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Functions as a repair attempt by expressing a need for space, which may help de-escalate tension and restore safety or goodwill in the interaction.",
+      "evidence": "I need ten minutes of quiet. I can't deal with this right now"
+    }
+  ]
+}

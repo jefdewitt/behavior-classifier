@@ -1,0 +1,7 @@
+model,prompt,condition,model_id,model_options,input_sha256,results_file,api_cost_usd
+Llama 3.2 3B,A,Llama 3.2 3B / A,llama3.2,"{""temperature"": 0, ""seed"": 42}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_A_llama3.2.json,0.0
+Llama 3.2 3B,B,Llama 3.2 3B / B,llama3.2,"{""temperature"": 0, ""seed"": 42}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_B_llama3.2.json,0.0
+Qwen3 8B,A,Qwen3 8B / A,qwen3:8b,"{""temperature"": 0, ""seed"": 42, ""think"": false}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_A_qwen3-8b.json,0.0
+Qwen3 8B,B,Qwen3 8B / B,qwen3:8b,"{""temperature"": 0, ""seed"": 42, ""think"": false}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_B_qwen3-8b.json,0.0
+Claude Opus 5.5,A,Claude Opus 5.5 / A,claude-opus-5-5,"{""effort"": ""high"", ""max_tokens"": 16000}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_A_claude-opus-5-5.json,1.86
+Claude Opus 5.5,B,Claude Opus 5.5 / B,claude-opus-5-5,"{""effort"": ""high"", ""max_tokens"": 16000}",5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782,cond_B_claude-opus-5-5.json,2.4

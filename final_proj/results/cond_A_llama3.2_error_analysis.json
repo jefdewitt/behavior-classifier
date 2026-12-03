@@ -1,0 +1,117 @@
+{
+  "experiment": "A",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T01_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "T01_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Expresses a negative evaluation of Speaker B's behavior, implying it's unacceptable to be on their phone during eating.",
+      "evidence": "I'd like your full attention while we eat. It's hard to talk when you're looking at the screen."
+    },
+    {
+      "id": "T02_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement is not a criticism, but rather a lighthearted jab at Speaker B's parenting style, implying that Speaker A thinks it's a fun and easy way to parent.",
+      "evidence": ""
+    },
+    {
+      "id": "T02_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A implies that Speaker B is not taking responsibility for Maya's actions, and that the speaker is shouldering the burden.",
+      "evidence": "When she stays up past nine, I'm the one dealing with her the next morning, and that part falls on me."
+    },
+    {
+      "id": "T05_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Negative",
+      "evidence": ""
+    },
+    {
+      "id": "T08_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Partial validation. Speaker A acknowledges Speaker B's exhaustion and the changed deadline, showing understanding.",
+      "evidence": ""
+    },
+    {
+      "id": "T08_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker B acknowledges and agrees with Speaker A's statement, showing validation of their perspective.",
+      "evidence": "That's fair."
+    },
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A requests a break to calm down, which is a common repair attempt in conflict resolution.",
+      "evidence": "I need ten minutes of quiet. I can't deal with this right now."
+    },
+    {
+      "id": "T10_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Speaker A is attempting to repair the conversation by shifting the focus away from a perceived conflict and towards a shared goal.",
+      "evidence": "I don't want this to become another round of who carries more."
+    },
+    {
+      "id": "T10_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Negative",
+      "evidence": ""
+    },
+    {
+      "id": "T10_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A is attempting to repair the interaction by seeking clarification and understanding.",
+      "evidence": "What did you need from me tonight?"
+    }
+  ]
+}

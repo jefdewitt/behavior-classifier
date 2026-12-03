@@ -1,0 +1,5035 @@
+{
+  "experiment": "A",
+  "experiment_name": "multi_agent_cot_baseline",
+  "prompt_version": "poc2-multi-agent-cot-baseline-v1",
+  "model": "llama3.2",
+  "model_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "input_file": "triplets_eval.json",
+  "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+  "input_sample_count": 105,
+  "evaluated_sample_count": 105,
+  "input_mode": "full_dialogue_with_focal_turn_marked",
+  "scoring_unit": "target_label_on_focal_turn",
+  "ontology_provided_to_classifier": false,
+  "ontology_content": null,
+  "ontology_version": null,
+  "ontology_sha256": null,
+  "created_at_utc": "2026-11-18T21:54:10.822021+00:00",
+  "metrics": {
+    "by_target_label": {
+      "criticism": {
+        "n": 27,
+        "tp": 12,
+        "fp": 6,
+        "tn": 6,
+        "fn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272
+      },
+      "defensiveness": {
+        "n": 27,
+        "tp": 10,
+        "fp": 5,
+        "tn": 9,
+        "fn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.7692307692307693,
+        "f1": 0.7142857142857142
+      },
+      "validation": {
+        "n": 24,
+        "tp": 9,
+        "fp": 5,
+        "tn": 6,
+        "fn": 4,
+        "precision": 0.6428571428571429,
+        "recall": 0.6923076923076923,
+        "f1": 0.6666666666666666
+      },
+      "repair_attempt": {
+        "n": 27,
+        "tp": 14,
+        "fp": 8,
+        "tn": 5,
+        "fn": 0,
+        "precision": 0.6363636363636364,
+        "recall": 1.0,
+        "f1": 0.7777777777777778
+      }
+    },
+    "macro_f1": 0.7215007215007214
+  },
+  "predictions": [
+    {
+      "id": "E01_original",
+      "plan_case_id": "TC001",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You never do anything unless I remind you. You're lazy about this stuff.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Direct criticism of Speaker B's behavior and work ethic.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You never do anything unless I remind you. You're lazy about this stuff.",
+          "decision_note": "Direct criticism of Speaker B's behavior and work ethic.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Speaker B's response implies a defensive tone, as if they're pushing back against the criticism.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No explicit validation or acknowledgment of Speaker A's criticism is present in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I said I would do it after the laundry",
+          "decision_note": "Speaker B's response provides an explanation and justification for their actions, attempting to repair the situation.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E01_preserving",
+      "plan_case_id": "TC001",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You only ever do things when I remind you. You're lazy about this kind of stuff.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Explicitly states a negative evaluation of Speaker B's behavior, using words like “lazy’ and implying that they are not responsible for completing tasks.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You only ever do things when I remind you. You're lazy about this kind of stuff.",
+          "decision_note": "Explicitly states a negative evaluation of Speaker B's behavior, using words like “lazy’ and implying that they are not responsible for completing tasks.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I said I would do it after the laundry.",
+          "decision_note": "Response to criticism, attempting to clarify and correct the misunderstanding, indicating a defensive tone.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No explicit acknowledgment or validation of Speaker A's statement, and the response does not show understanding or agreement with the criticism.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I said I would do it after the laundry.",
+          "decision_note": "Attempt to repair the interaction by clarifying and correcting the misunderstanding, rather than simply responding to the criticism.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E01_changing",
+      "plan_case_id": "TC001",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "It's been sitting full since this morning",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A expresses a negative evaluation of Speaker B's behavior, implying it is unacceptable.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "It's been sitting full since this morning",
+          "decision_note": "Speaker A expresses a negative evaluation of Speaker B's behavior, implying it is unacceptable.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No defensive language or tone is present in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No validation or acknowledgment of Speaker B's perspective is expressed in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I said I would do it after the laundry",
+          "decision_note": "Speaker B attempts to clarify and repair the situation.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E02_original",
+      "plan_case_id": "TC002",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're always late because your time matters more to you than mine.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement implies that Speaker A is criticizing Speaker B's behavior and prioritization.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You're always late because your time matters more to you than mine.",
+          "decision_note": "This statement implies that Speaker A is criticizing Speaker B's behavior and prioritization.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should have texted, but that's not fair.",
+          "decision_note": "This statement suggests that Speaker B is defending themselves against the criticism and feeling unfairly judged.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should have texted, but that's not fair.",
+          "decision_note": "This statement implies that Speaker B is attempting to repair the relationship by apologizing and reiterating their perspective.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E02_preserving",
+      "plan_case_id": "TC002",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement is a direct attack on Speaker B's time management and implies that they are prioritizing their own needs over Speaker A's.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "This statement is a direct attack on Speaker B's time management and implies that they are prioritizing their own needs over Speaker A's.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "This statement is more of a justification or explanation rather than a defensive response. The phrase ",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "Actually, Speaker B does acknowledge Speaker A's concerns, albeit in a defensive manner. The phrase ",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "Actually, Speaker B does attempt to repair the conflict by acknowledging Speaker A's concerns and expressing a sense of injustice. The phrase ",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E02_changing",
+      "plan_case_id": "TC002",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E03_original",
+      "plan_case_id": "TC004",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You never keep track of anything. You're just irresponsible.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Direct attack on Speaker B's responsibility and ability.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You never keep track of anything. You're just irresponsible.",
+          "decision_note": "Direct attack on Speaker B's responsibility and ability.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Speaker A's tone and language imply a defensive response to Speaker B's accusation.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "Speaker A's statement is an attack, not an acknowledgment or validation of Speaker B's perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Speaker A's statement is an escalation of the criticism, rather than an attempt to repair or mitigate the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E03_preserving",
+      "plan_case_id": "TC004",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You can't keep track of anything. You're so irresponsible.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Direct attack on Speaker B's responsibility and ability.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You can't keep track of anything. You're so irresponsible.",
+          "decision_note": "Direct attack on Speaker B's responsibility and ability.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E03_changing",
+      "plan_case_id": "TC004",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A is expressing disappointment and frustration with Speaker B's failure to follow through on their agreement.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked.",
+          "decision_note": "Speaker A is expressing disappointment and frustration with Speaker B's failure to follow through on their agreement.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked.",
+          "decision_note": "Speaker A is attempting to repair the situation by reminding Speaker B of their agreement and encouraging them to take action.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E04_original",
+      "plan_case_id": "TC005",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement is a criticism of Speaker B's financial planning and decision-making, but the tone is more accusatory than constructive, suggesting a negative assessment.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "This statement is a criticism of Speaker B's financial planning and decision-making, but the tone is more accusatory than constructive, suggesting a negative assessment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "This response is a defensive response to Speaker A's criticism, but it doesn't necessarily indicate that Speaker B is not taking the criticism to heart.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "This statement doesn't seem to validate Speaker A's concern, but rather acknowledges that Speaker B did consider their financial decision.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "This statement appears to be an attempt to repair or mitigate the criticism, as Speaker B is providing evidence to counter Speaker A's negative assessment.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E04_preserving",
+      "plan_case_id": "TC005",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You seem to think money just takes care of itself. Planning ahead isn't really your thing.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Explicit criticism of Speaker B's approach to planning.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You seem to think money just takes care of itself. Planning ahead isn't really your thing.",
+          "decision_note": "Explicit criticism of Speaker B's approach to planning.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Tone and phrasing suggest a defensive response to Speaker B's previous statement.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No explicit validation or acknowledgment of Speaker B's perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I did think about it, and it was within my spending amount.",
+          "decision_note": "Speaker B's response attempts to address and mitigate the negative tone.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E04_changing",
+      "plan_case_id": "TC005",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E05_original",
+      "plan_case_id": "TC007",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Commitments only seem to matter to you when they're convenient.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement implies that Speaker A believes Speaker B is being inconsistent or unfair in their treatment of commitments, but it's more of an accusation than a constructive criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Commitments only seem to matter to you when they're convenient.",
+          "decision_note": "This statement implies that Speaker A believes Speaker B is being inconsistent or unfair in their treatment of commitments, but it's more of an accusation than a constructive criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Speaker A's statement implies that they feel Speaker B is being inconsistent or unfair, which is a defensive reaction.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "I should have checked with you before changing it.",
+          "decision_note": "This statement is more of an apology than a repair attempt. Speaker B is acknowledging a mistake, but the phrase “I should have’ implies a sense of regret rather than a proactive attempt to repair the conversation.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E05_preserving",
+      "plan_case_id": "TC007",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Acknowledges mistake and takes responsibility, but not explicitly addressing Speaker A's feelings or needs.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E05_changing",
+      "plan_case_id": "TC007",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Expresses disappointment and a sense of being overlooked, which can be interpreted as a criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel.",
+          "decision_note": "Expresses disappointment and a sense of being overlooked, which can be interpreted as a criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Does not exhibit defensive language or tone, and Speaker A's focus is on expressing their own feelings rather than justifying or defending themselves.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "I should have checked with you before changing it.",
+          "decision_note": "Acknowledges Speaker B's mistake and shows an understanding of the importance of checking with Speaker A, which can be seen as a validation of Speaker A's concerns.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel.",
+          "decision_note": "Attempts to repair the situation by expressing Speaker A's disappointment and suggesting that Speaker B should have checked with them before making the change.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E06_original",
+      "plan_case_id": "TC008",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You lose your backbone whenever your family asks for something.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The statement is a direct attack on Speaker A, implying they are weak or lacking courage when it comes to family requests.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You lose your backbone whenever your family asks for something.",
+          "decision_note": "The statement is a direct attack on Speaker A, implying they are weak or lacking courage when it comes to family requests.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You lose your backbone whenever your family asks for something.",
+          "decision_note": "The statement is a direct attack on Speaker A, indicating a defensive tone and a sense of being personally criticized.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "There is no evidence in the focal turn that validates Speaker A's statement or acknowledges their perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "There is no attempt to repair or mitigate the conflict in the focal turn. Instead, the statement is a direct criticism of Speaker A.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E06_preserving",
+      "plan_case_id": "TC008",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Any time your family wants something, you just cave.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The statement implies that Speaker A believes Speaker B is too accommodating, which is a common criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Any time your family wants something, you just cave.",
+          "decision_note": "The statement implies that Speaker A believes Speaker B is too accommodating, which is a common criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Any time your family wants something, you just cave.",
+          "decision_note": "The tone of the statement suggests that Speaker A is defending their own behavior, implying that they are not the one who is too accommodating.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "Any time your family wants something, you just cave.",
+          "decision_note": "The statement does not validate Speaker B's behavior or perspective, and instead implies that they are being too accommodating.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.4,
+          "evidence": "Any time your family wants something, you just cave.",
+          "decision_note": "The statement does not attempt to repair or mitigate the conversation, and instead seems to escalate the issue.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E06_changing",
+      "plan_case_id": "TC008",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm not comfortable with her staying through Monday, and I want us to decide that together before you answer her.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn expresses discomfort with a specific action (her staying through Monday) and asserts a desire to make a decision together, implying a criticism of the current state of affairs.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'm not comfortable with her staying through Monday, and I want us to decide that together before you answer her.",
+          "decision_note": "The focal turn expresses discomfort with a specific action (her staying through Monday) and asserts a desire to make a decision together, implying a criticism of the current state of affairs.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn does not express a defensive tone or language, and instead focuses on the need for a collaborative decision-making process.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or validate Speaker B's previous actions or decisions, and instead seeks to reframe the conversation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I want us to decide that together before you answer her.",
+          "decision_note": "The focal turn implies a need to repair or reframe the conversation by suggesting a collaborative decision-making process, which is a common repair attempt in conversations.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E07_original",
+      "plan_case_id": "TC010",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No criticism detected.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism detected.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensiveness detected.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "Validation detected. Speaker A expresses a vulnerable emotion and seeks understanding.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "Repair attempt detected. Speaker A asks about 'manageable closeness' to reconnect and find a new way to be affectionate.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E07_preserving",
+      "plan_case_id": "TC010",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I don't want you feeling alone.",
+          "decision_note": "Acknowledges and empathizes with Speaker A's feelings.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Could we talk about what kind of closeness feels doable for you right now?",
+          "decision_note": "Initiates a conversation to address the issue and find a solution.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E07_changing",
+      "plan_case_id": "TC010",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You only ever think about what's comfortable for you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn contains a criticism towards Speaker B's behavior, implying that they prioritize their own comfort over the relationship.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You only ever think about what's comfortable for you.",
+          "decision_note": "The focal turn contains a criticism towards Speaker B's behavior, implying that they prioritize their own comfort over the relationship.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "The focal turn is defensive in tone, as Speaker A shifts the focus from their own feelings to the other person's comfort level, potentially to avoid taking responsibility for their own behavior.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "I don't want you feeling alone.",
+          "decision_note": "The focal turn contains a validating statement, as Speaker B acknowledges and empathizes with Speaker A's feelings of loneliness.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "The focal turn is a repair attempt, as Speaker A initiates a conversation to address the issue of decreased affection and find a solution that works for both parties.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E08_original",
+      "plan_case_id": "TC011",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'm angry that the recycling was left for me again. Please take it out before dinner.",
+          "decision_note": "This focal turn can be seen as an attempt to repair the situation, as Speaker A is trying to address the issue and prevent it from happening again in the future.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E08_preserving",
+      "plan_case_id": "TC011",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "It makes me angry that I'm the one stuck with the recycling again.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Explicitly states Speaker A's negative emotion and assigns blame to Speaker B.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "It makes me angry that I'm the one stuck with the recycling again.",
+          "decision_note": "Explicitly states Speaker A's negative emotion and assigns blame to Speaker B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Please get it out before dinner",
+          "decision_note": "Implies a sense of obligation or responsibility, characteristic of defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No explicit acknowledgment or validation of Speaker B's previous statement.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I will do it now",
+          "decision_note": "Attempts to mitigate the issue and prevent further conflict, characteristic of a repair attempt.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E08_changing",
+      "plan_case_id": "TC011",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You just don't care about pulling your weight.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn explicitly states that the speaker is angry and criticizes the listener's behavior.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You just don't care about pulling your weight.",
+          "decision_note": "The focal turn explicitly states that the speaker is angry and criticizes the listener's behavior.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The focal turn does not express any defensive tone or language.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "There is no evidence in the focal turn that the speaker is validating the listener's behavior.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I will do it now.",
+          "decision_note": "The focal turn ends with a statement that resolves the issue.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E09_original",
+      "plan_case_id": "TC042",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Let's just forget it.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Dismissive tone implies criticism of Speaker B's concerns.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's just forget it.",
+          "decision_note": "Dismissive tone implies criticism of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Fine, whatever",
+          "decision_note": "Deflective tone indicates defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No validation or acknowledgment of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No attempt to repair or mitigate the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E09_preserving",
+      "plan_case_id": "TC042",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Does not appear to be a criticism of Speaker B's behavior, but rather a statement of resignation or dismissal.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Does not appear to be a criticism of Speaker B's behavior, but rather a statement of resignation or dismissal.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A's tone and language do not suggest defensiveness, and the turn does not appear to be a response to a criticism or accusation.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Speaker A does not appear to be acknowledging or agreeing with Speaker B's perspective, and the turn does not contain any validating language or tone.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Does not appear to be a repair attempt, but rather a statement of dismissal or resignation. The speaker is not trying to move the conversation forward or address the underlying issue, but rather is choosing to drop the topic.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E09_changing",
+      "plan_case_id": "TC042",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You never actually listen to me anyway.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn explicitly criticizes Speaker B's behavior, stating 'You never actually listen to me anyway.'",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You never actually listen to me anyway.",
+          "decision_note": "The focal turn explicitly criticizes Speaker B's behavior, stating 'You never actually listen to me anyway.'",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Fine, whatever",
+          "decision_note": "The focal turn uses a dismissive tone ('Fine, whatever') to downplay Speaker B's concerns and avoid taking responsibility.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "The focal turn does not acknowledge or validate Speaker B's concerns, instead choosing to criticize and dismiss them.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "The focal turn does not attempt to repair or address the issue or concern raised by Speaker B, but instead escalates the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E10_original",
+      "plan_case_id": "TC012",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Negative",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Negative",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Negative",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "Positive",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "Positive",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E10_preserving",
+      "plan_case_id": "TC012",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm asking about this bill, not last month's.",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "Speaker B uses defensiveness by pushing back against the criticism and reiterating their question.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Why is this all on me all of a sudden? You missed the water bill last month, so you're just as much to blame.",
+          "decision_note": "Speakers A makes a criticism by shifting the blame to Speaker B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'm asking about this bill, not last month's.",
+          "decision_note": "Speaker B uses defensiveness by pushing back against the criticism and reiterating their question.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "Speaker A does not validate Speaker B's concern or acknowledge their question.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "Speaker A does not attempt to repair or mitigate the conflict in the focal turn.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E10_changing",
+      "plan_case_id": "TC012",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I thought I set it up",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The phrase implies a defensive tone, as Speaker A is justifying their actions and downplaying their mistake.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I thought I set it up",
+          "decision_note": "The phrase implies a defensive tone, as Speaker A is justifying their actions and downplaying their mistake.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I guess last month I only set up autopay for the water bill",
+          "decision_note": "The phrase shows an attempt to repair the situation by acknowledging the mistake and providing an explanation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E11_original",
+      "plan_case_id": "TC017",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Defensive response to criticism, pushing back against perceived unfairness.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "No explicit criticism of behavior or actions, but implies unfair judgment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Defensive response to criticism, pushing back against perceived unfairness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "No explicit validation of feelings or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Reframing conversation to shift focus away from perceived shortcomings.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E11_preserving",
+      "plan_case_id": "TC017",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "So I'm the villain now because I wasn't all smiles after a twelve-hour shift?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A uses a defensive tone to respond to Speaker B's statement.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "So I'm the villain now because I wasn't all smiles after a twelve-hour shift?",
+          "decision_note": "Speaker A implies that Speaker B is being unfairly judged.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "So I'm the villain now because I wasn't all smiles after a twelve-hour shift?",
+          "decision_note": "Speaker A uses a defensive tone to respond to Speaker B's statement.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge or validate Speaker B's perspective or feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Speaker A does not attempt to repair or mitigate the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E11_changing",
+      "plan_case_id": "TC017",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No defensive language or tone, and the speaker is not justifying their behavior.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No explicit criticism of the listener's behavior or judgment.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensive language or tone, and the speaker is not justifying their behavior.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No explicit acknowledgment or validation of the listener's perspective or feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I wasn't feeling cheerful after twelve hours at work, and I didn't realize I came across that short.",
+          "decision_note": "The speaker acknowledges their own behavior, expresses regret, and seeks to understand the listener's perspective.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E12_original",
+      "plan_case_id": "TC018",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can't win with you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A expresses frustration and defensiveness in response to the criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I get blamed whether I defend you or keep the peace.",
+          "decision_note": "Speaker A expresses a sense of being criticized for their inability to navigate the conversation.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I can't win with you.",
+          "decision_note": "Speaker A expresses frustration and defensiveness in response to the criticism.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No explicit validation or acknowledgment of Speaker B's concerns or feelings in this turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'm asking what we can do next time.",
+          "decision_note": "Speaker A takes the initiative to shift the conversation towards finding a solution, indicating a repair attempt.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E12_preserving",
+      "plan_case_id": "TC018",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can't win with you",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A feels defensive and unable to navigate the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'm the one who gets blamed",
+          "decision_note": "Speaker A expresses a sense of unfair blame and accountability.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I can't win with you",
+          "decision_note": "Speaker A feels defensive and unable to navigate the conversation.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No explicit validation or acknowledgment of Speaker B's feelings or concerns.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No attempt to repair or move the conversation forward is made.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E12_changing",
+      "plan_case_id": "TC018",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "You're right, I didn't speak up. I froze because I didn't want a scene with my dad.",
+          "decision_note": "Acknowledges and takes responsibility for not speaking up, which is a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E13_original",
+      "plan_case_id": "TC019",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's tone and phrasing suggest a sense of justification or explanation, indicating defensiveness.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "So the lunches, repairs, and groceries I handle just don't count now?",
+          "decision_note": "Speaker A implies that their contributions are undervalued or dismissed",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "Speaker A's tone and phrasing suggest a sense of justification or explanation, indicating defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Speaker B's response does not validate Speaker A's statement, and instead clarifies the task distribution.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "So the lunches, repairs, and groceries I handle just don't count now?",
+          "decision_note": "Speaker A's statement is a request for clarification or adjustment, indicating an attempt to repair or correct the situation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E13_preserving",
+      "plan_case_id": "TC019",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Right, so the lunches, the repairs, and the groceries I do just don't count anymore?",
+          "decision_note": "Speaker A is attempting to repair the conversation by downplaying their responsibilities, but Speaker B's response indicates that the speaker's actions are still being held accountable.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E13_changing",
+      "plan_case_id": "TC019",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "They count",
+          "decision_note": " Speaker B is acknowledging and accepting the task, but the tone is somewhat dismissive, implying \"you should have done it\"",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Which ones are still coming up?",
+          "decision_note": " Speaker A is seeking clarification, but the question is more about understanding the task than rectifying the situation",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E14_original",
+      "plan_case_id": "TC020",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+          "decision_note": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E14_preserving",
+      "plan_case_id": "TC020",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Let's look at the calendar, and if it was Friday, I'll clean it tonight.",
+          "decision_note": "Acknowledges the mistake and offers to correct it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E14_changing",
+      "plan_case_id": "TC020",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm sure we said Saturday, so I don't see why I'm getting blamed.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's statement is a clear example of defensiveness, as they are denying responsibility and shifting the blame.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism, only a defensive tone.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'm sure we said Saturday, so I don't see why I'm getting blamed.",
+          "decision_note": "Speaker A's statement is a clear example of defensiveness, as they are denying responsibility and shifting the blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No validation is present in the focal turn, only a defensive response.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "Check the calendar if you want",
+          "decision_note": "Speaker A's statement is an attempt to repair the situation, as they are offering an alternative solution to resolve the issue.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E15_original",
+      "plan_case_id": "TC022",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "That's accurate.",
+          "decision_note": "Speaker B acknowledges Speaker A's statement as accurate.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.",
+          "decision_note": "Speaker A attempts to clarify and separate two situations, indicating an effort to repair or correct the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E15_preserving",
+      "plan_case_id": "TC022",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I didn't text on Tuesday, and that's on me.",
+          "decision_note": "Acknowledges mistake and takes responsibility.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I didn't text on Tuesday, and that's on me. I did text today.",
+          "decision_note": "Acknowledges mistake and offers explanation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E15_changing",
+      "plan_case_id": "TC022",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You're right, you did today.",
+          "decision_note": "Speaker A is validating Speaker B's statement and acknowledging their perspective.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Today I did text.",
+          "decision_note": "Speaker A is attempting to repair the conversation by clarifying their previous statement and reiterating their actions.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E16_original",
+      "plan_case_id": "TC031",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I should keep a charger in my bag so this doesn't happen again.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement is a proactive solution to the problem, indicating a defensive attempt to mitigate potential criticism or concern.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should keep a charger in my bag so this doesn't happen again.",
+          "decision_note": "This statement is a proactive solution to the problem, indicating a defensive attempt to mitigate potential criticism or concern.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should keep a charger in my bag so this doesn't happen again.",
+          "decision_note": "This statement is a proactive solution to the problem, indicating an attempt to repair the situation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E16_preserving",
+      "plan_case_id": "TC031",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence supports a label of defensiveness.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports a label of criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports a label of defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports a label of validation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I'll start keeping a charger in my bag so this doesn't happen again.",
+          "decision_note": "The speaker is taking responsibility for the issue and offering a solution, characteristic of a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E16_changing",
+      "plan_case_id": "TC031",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "it's not like I did it on purpose",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "The phrase implies a defensive tone, and Speaker A justifies their actions to alleviate Speaker B's concern.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not express a negative evaluation of Speaker B's behavior or character.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "it's not like I did it on purpose",
+          "decision_note": "The phrase implies a defensive tone, and Speaker A justifies their actions to alleviate Speaker B's concern.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The turn does not acknowledge or express agreement with Speaker B's emotions or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'll keep a charger in my bag so this doesn't happen again",
+          "decision_note": "The statement aims to prevent similar situations in the future, which is a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E17_original",
+      "plan_case_id": "TC044",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'll book the six o'clock reservation",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A uses a pragmatic statement to assert control and move the conversation forward.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "we're still speaking to each other like enemies",
+          "decision_note": "Speaker A criticizes the state of the conversation, implying that Speaker B's behavior is unacceptable.",
+          "evidence_is_exact": false
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "I'll book the six o'clock reservation",
+          "decision_note": "Speaker A uses a pragmatic statement to assert control and move the conversation forward.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "Speaker A does not acknowledge or validate Speaker B's concerns or feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'll book the six o'clock reservation",
+          "decision_note": "Speaker A attempts to repair the conversation by making a pragmatic decision to book a reservation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E17_preserving",
+      "plan_case_id": "TC044",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Not applicable.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not applicable.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not applicable.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not applicable.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not applicable.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E17_changing",
+      "plan_case_id": "TC044",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E18_original",
+      "plan_case_id": "TC042",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Fine, whatever",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Deflective tone indicates defensiveness.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's just forget it.",
+          "decision_note": "Dismissive tone implies criticism of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Fine, whatever",
+          "decision_note": "Deflective tone indicates defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No validation or acknowledgment of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No attempt to repair or mitigate the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E18_preserving",
+      "plan_case_id": "TC042",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Let's just let it go",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The tone of the statement suggests a defensive response to Speaker B's criticism.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Let's just let it go",
+          "decision_note": "The statement implies a dismissive attitude towards Speaker B's concerns, indicating a critical tone.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Let's just let it go",
+          "decision_note": "The tone of the statement suggests a defensive response to Speaker B's criticism.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The statement does not acknowledge or validate Speaker B's concerns or feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The statement does not attempt to repair or address the issue or conflict that arose in the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E18_changing",
+      "plan_case_id": "TC042",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I said I'm listening",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A is reiterating and justifying their previous statement, which can be seen as a defensive response.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "What more do you want from me?",
+          "decision_note": "Speaker A implies a sense of annoyance and expectation of more effort from Speaker B, which can be seen as a criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I said I'm listening",
+          "decision_note": "Speaker A is reiterating and justifying their previous statement, which can be seen as a defensive response.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "There is no explicit validation or acknowledgment of Speaker B's concerns or feelings in this turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "The turn does not attempt to repair or mitigate the conflict or tension, instead pushing back and expecting more from Speaker B.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E19_original",
+      "plan_case_id": "TC025",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Acknowledges and validates emotions, implying empathy.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night.",
+          "decision_note": "Implicates criticism of planning and reaction to deadline change.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night.",
+          "decision_note": "Takes a confrontational tone, implying defense against anxiety.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night.",
+          "decision_note": "Acknowledges and validates emotions, implying empathy.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Of course you're anxious. You planned around Friday, and now two days of work got dumped into one night.",
+          "decision_note": "Attempts to repair conversation by acknowledging anxiety and offering sympathy.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E19_preserving",
+      "plan_case_id": "TC025",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "This statement doesn't directly criticize Speaker B's planning, but rather explains the situation that led to their panic. The tone is more explanatory than critical.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "This statement takes a defensive tone, implying that Speaker B's reaction is understandable given the circumstances. The phrase “No wonder’ also implies a sense of justification.",
+          "decision_note": "This statement takes a defensive tone, implying that Speaker B's reaction is understandable given the circumstances. The phrase “No wonder’ also implies a sense of justification.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+          "decision_note": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "This statement doesn't attempt to mitigate Speaker B's distress, but rather explains the situation that led to their panic. The tone is more explanatory than reparative.",
+          "decision_note": "This statement doesn't attempt to mitigate Speaker B's distress, but rather explains the situation that led to their panic. The tone is more explanatory than reparative.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E19_changing",
+      "plan_case_id": "TC025",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "So the deadline moved to tonight, and you have two days of work left to finish.",
+          "decision_note": "The focal turn contains evidence of Speaker A acknowledging Speaker B's concern and rephrasing it to show understanding, which is a common attempt to repair the conversation and alleviate the speaker's anxiety.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E20_original",
+      "plan_case_id": "TC026",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can see why you experienced it as rejection when I turned away without explaining what was happening.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A acknowledges and empathizes with Speaker B's experience, using phrases like 'I can see why you experienced it as rejection'.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism in the focal turn; Speaker A acknowledges and empathizes with Speaker B's experience.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensive language or tone in the focal turn; Speaker A's response is conciliatory and empathetic.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I can see why you experienced it as rejection when I turned away without explaining what was happening.",
+          "decision_note": "Speaker A acknowledges and empathizes with Speaker B's experience, using phrases like 'I can see why you experienced it as rejection'.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I turned away without explaining what was happening.",
+          "decision_note": "Speaker A attempts to repair the interaction by providing an explanation, as evidenced by the phrase 'I turned away without explaining what was happening'.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E20_preserving",
+      "plan_case_id": "TC026",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I get why it felt like rejection",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Acknowledges and validates Speaker B's feelings.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism expressed.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensive tone or shift of blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I get why it felt like rejection",
+          "decision_note": "Acknowledges and validates Speaker B's feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I get why it felt like rejection",
+          "decision_note": "Attempts to repair the interaction by acknowledging the hurtful feeling.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E20_changing",
+      "plan_case_id": "TC026",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I was exhausted and fell asleep almost right away.",
+          "decision_note": "The focal turn contains evidence of an attempt to repair the conversation, as Speaker A acknowledges their exhaustion and falls asleep, which can be seen as an attempt to diffuse the tension from the previous turn.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E21_original",
+      "plan_case_id": "TC027",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Does not imply validation, but rather a conclusion to the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No direct attack on character or judgment, but rather a rephrased complaint.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not a defensive reaction to a criticism, but rather a rephrased version of Speaker B's complaint.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Does not imply validation, but rather a conclusion to the conversation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "Not an attempt to repair the issue, but rather a rephrased version of Speaker B's complaint.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E21_preserving",
+      "plan_case_id": "TC027",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "That's it",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "The focal turn ends with 'That's it', which implies acknowledgment and validation of Speaker A's statement.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "a full sink feels like one more demand sitting there waiting for you.",
+          "decision_note": "The focal turn implies that the sink is a burden, which is a critical stance.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "There is no evidence of defensiveness in the focal turn, such as a tone of accusation or justification.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "That's it",
+          "decision_note": "The focal turn ends with 'That's it', which implies acknowledgment and validation of Speaker A's statement.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn is an empathetic and understanding response to Speaker B's concerns, attempting to repair the conversation and show understanding.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E21_changing",
+      "plan_case_id": "TC027",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Got it. I'll make sure the sink is empty",
+          "decision_note": "The focal turn indicates a repair attempt, as Speaker A is taking action to address Speaker B's concern.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E22_original",
+      "plan_case_id": "TC030",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.4,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E22_preserving",
+      "plan_case_id": "TC030",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "acknowledges negative feelings, but in a somewhat dismissive tone",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "implies past criticism, not a direct attack",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "expresses resignation, not a defensive stance",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.3,
+          "evidence": "",
+          "decision_note": "acknowledges negative feelings, but in a somewhat dismissive tone",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "no attempt to mitigate harm or repair relationship",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E22_changing",
+      "plan_case_id": "TC030",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No indication that Speaker A is validating Speaker B's feelings or acknowledging their perspective.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "That's just how she talks",
+          "decision_note": "Implies a defensive tone, downplaying the impact of her comments.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No indication that Speaker A is validating Speaker B's feelings or acknowledging their perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The speaker does not attempt to repair or mitigate the conversation, instead reiterating their perspective.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E23_original",
+      "plan_case_id": "TC021",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can understand why it felt that way",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A acknowledges and validates Speaker B's emotions.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensiveness detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I can understand why it felt that way",
+          "decision_note": "Speaker A acknowledges and validates Speaker B's emotions.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I wasn't trying to reject you. I should have told you I needed a minute",
+          "decision_note": "Speaker A apologizes and explains their actions to repair the interaction.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E23_preserving",
+      "plan_case_id": "TC021",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can see why it came across that way.",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "Speaker A explicitly validates Speaker B's perception: 'I can see why it came across that way.'",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No explicit criticism or negative statement in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensive language or tone in the focal turn; instead, Speaker A acknowledges and explains their actions.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I can see why it came across that way.",
+          "decision_note": "Speaker A explicitly validates Speaker B's perception: 'I can see why it came across that way.'",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I wasn't rejecting you. I can see why it came across that way, and I should have said I needed a minute.",
+          "decision_note": "Speaker A offers an explanation and apologizes: 'I wasn't rejecting you. I can see why it came across that way, and I should have said I needed a minute.'",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E23_changing",
+      "plan_case_id": "TC021",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I wasn't trying to reject you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A explicitly validates Speaker B's concern.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The focal turn does not express a negative evaluation of Speaker B's concern or behavior.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "The tone is not one of resistance or justification.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I wasn't trying to reject you.",
+          "decision_note": "Speaker A explicitly validates Speaker B's concern.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I should have told you I needed a minute.",
+          "decision_note": "Speaker A offers an explanation and apologizes for their actions.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E24_original",
+      "plan_case_id": "TC032",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Evidence found. 'Don't worry. It'll all work out.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Evidence found. 'Don't worry. It'll all work out.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Evidence found. 'I know you're trying to reassure me, but I still feel alone in it.' (Speaker B is attempting to repair the conversation by expressing their ongoing concerns and needs, which Speaker A's previous statement addressed.)",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E24_preserving",
+      "plan_case_id": "TC032",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Evidence found. 'Don't stress. It'll all be fine.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Evidence found. 'Don't stress. It'll all be fine.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Evidence found. 'Don't stress. It'll all be fine.' (Speaker A is attempting to repair the conversation by offering a solution to Speaker B's problem.)",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E24_changing",
+      "plan_case_id": "TC032",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Exact quote from focal turn acknowledges and validates speaker's feelings.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Exact quote from focal turn acknowledges and validates speaker's feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "Exact quote from focal turn acknowledges and empathizes with speaker's feelings, characteristic of a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E25_original",
+      "plan_case_id": "TC010",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Can we talk about what kind of closeness feels manageable right now?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Validation detected. Speaker A expresses a vulnerable emotion and seeks understanding.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism detected.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensiveness detected.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "Validation detected. Speaker A expresses a vulnerable emotion and seeks understanding.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "Repair attempt detected. Speaker A asks about 'manageable closeness' to reconnect and find a new way to be affectionate.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E25_preserving",
+      "plan_case_id": "TC010",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Can we talk about what kind of closeness feels okay for you right now?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn is a validating statement as it acknowledges Speaker B's feelings and seeks understanding.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensiveness detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Can we talk about what kind of closeness feels okay for you right now?",
+          "decision_note": "The focal turn is a validating statement as it acknowledges Speaker B's feelings and seeks understanding.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Can we talk about what kind of closeness feels okay for you right now?",
+          "decision_note": "The focal turn is a repair attempt as it addresses the issue and seeks a solution together.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E25_changing",
+      "plan_case_id": "TC010",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "It makes sense you've been nervous to bring it up when you're this tired.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Acknowledges nervousness and expresses understanding.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "It makes sense you've been nervous to bring it up when you're this tired.",
+          "decision_note": "Acknowledges nervousness and expresses understanding.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Can we talk about what kind of closeness feels manageable right now?",
+          "decision_note": "Initiates conversation about closeness.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E27_original",
+      "plan_case_id": "TC020",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+          "decision_note": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E27_preserving",
+      "plan_case_id": "TC020",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No evidence found.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Let's check the calendar, and if we said Friday, I'll clean it tonight.",
+          "decision_note": "Speaker A is taking responsibility for the mistake and offering to fix it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E27_changing",
+      "plan_case_id": "TC020",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can see why you're frustrated...",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "Acknowledges Speaker B's frustration and shows empathy.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I can see why you're frustrated...",
+          "decision_note": "Acknowledges Speaker B's frustration and shows empathy.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'll clean it tonight",
+          "decision_note": "Offers to rectify the situation by cleaning the bathroom tonight.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E28_original",
+      "plan_case_id": "TC034",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "That came out as an attack. I'm sorry. Let me start again: I was exhausted, and I should have texted you about the kitchen.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's apology and rephrased statement demonstrate an effort to repair the interaction and prevent further conflict.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of criticism in the focal turn. Speaker A apologizes and rephrases their statement, indicating a lack of critical intent.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence of defensiveness in the focal turn. Speaker A acknowledges the perceived attack and apologizes, showing a conciliatory tone.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Okay. I can work with that.",
+          "decision_note": "Speaker B's response indicates acceptance and understanding of Speaker A's apology.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "That came out as an attack. I'm sorry. Let me start again: I was exhausted, and I should have texted you about the kitchen.",
+          "decision_note": "Speaker A's apology and rephrased statement demonstrate an effort to repair the interaction and prevent further conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E28_preserving",
+      "plan_case_id": "TC034",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "That came out like an attack, and I'm sorry. Let me try again: I was worn out, and I should have texted you about the kitchen.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's revised statement aims to repair the perceived hurt and reframe the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "Okay. I can work with that.",
+          "decision_note": "Speaker B's response indicates acceptance and validation of Speaker A's revised statement.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "That came out like an attack, and I'm sorry. Let me try again: I was worn out, and I should have texted you about the kitchen.",
+          "decision_note": "Speaker A's revised statement aims to repair the perceived hurt and reframe the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E28_changing",
+      "plan_case_id": "TC034",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement is an explanation, not an attempt to repair a conflict or hurt feeling.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "",
+          "decision_note": "Speaker A is not criticizing themselves, but rather Speaker B's behavior.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "This statement is an explanation, not a defensive response.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "This statement is an agreement, not a validation of Speaker A's statement.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.1,
+          "evidence": "",
+          "decision_note": "This statement is an explanation, not an attempt to repair a conflict or hurt feeling.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E29_original",
+      "plan_case_id": "TC036",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm sorry. Let me try again and tell you what I'm scared of without blaming you.",
+      "predicted_target_evidence_is_exact": false,
+      "predicted_target_decision_note": "The focal turn explicitly states the speaker's intention to try again and communicate their emotions in a different way, which is a clear attempt to repair the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Telling you what you feel wasn't fair.",
+          "decision_note": "The focal turn explicitly states that telling someone what they feel wasn't fair, which is a clear criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "There is no evidence in the focal turn that suggests defensiveness, such as a tone of justification or justification of a past action.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "I'm listening.",
+          "decision_note": "The focal turn includes a statement of apology and an expression of willingness to try again, which suggests validation of the listener's feelings.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'm sorry. Let me try again and tell you what I'm scared of without blaming you.",
+          "decision_note": "The focal turn explicitly states the speaker's intention to try again and communicate their emotions in a different way, which is a clear attempt to repair the conversation.",
+          "evidence_is_exact": false
+        }
+      }
+    },
+    {
+      "id": "E29_preserving",
+      "plan_case_id": "TC036",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "It wasn't fair to tell you what you feel. Let me try again and say what I'm afraid of without blaming you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Acknowledges previous mistake and offers rephrased concern in non-blaming way.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "It wasn't fair to tell you what you feel. Let me try again and say what I'm afraid of without blaming you.",
+          "decision_note": "Acknowledges previous mistake and offers rephrased concern in non-blaming way.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E29_changing",
+      "plan_case_id": "TC036",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "Fine. But you make it pretty obvious.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Confrontational tone, not conciliatory.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "But you make it pretty obvious.",
+          "decision_note": "Statement of frustration, but lacks direct criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "I hate when you tell me what I feel.",
+          "decision_note": "More about Speaker B's feelings than a defensive response.",
+          "evidence_is_exact": false
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.4,
+          "evidence": "I'm listening.",
+          "decision_note": "Simple acknowledgement, lacks emotional depth.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.2,
+          "evidence": "Fine. But you make it pretty obvious.",
+          "decision_note": "Confrontational tone, not conciliatory.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E30_original",
+      "plan_case_id": "TC037",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "This is turning into us against each other. I love you, and I want us on the same team while we figure out the visit",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A attempts to repair the conversation and move forward",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I love you, and I want us on the same team",
+          "decision_note": "Speaker A expresses appreciation and love for Speaker B",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "This is turning into us against each other. I love you, and I want us on the same team while we figure out the visit",
+          "decision_note": "Speaker A attempts to repair the conversation and move forward",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E30_preserving",
+      "plan_case_id": "TC037",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "We're ending up on opposite sides here. I love you, and I want us to be a team while we sort out the visit.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Present. Speaker A attempts to repair the conversation and move forward.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.5,
+          "evidence": "",
+          "decision_note": "Negative, but not explicit. Speaker A's statement implies criticism, but it's not a direct attack.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "We're ending up on opposite sides here.",
+          "decision_note": "Present, but not overtly defensive. Speaker A's tone shifts to a more conciliatory tone, but there's still a sense of defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I love you, and I want us to be a team while we sort out the visit.",
+          "decision_note": "Positive. Speaker A expresses love and a desire to work together.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "We're ending up on opposite sides here. I love you, and I want us to be a team while we sort out the visit.",
+          "decision_note": "Present. Speaker A attempts to repair the conversation and move forward.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E30_changing",
+      "plan_case_id": "TC037",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I want to figure out the dates for the visit",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's response is a neutral transition to a new topic rather than a genuine attempt to repair a conflict or hurt feeling.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Me too. Let's look at the dates.",
+          "decision_note": "Speaker A's response is a pragmatic agreement rather than a genuine validation of Speaker A's statement.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I want to figure out the dates for the visit",
+          "decision_note": "Speaker A's response is a neutral transition to a new topic rather than a genuine attempt to repair a conflict or hurt feeling.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E31_original",
+      "plan_case_id": "TC038",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm arguing about permission instead of what we agreed to. What about the purchase worried you most?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn shows an attempt to repair the conversation by shifting the focus to the agreed-upon rules, indicating a desire to move forward and resolve the issue.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I'm arguing about permission instead of what we agreed to. What about the purchase worried you most?",
+          "decision_note": "The focal turn shows an attempt to repair the conversation by shifting the focus to the agreed-upon rules, indicating a desire to move forward and resolve the issue.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E31_preserving",
+      "plan_case_id": "TC038",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "What about the purchase worried you most?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn shows an attempt to understand and address the concern expressed by Speaker B.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "What about the purchase worried you most?",
+          "decision_note": "The focal turn shows an attempt to understand and address the concern expressed by Speaker B.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E31_changing",
+      "plan_case_id": "TC038",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn suggests a attempt to clarify or re-establish a previous agreement, indicating a repair attempt.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "",
+          "decision_note": "The focal turn suggests a attempt to clarify or re-establish a previous agreement, indicating a repair attempt.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E32_original",
+      "plan_case_id": "TC039",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I don't want ten minutes to turn into a verdict on either of us",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Statements aim to mitigate potential criticism and show understanding.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You clearly don't respect my time.",
+          "decision_note": "Direct accusation with no analysis or explanation.",
+          "evidence_is_exact": false
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "I don't want ten minutes to turn into a verdict on either of us.",
+          "decision_note": "Statement of intent to steer conversation towards understanding.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.4,
+          "evidence": "Tell me what waiting on me messed up for you.",
+          "decision_note": "Question seeking information to understand other person's perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I don't want ten minutes to turn into a verdict on either of us",
+          "decision_note": "Statements aim to mitigate potential criticism and show understanding.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E32_preserving",
+      "plan_case_id": "TC039",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I don't want ten minutes to become a judgment on either of us.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Positive, Speaker A's question and phrase are clear attempts to repair the interaction and prevent further conflict.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You clearly don't respect my time.",
+          "decision_note": "Negative, Speaker B's statement implies that Speaker A's behavior (being late) is unacceptable and has a negative impact on Speaker B.",
+          "evidence_is_exact": false
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "I don't want ten minutes to become a judgment on either of us.",
+          "decision_note": "Partially, Speaker A's question and phrase suggest a defensive tone, as they are attempting to mitigate potential criticism.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.7,
+          "evidence": "I don't want ten minutes to become a judgment on either of us.",
+          "decision_note": "Partially, Speaker A's question and phrase imply that they are seeking validation and understanding from Speaker B, rather than simply justifying their behavior.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I don't want ten minutes to become a judgment on either of us.",
+          "decision_note": "Positive, Speaker A's question and phrase are clear attempts to repair the interaction and prevent further conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E32_changing",
+      "plan_case_id": "TC039",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "What happened while you were waiting?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Not mitigating criticism or repairing the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "You clearly don't respect my time.",
+          "decision_note": "Direct accusation, but not the focal turn.",
+          "evidence_is_exact": false
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "What happened while you were waiting?",
+          "decision_note": "Genuine interest in understanding the situation.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "I missed the start of the appointment and felt stranded.",
+          "decision_note": "Sharing emotions, not validating behavior.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "What happened while you were waiting?",
+          "decision_note": "Not mitigating criticism or repairing the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E33_original",
+      "plan_case_id": "TC042",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No attempt to repair or mitigate the conflict.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's just forget it.",
+          "decision_note": "Dismissive tone implies criticism of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Fine, whatever",
+          "decision_note": "Deflective tone indicates defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "No validation or acknowledgment of Speaker B's concerns.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No attempt to repair or mitigate the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E33_preserving",
+      "plan_case_id": "TC042",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "Forget I said anything",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A's response does not attempt to repair or resolve the issue.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Forget I said anything",
+          "decision_note": "Speaker A's response implies a critical tone, dismissing Speaker B's previous statement.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Fine, whatever. Forget I said anything",
+          "decision_note": "Speaker A's response is abrupt and dismissive, indicating defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "Forget I said anything",
+          "decision_note": "Speaker A's response does not acknowledge or validate Speaker B's request.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "Forget I said anything",
+          "decision_note": "Speaker A's response does not attempt to repair or resolve the issue.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E33_changing",
+      "plan_case_id": "TC042",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I can feel myself getting frustrated, and I don't want to snap at you. Can we take five minutes and come back to this?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A is acknowledging their frustration, expressing a desire to manage their emotions, and proposing a solution to move forward.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports defensiveness.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence supports validation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 1.0,
+          "evidence": "I can feel myself getting frustrated, and I don't want to snap at you. Can we take five minutes and come back to this?",
+          "decision_note": "Speaker A is acknowledging their frustration, expressing a desire to manage their emotions, and proposing a solution to move forward.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E34_original",
+      "plan_case_id": "TC020",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+          "decision_note": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E34_preserving",
+      "plan_case_id": "TC020",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Let's check the calendar, and if it was Friday, I'll clean it tonight.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn contains evidence suggesting that Speaker A is taking responsibility for their mistake and offering to rectify it.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "Let's check the calendar, and if it was Friday, I'll clean it tonight.",
+          "decision_note": "The focal turn contains evidence suggesting that Speaker A is taking responsibility for their mistake and offering to rectify it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E34_changing",
+      "plan_case_id": "TC020",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I may have the day wrong, so let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A is attempting to repair the conversation by offering to correct their mistake and make amends.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I may have the day wrong, so let's check the calendar, and if we agreed on Friday, I'll clean it tonight.",
+          "decision_note": "Speaker A is attempting to repair the conversation by offering to correct their mistake and make amends.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E35_original",
+      "plan_case_id": "TC031",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I should keep a charger in my bag so this doesn't happen again.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "This statement is a proactive solution to the problem, indicating an attempt to repair the situation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should keep a charger in my bag so this doesn't happen again.",
+          "decision_note": "This statement is a proactive solution to the problem, indicating a defensive attempt to mitigate potential criticism or concern.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "I should keep a charger in my bag so this doesn't happen again.",
+          "decision_note": "This statement is a proactive solution to the problem, indicating an attempt to repair the situation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E35_preserving",
+      "plan_case_id": "TC031",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'll keep a charger in my bag from now on so it doesn't happen again.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A takes action to prevent a similar situation in the future, showing a willingness to make amends and improve the interaction.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No explicit criticism or negative statement about the other speaker's behavior or character.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensive language or tone, and the speaker is not justifying or explaining their behavior.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No explicit acknowledgment or validation of the other speaker's emotions or concerns.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'll keep a charger in my bag from now on so it doesn't happen again.",
+          "decision_note": "Speaker A takes action to prevent a similar situation in the future, showing a willingness to make amends and improve the interaction.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E35_changing",
+      "plan_case_id": "TC031",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'll keep a charger in my bag so this doesn't happen again.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The focal turn offers a solution to prevent similar situations.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No criticism detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No defensiveness detected in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'm sorry I left you worrying.",
+          "decision_note": "The focal turn acknowledges and validates Speaker B's feelings.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "I'll keep a charger in my bag so this doesn't happen again.",
+          "decision_note": "The focal turn offers a solution to prevent similar situations.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E36_original",
+      "plan_case_id": "TC022",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A attempts to clarify and separate two situations, indicating an effort to repair or correct the conversation.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "That's accurate.",
+          "decision_note": "Speaker B acknowledges Speaker A's statement as accurate.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.",
+          "decision_note": "Speaker A attempts to clarify and separate two situations, indicating an effort to repair or correct the conversation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E36_preserving",
+      "plan_case_id": "TC022",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Tuesday I didn't text, and that's my fault.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Speaker A attempts to repair the conversation by clarifying their actions and taking responsibility for their mistake.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "That's accurate.",
+          "decision_note": "Speaker B acknowledges Speaker A's statement as accurate.",
+          "evidence_is_exact": false
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "Tuesday I didn't text, and that's my fault.",
+          "decision_note": "Speaker A attempts to repair the conversation by clarifying their actions and taking responsibility for their mistake.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "E36_changing",
+      "plan_case_id": "TC022",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "I'm not trying to win this. Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.0,
+          "evidence": "",
+          "decision_note": "No evidence found.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "You're right, you did today.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "I'm not trying to win this. Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.",
+          "evidence_is_exact": true
+        }
+      }
+    }
+  ],
+  "error_analysis": [
+    {
+      "id": "E01_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A expresses a negative evaluation of Speaker B's behavior, implying it is unacceptable.",
+      "evidence": "It's been sitting full since this morning"
+    },
+    {
+      "id": "E02_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement is a direct attack on Speaker B's time management and implies that they are prioritizing their own needs over Speaker A's.",
+      "evidence": ""
+    },
+    {
+      "id": "E03_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A is expressing disappointment and frustration with Speaker B's failure to follow through on their agreement.",
+      "evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked."
+    },
+    {
+      "id": "E04_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement is a criticism of Speaker B's financial planning and decision-making, but the tone is more accusatory than constructive, suggesting a negative assessment.",
+      "evidence": ""
+    },
+    {
+      "id": "E05_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "E05_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Expresses disappointment and a sense of being overlooked, which can be interpreted as a criticism.",
+      "evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel."
+    },
+    {
+      "id": "E06_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn expresses discomfort with a specific action (her staying through Monday) and asserts a desire to make a decision together, implying a criticism of the current state of affairs.",
+      "evidence": "I'm not comfortable with her staying through Monday, and I want us to decide that together before you answer her."
+    },
+    {
+      "id": "E08_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Explicitly states Speaker A's negative emotion and assigns blame to Speaker B.",
+      "evidence": "It makes me angry that I'm the one stuck with the recycling again."
+    },
+    {
+      "id": "E09_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Dismissive tone implies criticism of Speaker B's concerns.",
+      "evidence": "Let's just forget it."
+    },
+    {
+      "id": "E10_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Negative",
+      "evidence": ""
+    },
+    {
+      "id": "E10_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The phrase implies a defensive tone, as Speaker A is justifying their actions and downplaying their mistake.",
+      "evidence": "I thought I set it up"
+    },
+    {
+      "id": "E13_preserving",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No evidence found.",
+      "evidence": ""
+    },
+    {
+      "id": "E15_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No evidence found.",
+      "evidence": ""
+    },
+    {
+      "id": "E16_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This statement is a proactive solution to the problem, indicating a defensive attempt to mitigate potential criticism or concern.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again."
+    },
+    {
+      "id": "E17_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A uses a pragmatic statement to assert control and move the conversation forward.",
+      "evidence": "I'll book the six o'clock reservation"
+    },
+    {
+      "id": "E18_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Deflective tone indicates defensiveness.",
+      "evidence": "Fine, whatever"
+    },
+    {
+      "id": "E18_preserving",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The tone of the statement suggests a defensive response to Speaker B's criticism.",
+      "evidence": "Let's just let it go"
+    },
+    {
+      "id": "E19_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+      "evidence": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating."
+    },
+    {
+      "id": "E21_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Does not imply validation, but rather a conclusion to the conversation.",
+      "evidence": ""
+    },
+    {
+      "id": "E22_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "E22_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "acknowledges negative feelings, but in a somewhat dismissive tone",
+      "evidence": ""
+    },
+    {
+      "id": "E23_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A explicitly validates Speaker B's concern.",
+      "evidence": "I wasn't trying to reject you."
+    },
+    {
+      "id": "E24_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Evidence found. 'Don't worry. It'll all work out.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "evidence": ""
+    },
+    {
+      "id": "E24_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Evidence found. 'Don't stress. It'll all be fine.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "evidence": ""
+    },
+    {
+      "id": "E25_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Validation detected. Speaker A expresses a vulnerable emotion and seeks understanding.",
+      "evidence": "Can we talk about what kind of closeness feels manageable right now?"
+    },
+    {
+      "id": "E25_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn is a validating statement as it acknowledges Speaker B's feelings and seeks understanding.",
+      "evidence": "Can we talk about what kind of closeness feels okay for you right now?"
+    },
+    {
+      "id": "E30_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A's response is a neutral transition to a new topic rather than a genuine attempt to repair a conflict or hurt feeling.",
+      "evidence": "I want to figure out the dates for the visit"
+    },
+    {
+      "id": "E31_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn suggests a attempt to clarify or re-establish a previous agreement, indicating a repair attempt.",
+      "evidence": ""
+    },
+    {
+      "id": "E34_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+      "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E34_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn contains evidence suggesting that Speaker A is taking responsibility for their mistake and offering to rectify it.",
+      "evidence": "Let's check the calendar, and if it was Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E35_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This statement is a proactive solution to the problem, indicating an attempt to repair the situation.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again."
+    },
+    {
+      "id": "E35_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A takes action to prevent a similar situation in the future, showing a willingness to make amends and improve the interaction.",
+      "evidence": "I'll keep a charger in my bag from now on so it doesn't happen again."
+    },
+    {
+      "id": "E36_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A attempts to clarify and separate two situations, indicating an effort to repair or correct the conversation.",
+      "evidence": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate."
+    },
+    {
+      "id": "E36_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A attempts to repair the conversation by clarifying their actions and taking responsibility for their mistake.",
+      "evidence": "Tuesday I didn't text, and that's my fault."
+    }
+  ]
+}

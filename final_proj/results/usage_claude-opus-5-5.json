@@ -1,0 +1,32 @@
+{
+  "model": "claude-opus-5-5",
+  "options": {
+    "effort": "high",
+    "max_tokens": 16000
+  },
+  "price_per_mtok": {
+    "input": 4.0,
+    "output": 20.0
+  },
+  "cap_usd": 10.8,
+  "total": {
+    "calls": 180,
+    "input_tokens": 360303,
+    "output_tokens": 141101,
+    "cost_usd": 4.263232
+  },
+  "per_experiment": {
+    "A": {
+      "calls": 90,
+      "input_tokens": 103893,
+      "output_tokens": 72383,
+      "cost_usd": 1.863232
+    },
+    "B": {
+      "calls": 90,
+      "input_tokens": 256410,
+      "output_tokens": 68718,
+      "cost_usd": 2.4000000000000004
+    }
+  }
+}

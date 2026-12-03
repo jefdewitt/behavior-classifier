@@ -1,0 +1,86 @@
+{
+  "all_no": {
+    "macro_f1": 0.0,
+    "exact_vector": 50,
+    "yes_rate": 0.0,
+    "preserving_consistent": 35,
+    "preserving_correct": 15,
+    "consistent_but_wrong": 20,
+    "target_change_detected": 0,
+    "contrastive_detected": 0,
+    "unintended_nontarget_changes": 0
+  },
+  "random_prevalence": {
+    "prevalence": 0.131,
+    "expected_contrastive": 1.78
+  },
+  "contrastive_cluster_bootstrap_95": {
+    "Llama 3.2 3B / A": {
+      "k": 10,
+      "n": 35,
+      "lo": 0.14,
+      "hi": 0.43
+    },
+    "Llama 3.2 3B / B": {
+      "k": 15,
+      "n": 35,
+      "lo": 0.28,
+      "hi": 0.59
+    },
+    "Qwen3 8B / A": {
+      "k": 13,
+      "n": 35,
+      "lo": 0.24,
+      "hi": 0.52
+    },
+    "Qwen3 8B / B": {
+      "k": 24,
+      "n": 35,
+      "lo": 0.53,
+      "hi": 0.84
+    },
+    "Claude Opus 5.5 / A": {
+      "k": 26,
+      "n": 35,
+      "lo": 0.59,
+      "hi": 0.89
+    },
+    "Claude Opus 5.5 / B": {
+      "k": 32,
+      "n": 35,
+      "lo": 0.82,
+      "hi": 1.0
+    }
+  },
+  "mcnemar_B_vs_A": {
+    "Llama 3.2 3B": {
+      "B_wins": 7,
+      "B_losses": 2,
+      "p": 0.18
+    },
+    "Qwen3 8B": {
+      "B_wins": 16,
+      "B_losses": 5,
+      "p": 0.027
+    },
+    "Claude Opus 5.5": {
+      "B_wins": 6,
+      "B_losses": 0,
+      "p": 0.031
+    }
+  },
+  "opus_repair_confidence": {
+    "A": {
+      "tp_n": 14,
+      "tp_mean": 0.93,
+      "fp_n": 30,
+      "fp_mean": 0.78
+    },
+    "B": {
+      "tp_n": 14,
+      "tp_mean": 0.91,
+      "fp_n": 14,
+      "fp_mean": 0.66
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "experiment": "B",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T02_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Attributes a problem to the other person's character, implying that Maya is the one causing the issue, and uses a global judgment about the impact on the speaker.",
+      "evidence": "When she stays up past nine, I'm the one dealing with her the next morning, and that part falls on me."
+    },
+    {
+      "id": "T06_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Does not accurately name, reflect, or summarize Speaker B's emotion or perspective.",
+      "evidence": "No wonder you're worn out. You've handled every bedtime by yourself this week."
+    },
+    {
+      "id": "T06_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I can be home early Tuesday and Thursday, so I'll take bedtime those nights."
+    },
+    {
+      "id": "T07_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "Yeah. My body still reacts like we are back there."
+    },
+    {
+      "id": "T08_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "When you snapped at me after work last night, I felt pushed away. Please tell me directly when you need space."
+    },
+    {
+      "id": "T08_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "Last night when you snapped at me after work, it made me feel shut out. If you need space, please just tell me."
+    },
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes",
+      "evidence": "I need ten minutes of quiet. I can't deal with this right now"
+    },
+    {
+      "id": "T10_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "The speaker does not take responsibility, apologize, or explicitly ask to pause and restart the conversation, but rather expresses a desire to avoid a specific situation.",
+      "evidence": "I don't want this to become another round of who carries more."
+    },
+    {
+      "id": "T10_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Yes, a repair attempt. Speaker A’s question “What did you need from me tonight?\\u201d takes responsibility for not meeting Speaker B’s needs and seeks to repair harm or reconnect. The speaker is also showing care and goodwill by asking about Speaker B’s needs.",
+      "evidence": ""
+    }
+  ]
+}

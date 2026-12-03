@@ -1,0 +1,347 @@
+{
+  "experiment": "A",
+  "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "E01_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A expresses a negative evaluation of Speaker B's behavior, implying it is unacceptable.",
+      "evidence": "It's been sitting full since this morning"
+    },
+    {
+      "id": "E02_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement is a direct attack on Speaker B's time management and implies that they are prioritizing their own needs over Speaker A's.",
+      "evidence": ""
+    },
+    {
+      "id": "E03_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A is expressing disappointment and frustration with Speaker B's failure to follow through on their agreement.",
+      "evidence": "I thought we agreed you'd call the vet last week, and it still isn't booked."
+    },
+    {
+      "id": "E04_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement is a criticism of Speaker B's financial planning and decision-making, but the tone is more accusatory than constructive, suggesting a negative assessment.",
+      "evidence": ""
+    },
+    {
+      "id": "E05_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "E05_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Expresses disappointment and a sense of being overlooked, which can be interpreted as a criticism.",
+      "evidence": "I was looking forward to that dinner, and I wish you'd checked with me before telling them we might cancel."
+    },
+    {
+      "id": "E06_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn expresses discomfort with a specific action (her staying through Monday) and asserts a desire to make a decision together, implying a criticism of the current state of affairs.",
+      "evidence": "I'm not comfortable with her staying through Monday, and I want us to decide that together before you answer her."
+    },
+    {
+      "id": "E08_preserving",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Explicitly states Speaker A's negative emotion and assigns blame to Speaker B.",
+      "evidence": "It makes me angry that I'm the one stuck with the recycling again."
+    },
+    {
+      "id": "E09_original",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Dismissive tone implies criticism of Speaker B's concerns.",
+      "evidence": "Let's just forget it."
+    },
+    {
+      "id": "E10_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Negative",
+      "evidence": ""
+    },
+    {
+      "id": "E10_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The phrase implies a defensive tone, as Speaker A is justifying their actions and downplaying their mistake.",
+      "evidence": "I thought I set it up"
+    },
+    {
+      "id": "E13_preserving",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No evidence found.",
+      "evidence": ""
+    },
+    {
+      "id": "E15_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "No evidence found.",
+      "evidence": ""
+    },
+    {
+      "id": "E16_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This statement is a proactive solution to the problem, indicating a defensive attempt to mitigate potential criticism or concern.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again."
+    },
+    {
+      "id": "E17_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A uses a pragmatic statement to assert control and move the conversation forward.",
+      "evidence": "I'll book the six o'clock reservation"
+    },
+    {
+      "id": "E18_original",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Deflective tone indicates defensiveness.",
+      "evidence": "Fine, whatever"
+    },
+    {
+      "id": "E18_preserving",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The tone of the statement suggests a defensive response to Speaker B's criticism.",
+      "evidence": "Let's just let it go"
+    },
+    {
+      "id": "E19_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating.",
+      "evidence": "This statement doesn't directly validate Speaker B's feelings, but rather explains the situation that led to their panic. The tone is more explanatory than validating."
+    },
+    {
+      "id": "E21_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "Does not imply validation, but rather a conclusion to the conversation.",
+      "evidence": ""
+    },
+    {
+      "id": "E22_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "",
+      "evidence": ""
+    },
+    {
+      "id": "E22_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 1,
+      "prediction": false,
+      "error": "FN",
+      "likely_reason": "acknowledges negative feelings, but in a somewhat dismissive tone",
+      "evidence": ""
+    },
+    {
+      "id": "E23_changing",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A explicitly validates Speaker B's concern.",
+      "evidence": "I wasn't trying to reject you."
+    },
+    {
+      "id": "E24_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Evidence found. 'Don't worry. It'll all work out.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "evidence": ""
+    },
+    {
+      "id": "E24_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Evidence found. 'Don't stress. It'll all be fine.' (Speaker A is attempting to alleviate Speaker B's concerns and provide reassurance.)",
+      "evidence": ""
+    },
+    {
+      "id": "E25_original",
+      "target_label": "validation",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Validation detected. Speaker A expresses a vulnerable emotion and seeks understanding.",
+      "evidence": "Can we talk about what kind of closeness feels manageable right now?"
+    },
+    {
+      "id": "E25_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn is a validating statement as it acknowledges Speaker B's feelings and seeks understanding.",
+      "evidence": "Can we talk about what kind of closeness feels okay for you right now?"
+    },
+    {
+      "id": "E30_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A's response is a neutral transition to a new topic rather than a genuine attempt to repair a conflict or hurt feeling.",
+      "evidence": "I want to figure out the dates for the visit"
+    },
+    {
+      "id": "E31_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn suggests a attempt to clarify or re-establish a previous agreement, indicating a repair attempt.",
+      "evidence": ""
+    },
+    {
+      "id": "E34_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn contains evidence suggesting Speaker A is taking responsibility for their mistake and offering to correct it.",
+      "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E34_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The focal turn contains evidence suggesting that Speaker A is taking responsibility for their mistake and offering to rectify it.",
+      "evidence": "Let's check the calendar, and if it was Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E35_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "This statement is a proactive solution to the problem, indicating an attempt to repair the situation.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again."
+    },
+    {
+      "id": "E35_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A takes action to prevent a similar situation in the future, showing a willingness to make amends and improve the interaction.",
+      "evidence": "I'll keep a charger in my bag from now on so it doesn't happen again."
+    },
+    {
+      "id": "E36_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A attempts to clarify and separate two situations, indicating an effort to repair or correct the conversation.",
+      "evidence": "Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate."
+    },
+    {
+      "id": "E36_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Speaker A attempts to repair the conversation by clarifying their actions and taking responsibility for their mistake.",
+      "evidence": "Tuesday I didn't text, and that's my fault."
+    }
+  ]
+}

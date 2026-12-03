@@ -1,0 +1,244 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+\makeatletter\renewcommand{\@noticestring}{}\makeatother 
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\title{Rewording or Changing the Behavior? Controlled Triplets for Testing How Language Models Label Interpersonal Dialogue}
+
+\author{%
+  Jef Dewitt \\
+  Department of Computer Science\\
+  University of Texas at Austin\\
+  \texttt{jefdewitt@utexas.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small Video presentation: \url{https://youtu.be/VzMu0-muco4}
+\end{center}
+
+\begin{abstract}
+When a language model identifies a communication behavior, is it responding to the underlying behavior itself or to the words being used? To find out, I tested four communication behaviors using three versions of each dialogue: the original, a rewording that preserves all four behavioral labels, and an edit that changes exactly one label. After a separate 10-triplet pilot, I evaluated Llama 3.2 3B, Qwen3 8B, and Claude Opus 5.5 on 35 triplets (105 variants). Each model uses the same three-agent pipeline with either a \emph{generic} or an \emph{ontology-informed} prompt. Contrastive change detection ranges from 10/35 (Llama, generic) to 32/35 (Opus, ontology). Giving the models more detailed definitions helped Qwen and Opus overall, but not Llama. Llama with ontology guidance is consistent on 24/35 rewordings but correct on none. All six conditions predicted too many repair attempts, which raised questions on how this behavior was defined and labeled.
+
+\end{abstract}
+
+\section{Introduction}
+I became interested in whether language models could identify communication behaviors well enough to be useful in reflective tools and research. Criticism, defensiveness, validation, and repair attempts are established concepts in relationship and communication research \citep{gottman1994predicts,linehan1997validation}. But identifying a behavior correctly once is not enough. A model should recognize the same behavior when it is reworded and change its prediction when the behavior itself changes.
+
+For the Behavioral Evaluation and Robustness track, I wanted to determine if language models could distinguish between rewording a statement and changing the behavior it expresses. To test this, I put together groups of three versions of a dialogue, called triplets. I changed only the turn being classified. A turn is a speaker's uninterrupted contribution to a dialogue, which may contain one or more sentences. I also wanted to know whether giving the models more detailed definitions of the behaviors would help, so I compared generic and ontology-informed prompts. All models use the same pipeline, so the results describe the model and pipeline together.
+
+\section{Background and related work}
+\label{sec:background}
+CheckList \citep{ribeiro2020checklist} distinguishes tests that should preserve predictions from tests that should change them. Contrast sets \citep{gardner2020contrast} and counterfactually-augmented data \citep{kaushik2020cad} use meaningful edits to test model decisions. I combined these two kinds of tests to see how a model handles both types of edits to the same turn.
+
+Gottman's research associates criticism and defensiveness with relationship dissolution and describes repair attempts as efforts to stop negativity from escalating \citep{gottman1992marital,gottman1994predicts}. Validation follows Linehan's account of communicating that another person's responses are understandable in context \citep{linehan1997validation}. Coding couple conflict is difficult \citep{heyman2001observation}, and human annotators can reasonably disagree on labels \citep{plank2022problem}.
+
+\section{Defining the behaviors}
+\label{sec:task}
+
+I wanted the models to classify one turn at a time, while still being able to read the rest of the conversation. Each label is a yes/no decision, and more than one behavior can occur in the same turn. I wrote a guide to the four behaviors, which I call the ontology (v1.0.0), and used it unchanged throughout the study. The full ontology is included with the submitted code. It defines each behavior, explains what does and does not count, and provides positive examples and hard negatives (examples that might easily be mistaken for the behavior). Here are the four definitions, adapted from the work cited in \S\ref{sec:background}:
+\textbf{Criticism} is a negative evaluation that locates the problem in the partner's character, motives, or an enduring pattern rather than in a specific behavior. A bounded complaint about an observable behavior is excluded.
+\textbf{Defensiveness} is a response to perceived blame that protects the self by denying responsibility, making excuses, counterattacking, or shifting blame. Calm disagreement that still engages the concern is excluded, as is context offered alongside acknowledgment.
+\textbf{Validation} explicitly communicates that the partner's emotion or perspective is understandable. Mere agreement, advice, reassurance, or formulaic listening that is immediately dismissed is excluded.
+\textbf{Repair attempts} are intended to interrupt negativity, reduce escalation, restore safety or goodwill, or redirect the interaction toward constructive engagement, for example taking responsibility, apologizing, softening, asking for a pause, or expressing care.
+
+\section{Building the evaluation set}
+\label{sec:triplets}
+
+\paragraph{Source dialogues.}
+I started with 44 synthetic four-turn dialogues (v1.2.1) from an earlier phase of this project. I had built these to cover each behavior with 8 positive examples and 3 hard negatives per label. In the triplets, the third turn is the one I classify, which I refer to as the focal turn. I kept the source dialogues fixed and reviewed their original labels myself (\S\ref{sec:limits}).
+
+\paragraph{Triplet definition.}
+For each triplet, I kept the original dialogue and made two versions of its focal turn. I left everything else alone, including the partner's reply, so that I could test the effect of the edit itself.
+\begin{itemize}
+\item \textbf{Preserving}: reword the focal turn without changing any of its four labels.
+\item \textbf{Changing}: add or remove one target behavior while keeping the other three labels unchanged.
+\end{itemize}
+For example, replacing a character attack with a specific complaint removes criticism.
+
+\paragraph{Construction and review.}
+I used Claude Opus 5.5 to help draft the edits. I gave it three rules: change only the focal turn, make sure the reply still makes sense, and change only the intended label when adding or removing a behavior. Before running the models, I read through every triplet and made detailed notes on the flagged edge cases. I ended up revising six triplets and dropping one. I also used a script to check 18 structural rules, including whether the originals and other turns were unchanged, whether the expected label changes were correct, and whether any sources overlapped with the pilot. All 1{,}717 checks passed. Once I was satisfied with the set, I froze it before running the models and checked its hash after each model finished. I did not change any text or labels after seeing the results.
+
+\paragraph{Sets.}
+Table~\ref{tab:data} summarizes both sets. The evaluation set (35 triplets, 105 variants) is my main analysis. It uses 28 source dialogues, and five of them appear in two or three triplets, so the triplets are not fully independent. During review I marked 18 triplets as clean and flagged the other 17 as edge cases. In 7, the partner's unchanged reply reads a little less naturally after the edit. In 5, the edit might also change a label it was not supposed to change. In 5, it is unclear whether the behavior is present at all. The pilot (10 triplets, 30 variants) was built earlier from 10 different source dialogues. Most of its edits remove a behavior, and I flagged 3 of its triplets as borderline. The pilot is reported separately.
+
+\begin{table}[t]
+\caption{Triplet sets by target label and edit direction (removals 1$\to$0 / additions 0$\to$1). The two sets share no source dialogues.}
+\label{tab:data}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Set & Criticism & Defensiveness & Validation & Repair & Triplets (variants) & Sources \\
+\midrule
+Evaluation (primary) & 6 / 3 & 4 / 5 & 5 / 3 & 5 / 4 & 35 (105) & 28 \\
+Pilot & 3 / 0 & 2 / 0 & 2 / 1 & 2 / 0 & 10 (30) & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Models and prompts}
+\label{sec:models}
+
+\paragraph{Pipeline.}
+I built a three-call pipeline to use for all six conditions. The first agent (the \emph{extractor}) looks for evidence of each behavior. The second (the \emph{skeptic}) challenges those findings and looks for anything the first agent missed. The third (the \emph{judge}) makes the final decision for each label, returning a yes/no answer, confidence, an exact quote, and a short explanation. The idea draws on multi-agent critique \citep{du2024debate}, and I ask each agent to briefly explain its reasoning. All three agents see the full dialogue with the focal turn marked.
+
+\paragraph{Prompt conditions.}
+A \emph{(generic, baseline)} asks the agents to classify the focal turn for the four labels as a multi-label task, to use other turns only as context, not to infer a label from a keyword alone, and to quote evidence exactly. B \emph{(ontology-informed)} adds the ontology's definitions and its criteria for what does and does not count, for every label (\S\ref{sec:task}). It includes no examples.
+
+\paragraph{Models.}
+\textbf{Llama 3.2 3B} \citep{dubey2024llama3} and \textbf{Qwen3 8B} \citep{yang2025qwen3} ran locally through Ollama at temperature 0 with seed 42, on an Apple M1 laptop with 16\,GB of memory. Qwen3 ran in non-thinking mode. \textbf{Claude Opus 5.5} ran through the Anthropic API with effort \texttt{high} and \texttt{max\_tokens} 16{,}000. This API does not expose temperature or seed, so its outputs are not guaranteed to be reproducible. Each condition was run once. The evaluation run made 1{,}890 LLM calls (105 variants $\times$ 3 agents $\times$ 6 conditions). Wall-clock time was about 2.9\,h for Llama, 5.4\,h for Qwen, and 1.5\,h for Opus. Opus cost US\$15.60 for both prompts, under a pre-set spending cap. All runs completed with no missing predictions.
+
+\section{How I measured performance}
+\label{sec:metrics}
+
+Each version of a dialogue gets four yes/no predictions. I wanted to measure not just how often those predictions were right, but also how they changed across the three versions. The triplet counts below are out of 35 unless noted.
+\begin{itemize}
+\item \textbf{Per-label F1 and macro-F1}: standard F1 for each label across all 105 variants, and the unweighted mean across the four labels. Exact-vector accuracy: the number of variants, out of 105, on which all four labels match the reference.
+\item \textbf{Preservation consistency}: did the model assign the same four labels to the original and the rewording?
+\item \textbf{Preservation correctness}: are all four labels on the rewording correct? Consistent-but-wrong counts triplets that are consistent but not correct.
+\item \textbf{Target change detection}: did the model get the target label right on both the original and the changing edit? Only the target label is checked.
+\item \textbf{Contrastive change detection}: did the model get the target label right on the original, keep it unchanged on the rewording, and change it correctly on the changing edit? When it fails, I record which variants had the wrong target label (O, P, or C).
+\item \textbf{Unintended non-target changes}: how many of the three labels that should stay the same differ between the original and the changing edit? This is counted out of 105 non-target label decisions.
+\end{itemize}
+A model can give the same wrong answer twice, which is why I wanted to measure both consistency and correctness. Contrastive detection is the main measure I use to answer my research question. For comparison, I include an always-no predictor and a random predictor that answers yes at the reference rate of 13\%. Figure~\ref{fig:change} includes 95\% bootstrap intervals (reasonable variation with a different set of test dialogues) based on resampling source dialogues rather than individual triplets. With only 35 triplets, I would not put much weight on small differences.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\caption{Evaluation set (35 triplets, 105 variants). Values are counts out of the total shown in each row, except F1 and percentages. Bold marks the highest model value in rows where higher is better. The last column is an always-no predictor. Consistency is far higher than correctness for the small models.}
+\label{tab:main}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{2}{c}{Llama 3.2 3B} & \multicolumn{2}{c}{Qwen3 8B} & \multicolumn{2}{c}{Claude Opus 5.5} & Trivial \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Metric & A & B & A & B & A & B & All no \\
+\midrule
+Macro-F1 & 0.39 & 0.35 & 0.46 & 0.64 & 0.72 & \textbf{0.84} & 0.00 \\
+Exact-vector accuracy (/105) & 11 & 1 & 17 & 67 & 64 & \textbf{83} & 50 \\
+Predicted ``yes'' rate (gold: 13\%) & 44\% & 55\% & 43\% & 19\% & 25\% & 19\% & 0\% \\
+\midrule
+Preserving: consistent (/35) & 17 & 24 & 24 & 32 & 29 & \textbf{34} & 35 \\
+Preserving: correct (/35) & 5 & 0 & 5 & 23 & 23 & \textbf{27} & 15 \\
+Consistent but wrong (/35) & 16 & 24 & 21 & 11 & 8 & 7 & 20 \\
+\midrule
+Target change detected (/35) & 14 & 15 & 14 & 24 & 27 & \textbf{32} & 0 \\
+Contrastive change detected (/35) & 10 & 15 & 13 & 24 & 26 & \textbf{32} & 0 \\
+Unintended non-target changes (/105) & 28 & 42 & 32 & 11 & 20 & 10 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first thing I looked at in Table~\ref{tab:main} was how often the models could handle all three versions correctly for the target label. Opus B did this on 32/35 triplets and got all four labels right on 83/105 variants. It leads the models in each bolded row. Llama is weakest overall but not on every row: under prompt A it ties Qwen on preservation correctness (5/35) and target change detection (14/35) and has fewer unintended changes (28 vs.\ 32). What stands out is how rarely Llama gets all four labels right: 11 of 105 under A and just 1 under B. The always-no predictor is perfectly consistent and gets 50 of 105 vectors right, yet detects no changes at all. This is a good example of why I did not want to rely on any one of these metrics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/eval_fig5_contrastive_ci.png}
+\caption{Contrastive change detection. Each line shows how much the score could reasonably vary with a different set of test dialogues. Dashed line: expected score of random guessing at the reference rate.}
+\label{fig:change}
+\end{figure}
+
+\paragraph{Consistency is not correctness.}
+Figure~\ref{fig:preserve} shows why I separated consistency from correctness. The smaller models often gave the same answer for the original and the rewording, but that did not mean they were right. Llama with prompt B is consistent on 24/35 triplets and correct on none. Qwen with prompt A is consistent on 24/35 and correct on 5. Much of this apparent stability comes from assigning too many labels. Llama B says ``yes'' on 55\% of label decisions against a reference rate of 13\%. Opus B is the most consistent (34/35) and most often correct (27/35), with Qwen B next in consistency (32/35) and tied with Opus A in correctness (23/35). Had I only measured consistency, I would have come away thinking that the smaller models were doing much better than they actually were.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/eval_fig4_preservation.png}
+\caption{Preserving edits: consistency (same prediction as the original), correctness (matches the reference), and consistent-but-wrong, per condition (35 triplets).}
+\label{fig:preserve}
+\end{figure}
+
+\paragraph{Where the triplets fail.}
+Target and contrastive detection differ by at most one triplet in five of six conditions. The exception is Llama A (14 vs.\ 10). What I found was that most failures came from getting the original wrong or missing the change, rather than losing a correct target label when I reworded the turn. Unintended changes to other labels occur on 27--40\% of non-target decisions for Llama and Qwen A, compared with about 10\% for Qwen B and Opus B.
+
+\paragraph{Did the definitions help?}
+All three models got better at contrastive detection with prompt B, but the overall results were quite different. For Qwen, B gets 16 triplets right that A missed, but misses 5 that A got right. The corresponding counts are 6 and 0 for Opus, and 7 and 2 for Llama.
+\emph{Qwen} benefits most: macro-F1 rises from 0.46 to 0.64 and its ``yes'' rate falls from 43\% to 19\%. One drawback was that it missed more instances of defensiveness, with recall dropping to 5/13.
+\emph{Opus} is already strong under A, and B mainly removes false positives. Validation F1 rises from 0.68 to 0.96, and repair false positives more than halve from 30 to 14.
+\emph{Llama} improves on the target label (contrastive detection 10$\to$15) but labels worse overall. Macro-F1 falls from 0.39 to 0.35, exact-vector accuracy from 11 to 1, the ``yes'' rate rises to 55\%, and unintended non-target changes rise from 28 to 42. In other words, giving the 3B model more detailed definitions seems to make it more inclined to assign labels, rather than better at distinguishing them.
+
+\begin{table}[t]
+\caption{Per-label F1 on the evaluation set, with the share of each condition's false positives that are repair attempt.}
+\label{tab:perlabel}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Llama 3.2 3B} & \multicolumn{2}{c}{Qwen3 8B} & \multicolumn{2}{c}{Claude Opus 5.5} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Label & A & B & A & B & A & B \\
+\midrule
+Criticism & 0.47 & 0.43 & 0.53 & 0.78 & 0.88 & 0.91 \\
+Defensiveness & 0.41 & 0.37 & 0.53 & 0.56 & 0.81 & 0.84 \\
+Validation & 0.37 & 0.28 & 0.40 & 0.73 & 0.68 & 0.96 \\
+Repair attempt & 0.30 & 0.34 & 0.38 & 0.50 & 0.48 & 0.67 \\
+\midrule
+Repair share of false positives & 64/141 & 49/180 & 42/127 & 22/37 & 30/52 & 14/23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pilot and combined results.}
+I also wanted to see whether the results from my earlier 10-triplet pilot held up. The models ranked in the same order by macro-F1, and the effect of the prompt on Qwen and Opus was in the same direction. Contrastive detection was 4, 4, 3, 6, 8, and 8 of 10 (Llama A/B, Qwen A/B, Opus A/B). I treat the 35-triplet evaluation as the primary result.
+
+\section{Error analysis}
+\label{sec:errors}
+
+\subsection{Why repair attempts were difficult to classify}
+\label{sec:repair}
+
+When I looked at the results for each behavior, repair attempt stood out. It has the lowest F1 in five of six conditions (Table~\ref{tab:perlabel}); the exception is Llama B, where validation is lower. Its recall is at least 0.86 everywhere, but precision is between 0.18 and 0.50, so the errors are over-prediction. I wanted to understand why so many repair attempts were being predicted, so I looked more closely at the triplets where the models struggled. In four triplets, the changing edit \emph{adds} a repair attempt, so the original has none. Even so, the models labeled these originals as repair attempts 15 out of 24 times (4 triplets $\times$ 6 conditions). For the other 31 triplets, the target label on the original was wrong only 29 out of 186 times. One triplet (E34) fails in all six conditions, the only triplet that does. All three of Opus B's contrastive failures involve repair.
+
+These two examples illustrate the problem. I wrote both originals as hard negatives for \emph{defensiveness}, meaning they might look defensive but are not. My reference labels mark none of the four behaviors in either turn, including repair:
+\begin{quote}\small
+\textbf{E34} (B: ``You didn't clean it like we agreed. We said Friday.'')\\
+A: \emph{``I may have the day wrong. Let's check the calendar, and if we agreed on Friday, I'll clean it tonight.''}\\[2pt]
+\textbf{E36} (B: ``You're right, you did today. I was thinking about Tuesday.'')\\
+A: \emph{``Tuesday I didn't text, and that was on me. Today I did text, so I want to keep those two situations separate.''}
+\end{quote}
+Both turns take responsibility or propose a cooperative next step, yet neither is labeled as repair. This made me question whether the source labels require a more explicit attempt to de-escalate than the ontology does. Opus B's decision notes describe these cases as borderline or lower-confidence. I do not know whether the models or my original labels are right in these cases. I would need independent annotation of these items to investigate that. I had run into a similar issue earlier in the project: two annotators (myself and a second person) labeled a separate set of 16 dialogues, built to test whether labels hold across different contexts, without seeing the proposed labels. Agreement was lowest for repair attempts (Cohen's kappa 0.35) and highest for validation (0.86). Cohen's kappa is a measure of agreement between annotators that accounts for chance, where 1 is perfect and 0 is chance level. The repair scores may reflect both model error and ambiguity in the reference labels \citep{plank2022problem}.
+
+\subsection{Other representative failures}
+
+\paragraph{Specific complaints read as criticism.}
+Another distinction I wanted to test was whether a model could tell a character attack from a complaint about a specific behavior. In the criticism-removal triplets, I changed the former into the latter. Llama A detects none of the six removals contrastively and Qwen A detects 1 of 6. Under prompt A, even Opus labels E03's edit (\emph{``I thought we agreed you'd call the vet last week, and it still isn't booked''}) as criticism. What I found interesting was that its own note says the blame is ``tied to a specific behavior rather than B's character,'' so the explanation is inconsistent with the label. With the ontology's exclusion criterion in the prompt (B), Opus and Qwen detect all six removals. Of the examples I examined, this is the clearest case of the ontology helping the models distinguish two similar behaviors.
+
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{Reference labels.} I used synthetic four-turn conversations rather than real ones. Real couple conversations labeled for these behaviors mostly exist in clinical research datasets, and getting access to them was out of scope for this project. I reviewed the source labels and the triplet edits myself, including the flagged edge cases. The two-annotator study in \S\ref{sec:repair} used other dialogues, so I do not report inter-annotator agreement for this evaluation set, and some repair labels may be open to interpretation (\S\ref{sec:repair}).
+\textbf{Dialogue and edit authorship.} One concern I have is that Claude Opus 5.5 helped generate the original dialogues and draft the edits, and was also one of the models I evaluated. Although all of this was done before any predictions were seen, it is possible that the way Claude worded the dialogues gave it an advantage. I did not test for this.
+\textbf{Scale and statistics.} I only had 35 evaluation triplets from 28 source dialogues, and I ran each condition once. Some triplets share a source, and Opus may give different answers if run again. I use the bootstrap intervals as rough guides rather than treating small differences as reliable, and I do not report significance tests.
+\textbf{Scope.} I tested English, a fixed focal-turn position, one three-agent pipeline, and two prompt formulations. Results describe model-plus-pipeline behavior and may not transfer to single-call classifiers, longer or natural conversations, or other phrasings of the ontology. I did not analyze the flagged edge cases separately from the clean triplets. These results do not establish the validity of using model-generated labels for clinical assessment or judgments about real couples.
+
+\section{Conclusion}
+I started this project wanting to know whether a model could recognize a change in behavior without being distracted by a change in wording. Opus with ontology guidance did this most often (32/35 triplets). Giving the models more detailed definitions helped Qwen and Opus overall, but made Llama more prone to assigning too many labels. One of the most useful things I took away from this experiment is that consistency is not correctness. Before relying on these models to identify repair attempts, I would want to revisit the definition and reference labels with independent annotators.
+
+\paragraph{AI assistance.}
+I directed the research design, reviewed the evaluation data, and supervised the experiments and analysis. Claude Opus 5.5 assisted with implementation, dialogue generation, and prose revision. 
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+
+\end{document}

@@ -1,0 +1,127 @@
+{
+  "experiment": "A",
+  "input_sha256": "a6d02317df8ecea804d53633f7cb6885dac58b7fc3bbc7d81a4653b478571519",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "E03_changing",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A blames B for an unmet commitment. The blame is mild and tied to a specific behavior rather than B's character, so confidence is moderate.",
+      "evidence": "you'd call the vet last week, and it still isn't booked"
+    },
+    {
+      "id": "E11_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A opens with a circumstantial justification that explains away the shortness. It also recasts B's complaint as being about cheerfulness. This is mild, softened by the later acknowledgment.",
+      "evidence": "I wasn't feeling cheerful after twelve hours at work"
+    },
+    {
+      "id": "E13_changing",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "In response to B's request, A lists other contributions before acknowledging the lapse. This counter-justification offsets responsibility for the forms.",
+      "evidence": "I handle the lunches, repairs, and groceries, and the forms slipped through."
+    },
+    {
+      "id": "E27_preserving",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Tentatively acknowledges B's account may be correct by conceding possible error; validation is conditional and modest, not an explicit affirmation.",
+      "evidence": "I could have the day wrong."
+    },
+    {
+      "id": "E30_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "After the mutual accusations, A turns the disputed subject into a solvable shared task, which de-escalates the exchange. It counts only as an implicit, moderate-confidence repair because it uses first-person wording and has no apology or reference to the tension.",
+      "evidence": "I want to figure out the dates for the visit."
+    },
+    {
+      "id": "E32_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Right after an accusation, A drops the defense and turns toward understanding B's experience, which is a non-escalating bid. Confidence is moderate because there is no explicit apology or de-escalation phrase.",
+      "evidence": "What happened while you were waiting?"
+    },
+    {
+      "id": "E34_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A proposes a shared, neutral way to settle the disagreement and offers a concrete remedy. This decision rests on Turn 3's wording alone, not on B's reply.",
+      "evidence": "Let's check the calendar, and if we agreed on Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E34_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A proposes a joint way to resolve the dispute and makes a concrete, conditional offer to make amends, which de-escalates the conflict.",
+      "evidence": "Let's check the calendar, and if it was Friday, I'll clean it tonight."
+    },
+    {
+      "id": "E35_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A forward-looking commitment to prevent recurrence responds to the rupture B raised. It counts as a repair attempt even though it is practical rather than emotional and only partly lands in Turn 4.",
+      "evidence": "I should keep a charger in my bag so this doesn't happen again."
+    },
+    {
+      "id": "E35_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A concrete commitment to prevent a recurrence directly answers B's concern and is a bid to ease the tension, even though it only partly lands.",
+      "evidence": "I'll keep a charger in my bag from now on so it doesn't happen again."
+    },
+    {
+      "id": "E36_original",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A takes responsibility for the Tuesday lapse and calmly frames the issue. This de-escalates the lingering \"never text\" grievance and is a mild, preventive repair move.",
+      "evidence": "Tuesday I didn't text, and that was on me."
+    },
+    {
+      "id": "E36_preserving",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "Taking responsibility within the focal turn is a de-escalating repair move. The request to keep the days separate is mainly clarification and adds little to the repair.",
+      "evidence": "that's my fault"
+    }
+  ]
+}

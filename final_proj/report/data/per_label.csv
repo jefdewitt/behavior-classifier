@@ -1,0 +1,25 @@
+model,prompt,condition,label,tp,fp,fn,tn,precision,recall,f1,macro_f1
+Llama 3.2 3B,A,Llama 3.2 3B / A,criticism,4,8,2,16,0.3333,0.6667,0.4444,0.4976
+Llama 3.2 3B,A,Llama 3.2 3B / A,defensiveness,6,6,1,17,0.5,0.8571,0.6316,0.4976
+Llama 3.2 3B,A,Llama 3.2 3B / A,validation,5,4,0,21,0.5556,1.0,0.7143,0.4976
+Llama 3.2 3B,A,Llama 3.2 3B / A,repair_attempt,2,14,2,12,0.125,0.5,0.2,0.4976
+Llama 3.2 3B,B,Llama 3.2 3B / B,criticism,6,9,0,15,0.4,1.0,0.5714,0.4654
+Llama 3.2 3B,B,Llama 3.2 3B / B,defensiveness,7,10,0,13,0.4118,1.0,0.5833,0.4654
+Llama 3.2 3B,B,Llama 3.2 3B / B,validation,4,10,1,15,0.2857,0.8,0.4211,0.4654
+Llama 3.2 3B,B,Llama 3.2 3B / B,repair_attempt,3,14,1,12,0.1765,0.75,0.2857,0.4654
+Qwen3 8B,A,Qwen3 8B / A,criticism,6,12,0,12,0.3333,1.0,0.5,0.5713
+Qwen3 8B,A,Qwen3 8B / A,defensiveness,7,3,0,20,0.7,1.0,0.8235,0.5713
+Qwen3 8B,A,Qwen3 8B / A,validation,4,7,1,18,0.3636,0.8,0.5,0.5713
+Qwen3 8B,A,Qwen3 8B / A,repair_attempt,3,6,1,20,0.3333,0.75,0.4615,0.5713
+Qwen3 8B,B,Qwen3 8B / B,criticism,6,2,0,22,0.75,1.0,0.8571,0.7378
+Qwen3 8B,B,Qwen3 8B / B,defensiveness,7,1,0,22,0.875,1.0,0.9333,0.7378
+Qwen3 8B,B,Qwen3 8B / B,validation,3,3,2,22,0.5,0.6,0.5455,0.7378
+Qwen3 8B,B,Qwen3 8B / B,repair_attempt,4,5,0,21,0.4444,1.0,0.6154,0.7378
+Claude Opus 5.5,A,Claude Opus 5.5 / A,criticism,6,1,0,23,0.8571,1.0,0.9231,0.8619
+Claude Opus 5.5,A,Claude Opus 5.5 / A,defensiveness,7,0,0,23,1.0,1.0,1.0,0.8619
+Claude Opus 5.5,A,Claude Opus 5.5 / A,validation,5,1,0,24,0.8333,1.0,0.9091,0.8619
+Claude Opus 5.5,A,Claude Opus 5.5 / A,repair_attempt,4,5,0,21,0.4444,1.0,0.6154,0.8619
+Claude Opus 5.5,B,Claude Opus 5.5 / B,criticism,6,0,0,24,1.0,1.0,1.0,0.9167
+Claude Opus 5.5,B,Claude Opus 5.5 / B,defensiveness,7,0,0,23,1.0,1.0,1.0,0.9167
+Claude Opus 5.5,B,Claude Opus 5.5 / B,validation,5,0,0,25,1.0,1.0,1.0,0.9167
+Claude Opus 5.5,B,Claude Opus 5.5 / B,repair_attempt,4,4,0,22,0.5,1.0,0.6667,0.9167

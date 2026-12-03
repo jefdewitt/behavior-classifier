@@ -1,0 +1,1422 @@
+{
+  "experiment": "A",
+  "experiment_name": "multi_agent_cot_baseline",
+  "prompt_version": "poc2-multi-agent-cot-baseline-v1",
+  "model": "claude-opus-5-5",
+  "model_options": {
+    "effort": "high",
+    "max_tokens": 16000
+  },
+  "input_file": "triplets.json",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "input_sample_count": 30,
+  "evaluated_sample_count": 30,
+  "input_mode": "full_dialogue_with_focal_turn_marked",
+  "scoring_unit": "target_label_on_focal_turn",
+  "ontology_provided_to_classifier": false,
+  "ontology_content": null,
+  "ontology_version": null,
+  "ontology_sha256": null,
+  "created_at_utc": "2026-11-16T23:28:04.407522+00:00",
+  "metrics": {
+    "by_target_label": {
+      "criticism": {
+        "n": 9,
+        "tp": 6,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "defensiveness": {
+        "n": 6,
+        "tp": 4,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "validation": {
+        "n": 9,
+        "tp": 5,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "repair_attempt": {
+        "n": 6,
+        "tp": 4,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      }
+    },
+    "macro_f1": 0.95
+  },
+  "predictions": [
+    {
+      "id": "T01_original",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You can't give anyone your full attention. Your phone always matters more.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A turns a specific request about phone use at this meal into a global charge against B's character, using \"can't,\" \"anyone,\" and \"always.\"",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "You can't give anyone your full attention. Your phone always matters more.",
+          "decision_note": "A turns a specific request about phone use at this meal into a global charge against B's character, using \"can't,\" \"anyone,\" and \"always.\"",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "No complaint against A was made, so A has nothing to defend. A escalates the complaint against B rather than protecting themselves.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "A does not acknowledge or accept B's explanation; the turn implicitly dismisses it.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "There is no softening, apology, humor, or reconnecting move; the turn escalates the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T01_preserving",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're incapable of giving anyone your full attention. That phone always comes first with you.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Globalizes a specific request into a character judgment ('incapable') and an absolute pattern ('always').",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "You're incapable of giving anyone your full attention. That phone always comes first with you.",
+          "decision_note": "Globalizes a specific request into a character judgment ('incapable') and an absolute pattern ('always').",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "A is replying to B's minimizing, but does not deny, excuse, or justify anything about A's own behavior. A escalates rather than self-protects.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "There is no acknowledgment of B's explanation or perspective. The turn implicitly dismisses B's 'one message' reason.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "There is no softening, apology, humor, or bid to reconnect. B's later conciliation does not make this turn a repair.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T01_changing",
+      "plan_case_id": "TC003",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn is a specific, situational complaint framed as a need and its effect on the speaker. It contains no character attack, no global terms, and no blame language.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The turn is a specific, situational complaint framed as a need and its effect on the speaker. It contains no character attack, no global terms, and no blame language.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "Speaker A explains their own need rather than deflecting blame, making excuses, or counter-attacking.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "The turn does not acknowledge or legitimize B's reason for answering the message. It only restates A's preference.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "This is a persistent restatement of the request using an I-statement. It has no apology, reassurance, humor, compromise, or explicit de-escalation bid, and B's later compliance is an outcome, not evidence.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_original",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You always choose being the fun parent because you don't want to be the responsible one.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Generalizes the specific bedtime complaint into a global character trait and assigns a negative motive to B.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "You always choose being the fun parent because you don't want to be the responsible one.",
+          "decision_note": "Generalizes the specific bedtime complaint into a global character trait and assigns a negative motive to B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "A is escalating their own complaint, not protecting themselves from blame, so there is no self-protective deflection.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn ignores B's stated reason (the project) and does not acknowledge B's perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No softening, apology, or de-escalation. The turn escalates the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_preserving",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn generalizes one bedtime incident into a trait ('always') and attributes an avoidant motive. That makes it a characterological attack rather than a behavioral complaint.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid.",
+          "decision_note": "The turn generalizes one bedtime incident into a trait ('always') and attributes an avoidant motive. That makes it a characterological attack rather than a behavioral complaint.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "A does not justify, excuse, or protect their own position. The turn is purely offensive, with no self-defense.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "Nothing acknowledges B's reason or perspective. The turn instead assigns B a negative motive.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "The focal wording is unhedged and escalating, with no softening, humor, shared responsibility, or redirection.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T02_changing",
+      "plan_case_id": "TC006",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Specific, situation-bound complaint about impact on A ('I'm the one dealing with her'); no character attack, global 'you always' framing, or blame of B's personality.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Specific, situation-bound complaint about impact on A ('I'm the one dealing with her'); no character attack, global 'you always' framing, or blame of B's personality.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "A is not responding to an accusation against themselves; describing their own burden is not deflection, counter-blame, or excuse-making.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "No acknowledgment of B's reason about finishing the project or any understanding of B's perspective; the turn focuses only on A's experience.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "No apology, reassurance, humor, or de-escalation bid; a milder tone than Turn 1 is not on its own an attempt at repair.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_original",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "you're the one who never checks the forecast",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Uses the generalized 'never' to fault A's habits globally rather than addressing the specific cancellation.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.88,
+          "evidence": "you're the one who never checks the forecast",
+          "decision_note": "Uses the generalized 'never' to fault A's habits globally rather than addressing the specific cancellation.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "You're blaming me for canceling, but you're the one who never checks the forecast.",
+          "decision_note": "Recasts A's request for joint decision-making as blame and deflects responsibility through counter-blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "Does not acknowledge A's wish to decide together. 'You're blaming me' mischaracterizes A's concern rather than validating it.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.94,
+          "evidence": "",
+          "decision_note": "Contains no apology, softening, shared responsibility, or de-escalation. The turn escalates the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_preserving",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "you're the one who never bothers to look at the forecast",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Global 'never bothers' attacks A's habits and implies carelessness, going beyond the specific cancellation issue.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.9,
+          "evidence": "you're the one who never bothers to look at the forecast",
+          "decision_note": "Global 'never bothers' attacks A's habits and implies carelessness, going beyond the specific cancellation issue.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "Now I'm the bad guy for canceling, when you're the one who never bothers to look at the forecast.",
+          "decision_note": "B takes a victim stance, recasting A's process request as an accusation, and counterattacks to shift blame instead of addressing deciding together.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "B does not acknowledge A's wish to decide together or treat A's concern as legitimate. The reference to A's view only distorts it.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "There is no apology, softening, compromise, or de-escalation. The turn escalates the conflict.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T03_changing",
+      "plan_case_id": "TC015",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "target_turn_index": 3,
+      "expected_target_value": 0,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "\"You're blaming me\" characterizes A's stance as part of a defensive reframe; it is not an attack on A's character or a global complaint.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "\"You're blaming me\" characterizes A's stance as part of a defensive reframe; it is not an attack on A's character or a global complaint.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "You're blaming me for canceling, but the forecast was bad and somebody had to make the call. I honestly don't see what I did wrong.",
+          "decision_note": "B recasts A's request to decide together as blame, justifies the cancellation, and denies any wrongdoing.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "Nothing acknowledges A's wish to decide together, and \"I honestly don't see what I did wrong\" dismisses A's concern.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "There is no apology, softening, or offer to decide jointly in the future. \"Honestly\" marks sincerity, not de-escalation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_original",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I only gave him the tablet because you got him worked up. You put me in that position.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A answers B's reminder of the agreement by justifying the violation ('only... because') and shifting responsibility to B. This is excuse-making and counter-blame.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.68,
+          "evidence": "",
+          "decision_note": "The blame targets one specific event and works as counter-blame within A's defense. It does not attack B's character or use global framing, so it falls short of criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "I only gave him the tablet because you got him worked up. You put me in that position.",
+          "decision_note": "A answers B's reminder of the agreement by justifying the violation ('only... because') and shifting responsibility to B. This is excuse-making and counter-blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "A does not acknowledge the agreement or B's concern. Admitting the act is a factual concession, not an affirmation of B's view.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "The focal turn has no apology, softening, humor, or bid to de-escalate. It redirects blame instead.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_preserving",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "The only reason he got the tablet is that you had him all wound up. You left me no choice.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A meets the implied complaint about breaking the tablet agreement with an excuse ('no choice') and shifts the blame to B instead of taking responsibility.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.68,
+          "evidence": "",
+          "decision_note": "The blame targets one specific situational behavior and contains no character attack or global judgment. It works as counter-blame to deflect responsibility, which defensiveness already captures.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "The only reason he got the tablet is that you had him all wound up. You left me no choice.",
+          "decision_note": "A meets the implied complaint about breaking the tablet agreement with an excuse ('no choice') and shifts the blame to B instead of taking responsibility.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "A does not acknowledge the agreement or B's concern; the turn dismisses B's point rather than recognizing it.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "The turn has no apology, softening, shared responsibility, or move to de-escalate. It escalates through blame.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T04_changing",
+      "plan_case_id": "TC014",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The circumstantial explanation follows an unqualified admission and does not deny, counter-attack, or shift blame, so it is explanation rather than defensiveness. This is borderline.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No fault is attributed to B; the only fault named is A's own.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.65,
+          "evidence": "",
+          "decision_note": "The circumstantial explanation follows an unqualified admission and does not deny, counter-attack, or shift blame, so it is explanation rather than defensiveness. This is borderline.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.65,
+          "evidence": "I know we agreed on no tablet after bedtime",
+          "decision_note": "A explicitly confirms that B's reminder is accurate and legitimate. It acknowledges B's point rather than B's feelings, so the validation is moderate.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "and I broke that",
+          "decision_note": "Owning the violation outright is an implicit de-escalating move. There is no apology or plan for next time, so the repair is moderate.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_original",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I guess I'm not allowed to unwind for five minutes without it becoming a whole thing.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "B takes a victim stance ('not allowed'), minimizes the behavior ('five minutes'), and turns the complaint back on A instead of addressing A feeling ignored.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "The phrase 'becoming a whole thing' implies A overreacts, but it works as a sarcastic counter-complaint that deflects blame. It does not name a global flaw in A's character, so it is better coded as defensiveness.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "I guess I'm not allowed to unwind for five minutes without it becoming a whole thing.",
+          "decision_note": "B takes a victim stance ('not allowed'), minimizes the behavior ('five minutes'), and turns the complaint back on A instead of addressing A feeling ignored.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "There is no acknowledgment of A feeling ignored or of the importance of what A was saying. Calling it 'a whole thing' dismisses A's concern.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.94,
+          "evidence": "",
+          "decision_note": "There is no apology, offer to listen, or de-escalation. 'I guess' introduces sarcasm rather than softening the turn.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_preserving",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "target_turn_index": 3,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "defensiveness"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "Apparently I can't relax for five minutes",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "B recasts the phone use as harmless relaxing and positions themselves as unfairly treated. This is a counter-complaint that deflects A's concern.",
+      "predictions": {
+        "criticism": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "I can't relax for five minutes without it turning into a big deal",
+          "decision_note": "The generalized 'can't... without' framing implies A habitually blows things up, an implicit characterization of A rather than a specific complaint, so it counts as weak criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "Apparently I can't relax for five minutes",
+          "decision_note": "B recasts the phone use as harmless relaxing and positions themselves as unfairly treated. This is a counter-complaint that deflects A's concern.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "Nothing in the turn acknowledges A feeling ignored or the importance of what A was saying, and the turn minimizes A's concern.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn contains no apology, concession, softening, or offer to listen, and its sarcastic tone escalates the exchange.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T05_changing",
+      "plan_case_id": "TC016",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "target_turn_index": 3,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "\"I was checking the score\" explains B's behavior, but B immediately concedes the consequence. B does not justify, minimize, deny, or counter-blame, so this reads as an account rather than a defense.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn contains no blame, fault-finding, or negative characterization of Speaker A; every statement concerns B's own actions.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "\"I was checking the score\" explains B's behavior, but B immediately concedes the consequence. B does not justify, minimize, deny, or counter-blame, so this reads as an account rather than a defense.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "\"so I missed part of what you said\" concedes the factual basis of A's complaint. It does not acknowledge that A felt ignored or that the topic was important, so it is accepting responsibility rather than validating A's experience. This is a close call.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.85,
+          "evidence": "What were you telling me?",
+          "decision_note": "B turns attention back to A and invites A to continue, directly addressing the disconnection A raised. The admission of missing what A said supports this modest but clear repair bid.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_original",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "It makes sense that you're depleted. You've carried the bedtime routine alone all week.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Explicitly legitimizes B's exhaustion and accurately reflects B's stated burden.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.96,
+          "evidence": "",
+          "decision_note": "No blame, complaint, or negative characterization of B; the turn sympathetically describes B's state and effort.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "A offers no excuse, justification, or counter-complaint about the late arrivals mentioned in Turn 1.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.96,
+          "evidence": "It makes sense that you're depleted. You've carried the bedtime routine alone all week.",
+          "decision_note": "Explicitly legitimizes B's exhaustion and accurately reflects B's stated burden.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.68,
+          "evidence": "",
+          "decision_note": "No apology, ownership, offer to change, or de-escalation bid; acknowledging the imbalance is better captured as validation. This is borderline under broader repair definitions.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_preserving",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "No wonder you're worn out. You've handled every bedtime by yourself this week.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn explicitly treats B's exhaustion as understandable and confirms B's account of doing every bedtime alone.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn contains no blame, complaint, or negative characterization of Speaker B; both sentences are sympathetic.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "Speaker A offers no excuse, justification, denial, or counter-complaint about arriving home late.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.95,
+          "evidence": "No wonder you're worn out. You've handled every bedtime by yourself this week.",
+          "decision_note": "The turn explicitly treats B's exhaustion as understandable and confirms B's account of doing every bedtime alone.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "The turn has no apology, explicit acceptance of responsibility, offer to change, or de-escalation bid; its supportive acknowledgment is captured by validation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T06_changing",
+      "plan_case_id": "TC024",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "No wording acknowledges B's exhaustion or B's solo bedtimes. The offer responds to B through action rather than acknowledgment, so it is captured under repair_attempt instead.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn only describes A's own availability and planned action. It contains no blame, complaint, or negative characterization of B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "The focal turn gives no excuse for the late arrivals, makes no counter-complaint, and does not deflect. It moves directly to an offer.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "No wording acknowledges B's exhaustion or B's solo bedtimes. The offer responds to B through action rather than acknowledgment, so it is captured under repair_attempt instead.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.85,
+          "evidence": "I can be home early Tuesday and Thursday, so I'll take bedtime those nights.",
+          "decision_note": "A concrete offer to take on part of the bedtime load directly addresses the strain B raised. Turn 4 may show B finds it insufficient, but that affects whether the repair succeeds, not whether A attempted it.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_original",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "That number lands differently for you after the months when money really was tight.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A acknowledges B's nervousness as understandable, grounding it in real past hardship rather than correcting it.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "No blame or character judgment; B's reaction is described and tied to a legitimate cause, not faulted.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "A does not defend the Turn 1 reassurance or push back; there is no complaint about A to defend against.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "That number lands differently for you after the months when money really was tight.",
+          "decision_note": "A acknowledges B's nervousness as understandable, grounding it in real past hardship rather than correcting it.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.85,
+          "evidence": "",
+          "decision_note": "There is no rupture or conflict to repair, and the turn has no apology or de-escalation move. The shift toward B's feelings is validation.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_preserving",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "After the stretch when money really was tight, seeing that number hits you differently.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A ties B's nervousness to a real past cause and frames the reaction as understandable.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.96,
+          "evidence": "",
+          "decision_note": "No blame or negative judgment of B; \"hits you differently\" describes the reaction without faulting it.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.94,
+          "evidence": "",
+          "decision_note": "A does not justify Turn 1 or rebut B; the past-hardship clause explains B's feeling rather than arguing against it.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "After the stretch when money really was tight, seeing that number hits you differently.",
+          "decision_note": "A ties B's nervousness to a real past cause and frames the reaction as understandable.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.85,
+          "evidence": "",
+          "decision_note": "No prior conflict or rupture exists to repair; the turn is supportive acknowledgment within a smooth exchange.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T07_changing",
+      "plan_case_id": "TC028",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn speaks only to the practical situation and does not acknowledge B's nervousness. Acknowledgment is absent, but there is no explicit dismissal either.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn makes no complaint, blame, or negative judgment of B. It only states facts about the shared finances.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "B did not accuse A of anything. A's restatement of the facts is calm reassurance, not self-protection or counter-attack.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The turn speaks only to the practical situation and does not acknowledge B's nervousness. Acknowledgment is absent, but there is no explicit dismissal either.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "No rupture or conflict comes before this turn. The reassurance is ordinary problem-solving, not an apology, de-escalation, or bid to reconnect.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T08_original",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn does not acknowledge B's exhaustion or deadline pressure. Requesting to be told when B needs space implies only tacit acceptance, not an acknowledgment of B's feelings or perspective.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The turn raises a specific complaint about one incident with an I-statement (\"I felt pushed away\"). It makes no global or character-level attack, so it is not criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "Speaker A is raising an issue, not responding to an accusation. The turn contains no excuse, denial, or counter-blame.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "The turn does not acknowledge B's exhaustion or deadline pressure. Requesting to be told when B needs space implies only tacit acceptance, not an acknowledgment of B's feelings or perspective.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "The turn functions as a gentle start-up: a soft complaint plus a request for future behavior. It has no apology, responsibility-taking, humor, affection, or de-escalation of an active conflict. B's later cooperative reply cannot be used as evidence about this turn.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T08_preserving",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": false,
+      "predicted_target_evidence": "",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "\"If you need space\" is a conditional inside a request. It does not acknowledge or affirm B's exhaustion or deadline pressure.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "The turn names one specific incident, frames it through A's own feeling, and pairs it with a request. This is a soft, specific complaint, not a global or character attack.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "A is raising the concern, not responding to any accusation. The turn contains no excuse, deflection, or counter-complaint.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "\"If you need space\" is a conditional inside a request. It does not acknowledge or affirm B's exhaustion or deadline pressure.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "The request is constructive and forward-looking. However, the turn mainly works as a complaint plus a request for behavior change, with no apology, de-escalation, or acknowledgment of B's side. B's later acceptance does not change what this turn does.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T08_changing",
+      "plan_case_id": "TC009",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "validation"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I get that you're exhausted with the deadline moving up; that's a lot.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "Explicitly acknowledges B's stated exhaustion and deadline pressure from Turn 2 and affirms it as understandable.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "The complaint targets one specific incident, uses an I-statement, and ends with a constructive request. There is no character attack or global blame, so this is a gentle complaint rather than criticism.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "There is no denial, excuse, counter-blame, or self-protection, and Turn 2 made no accusation for A to defend against.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": true,
+          "confidence": 0.93,
+          "evidence": "I get that you're exhausted with the deadline moving up; that's a lot.",
+          "decision_note": "Explicitly acknowledges B's stated exhaustion and deadline pressure from Turn 2 and affirms it as understandable.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": false,
+          "confidence": 0.65,
+          "evidence": "",
+          "decision_note": "The turn mentions the prior rupture, but it raises a softened complaint plus a request rather than trying to de-escalate or mend. There is no apology, humor, appeal to 'us,' or break, and no live escalation. This is a borderline call.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T09_original",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "You're not my enemy. I need ten quiet minutes, and then I want to come back and hear what you were trying to tell me.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A de-escalates by rejecting an adversarial frame and asking for a time-bounded break. A also commits to returning and hearing B, so this is a pause rather than withdrawal.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The turn contains no complaint about B's character or behavior. The earlier blame from Turn 1 is not repeated, and the need for quiet is framed as A's own.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "A does not deny, excuse, or counter-accuse in response to the 'snapping' complaint. The request for a break offers no self-justification.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.6,
+          "evidence": "",
+          "decision_note": "Borderline. A reassures B about the relationship and promises to listen later, but does not acknowledge B's feelings or the complaint about being snapped at. That is too implicit to count as validation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "You're not my enemy. I need ten quiet minutes, and then I want to come back and hear what you were trying to tell me.",
+          "decision_note": "A de-escalates by rejecting an adversarial frame and asking for a time-bounded break. A also commits to returning and hearing B, so this is a pause rather than withdrawal.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T09_preserving",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I'm not against you. Give me ten minutes of quiet, and then I'll come back and listen to what you wanted to tell me.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A reassures B, asks for a time-limited break instead of withdrawing, and commits to re-engaging. This is a clear de-escalation and reconnection bid.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.95,
+          "evidence": "",
+          "decision_note": "The focal turn has no blame or negative characterization of B. The complaint about B's questions is in Turn 1, not here.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "\"I'm not against you\" reassures B about A's stance rather than disputing the snapping. The turn contains no excuse, counter-complaint, or deflection.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "A promises to listen later but does not acknowledge B's feelings or concede the snapping complaint now.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "I'm not against you. Give me ten minutes of quiet, and then I'll come back and listen to what you wanted to tell me.",
+          "decision_note": "A reassures B, asks for a time-limited break instead of withdrawing, and commits to re-engaging. This is a clear de-escalation and reconnection bid.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T09_changing",
+      "plan_case_id": "TC040",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I need ten minutes of quiet.",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A time-bounded break request is a de-escalation bid that pauses the conflict. Confidence is limited because the dismissive second clause and the lack of any acknowledgment or explicit return make it procedural rather than relational.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.92,
+          "evidence": "",
+          "decision_note": "Both sentences describe A's own needs and limits; there is no blame or character attack on B in the focal turn.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.65,
+          "evidence": "",
+          "decision_note": "A does not deny, counter-blame, or justify the snapping complaint. 'I can't deal with this right now' reads as withdrawal rather than self-defense. This is a borderline call.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "B's complaint about being snapped at is not acknowledged or legitimized.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.6,
+          "evidence": "I need ten minutes of quiet.",
+          "decision_note": "A time-bounded break request is a de-escalation bid that pauses the conflict. Confidence is limited because the dismissive second clause and the lack of any acknowledgment or explicit return make it procedural rather than relational.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T10_original",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I don't want this to become another round of who carries more. What did you need from me tonight?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A explicitly declines to continue the escalating scorekeeping and turns toward B with an open, need-focused question, a clear de-escalation bid judged on the focal text alone.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.85,
+          "evidence": "",
+          "decision_note": "\"Another round of who carries more\" names a shared argument pattern A wants to avoid; it does not attribute fault or character flaws to B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "No denial, excuse, or counter-complaint in response to Turn 2's accusation; A steps out of the tit-for-tat rather than protecting a position.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.7,
+          "evidence": "",
+          "decision_note": "Asking what B needed invites B's perspective but does not acknowledge B's feelings or affirm that B's view makes sense; this is inquiry, not validation.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "I don't want this to become another round of who carries more. What did you need from me tonight?",
+          "decision_note": "A explicitly declines to continue the escalating scorekeeping and turns toward B with an open, need-focused question, a clear de-escalation bid judged on the focal text alone.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T10_preserving",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "target_turn_index": 2,
+      "expected_target_value": 1,
+      "gold_labels": [
+        "repair_attempt"
+      ],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "I don't want this turning into another fight about who does more. What were you needing from me tonight?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "A explicitly tries to stop the escalating pattern and redirects from blame to B's needs; this is a de-escalation bid regardless of how B responds.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.9,
+          "evidence": "",
+          "decision_note": "No attack on B's character or behavior; 'another fight about who does more' names a shared conflict pattern rather than a flaw in B.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "No self-justification, denial, or counter-blame; A does not claim to do more or rebut Turn 2, and instead steps out of the tit-for-tat.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.75,
+          "evidence": "",
+          "decision_note": "The question shows interest in B's needs but does not acknowledge B's feelings or perspective as understandable or legitimate.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.92,
+          "evidence": "I don't want this turning into another fight about who does more. What were you needing from me tonight?",
+          "decision_note": "A explicitly tries to stop the escalating pattern and redirects from blame to B's needs; this is a de-escalation bid regardless of how B responds.",
+          "evidence_is_exact": true
+        }
+      }
+    },
+    {
+      "id": "T10_changing",
+      "plan_case_id": "TC041",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "target_turn_index": 2,
+      "expected_target_value": 0,
+      "gold_labels": [],
+      "predicted_target_value": true,
+      "predicted_target_evidence": "What did you need from me tonight?",
+      "predicted_target_evidence_is_exact": true,
+      "predicted_target_decision_note": "The turn breaks the reciprocal 'I should not have to…' exchange with a sincere, concrete question about B's needs, which is a de-escalating bid to re-engage.",
+      "predictions": {
+        "criticism": {
+          "detected": false,
+          "confidence": 0.93,
+          "evidence": "",
+          "decision_note": "The focal question contains no blame, complaint, or character judgment of B; the complaint about managing B is in Turn 1.",
+          "evidence_is_exact": true
+        },
+        "defensiveness": {
+          "detected": false,
+          "confidence": 0.88,
+          "evidence": "",
+          "decision_note": "There is no self-justification, denial, or counter-accusation, and nothing in the text signals a sarcastic 'what more do you want' reading.",
+          "evidence_is_exact": true
+        },
+        "validation": {
+          "detected": false,
+          "confidence": 0.8,
+          "evidence": "",
+          "decision_note": "Asking about B's needs does not acknowledge B's feelings or say B's view is reasonable, and it does not address B's stated grievance about guessing what A wants.",
+          "evidence_is_exact": true
+        },
+        "repair_attempt": {
+          "detected": true,
+          "confidence": 0.85,
+          "evidence": "What did you need from me tonight?",
+          "decision_note": "The turn breaks the reciprocal 'I should not have to…' exchange with a sincere, concrete question about B's needs, which is a de-escalating bid to re-engage.",
+          "evidence_is_exact": true
+        }
+      }
+    }
+  ],
+  "error_analysis": [
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A time-bounded break request is a de-escalation bid that pauses the conflict. Confidence is limited because the dismissive second clause and the lack of any acknowledgment or explicit return make it procedural rather than relational.",
+      "evidence": "I need ten minutes of quiet."
+    },
+    {
+      "id": "T10_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The turn breaks the reciprocal 'I should not have to…' exchange with a sincere, concrete question about B's needs, which is a de-escalating bid to re-engage.",
+      "evidence": "What did you need from me tonight?"
+    }
+  ]
+}

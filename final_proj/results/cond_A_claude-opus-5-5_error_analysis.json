@@ -1,0 +1,27 @@
+{
+  "experiment": "A",
+  "input_sha256": "5ae65f27bdbd5a3c977ae8fb4b3e7aa4d5ab85e57e8a3b657e7b1178d4f25782",
+  "likely_reason_note": "Model-generated decision note; review errors manually.",
+  "errors": [
+    {
+      "id": "T09_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "A time-bounded break request is a de-escalation bid that pauses the conflict. Confidence is limited because the dismissive second clause and the lack of any acknowledgment or explicit return make it procedural rather than relational.",
+      "evidence": "I need ten minutes of quiet."
+    },
+    {
+      "id": "T10_changing",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "gold": 0,
+      "prediction": true,
+      "error": "FP",
+      "likely_reason": "The turn breaks the reciprocal 'I should not have to…' exchange with a sincere, concrete question about B's needs, which is a de-escalating bid to re-engage.",
+      "evidence": "What did you need from me tonight?"
+    }
+  ]
+}

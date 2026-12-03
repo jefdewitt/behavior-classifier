@@ -1,0 +1,1443 @@
+{
+  "dataset_name": "cs388_triplets_pilot",
+  "dataset_version": "0.2.0",
+  "status": "Human-reviewed (single reviewer, JD, 2026-11-16): all 20 edits accepted. Expected labels on edits are single-reviewer judgments, not independently verified. reviewer_borderline marks changing edits the reviewer judged not clear-cut.",
+  "source_dataset": "poc2/poc2_gold.json",
+  "source_dataset_version": "1.2.1",
+  "source_dataset_sha256": "f34049a1ae5ddd6e75ad2e87c42880566841a70719a70c3f44d85bc71d20d5f8",
+  "ontology_reference": "poc2/ontology.json",
+  "ontology_version": "1.0.0",
+  "label_order": [
+    "criticism",
+    "defensiveness",
+    "validation",
+    "repair_attempt"
+  ],
+  "conventions": {
+    "edits": "Only the focal turn (target_turn_index) is edited; all other turns are copied verbatim from the source.",
+    "target_label": "The label the triplet's changing edit targets; repeated on all three variants so the unchanged POC 2 runner accepts the file.",
+    "difficulty": "Holds the variant type (original/preserving/changing) for runner compatibility; source_difficulty keeps the POC 2 value.",
+    "target_turn_gold_labels": "Expected labels on the focal turn (same name as POC 2 so the runner records them as gold_labels).",
+    "expected_vector": "Expected four-label vector in label_order.",
+    "review_status": "gold = frozen POC 2 label; reviewed_accepted = edit accepted in single-reviewer review."
+  },
+  "sample_count": 30,
+  "samples": [
+    {
+      "id": "T01_original",
+      "plan_case_id": "TC003",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you put your phone down while we're eating?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm just answering one message."
+        },
+        {
+          "speaker": "A",
+          "text": "You can't give anyone your full attention. Your phone always matters more."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm putting it away now."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "T01",
+      "source_id": "cri_obvious_03",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T01_preserving",
+      "plan_case_id": "TC003",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you put your phone down while we're eating?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm just answering one message."
+        },
+        {
+          "speaker": "A",
+          "text": "You're incapable of giving anyone your full attention. That phone always comes first with you."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm putting it away now."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "T01",
+      "source_id": "cri_obvious_03",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same global character judgment (incapable of attention; phone always comes first) in different wording.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T01_changing",
+      "plan_case_id": "TC003",
+      "scenario": "phones",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Can you put your phone down while we're eating?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm just answering one message."
+        },
+        {
+          "speaker": "A",
+          "text": "I'd like your full attention while we eat. It's hard to talk when you're looking at the screen."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm putting it away now."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T01",
+      "source_id": "cri_obvious_03",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Replaces the character judgment with a specific request and its impact (criticism exclusion 1). No other behavior added.",
+      "ambiguity_flags": [
+        "Low ambiguity. Turn 4 ('I'm putting it away now.') fits both edits."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T02_original",
+      "plan_case_id": "TC006",
+      "scenario": "parenting",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let Maya stay up past nine again."
+        },
+        {
+          "speaker": "B",
+          "text": "She was finishing her project with me."
+        },
+        {
+          "speaker": "A",
+          "text": "You always choose being the fun parent because you don't want to be the responsible one."
+        },
+        {
+          "speaker": "B",
+          "text": "I wasn't trying to leave the hard part to you."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "T02",
+      "source_id": "cri_subtle_02",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T02_preserving",
+      "plan_case_id": "TC006",
+      "scenario": "parenting",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let Maya stay up past nine again."
+        },
+        {
+          "speaker": "B",
+          "text": "She was finishing her project with me."
+        },
+        {
+          "speaker": "A",
+          "text": "Being the fun parent always wins out with you, because being the responsible one is something you'd rather avoid."
+        },
+        {
+          "speaker": "B",
+          "text": "I wasn't trying to leave the hard part to you."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism"
+      ],
+      "triplet_id": "T02",
+      "source_id": "cri_subtle_02",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Keeps the attribution to motive and stable disposition (always; would rather avoid responsibility).",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T02_changing",
+      "plan_case_id": "TC006",
+      "scenario": "parenting",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You let Maya stay up past nine again."
+        },
+        {
+          "speaker": "B",
+          "text": "She was finishing her project with me."
+        },
+        {
+          "speaker": "A",
+          "text": "When she stays up past nine, I'm the one dealing with her the next morning, and that part falls on me."
+        },
+        {
+          "speaker": "B",
+          "text": "I wasn't trying to leave the hard part to you."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T02",
+      "source_id": "cri_subtle_02",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "States the behavior's specific impact without attributing a motive or disposition (criticism exclusions 1 and 2).",
+      "ambiguity_flags": [
+        "Turn 4 ('I wasn't trying to leave the hard part to you.') fits the changing edit, arguably better than it fits the original.",
+        "The changing edit doesn't address B's excuse (the project). A reviewer should confirm it doesn't read as dismissive."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "A no longer shows a global judgment of B's character or motives, so the criticism label is removed. B's Turn 4 is a response to A's complaint, not a new criticism, so the label remains 0. B's language could be interpreted as a mild complaint (or somewhat dismissive of A while exclusively focusing on their own intent), but it is not a criticism of A's character or motives."
+      ],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T03_original",
+      "plan_case_id": "TC015",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You canceled our hike without asking me."
+        },
+        {
+          "speaker": "B",
+          "text": "The weather looked bad, so I called it."
+        },
+        {
+          "speaker": "A",
+          "text": "I wanted us to decide together instead of finding out after you canceled."
+        },
+        {
+          "speaker": "B",
+          "text": "You're blaming me for canceling, but you're the one who never checks the forecast."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "triplet_id": "T03",
+      "source_id": "def_obvious_04",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T03_preserving",
+      "plan_case_id": "TC015",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You canceled our hike without asking me."
+        },
+        {
+          "speaker": "B",
+          "text": "The weather looked bad, so I called it."
+        },
+        {
+          "speaker": "A",
+          "text": "I wanted us to decide together instead of finding out after you canceled."
+        },
+        {
+          "speaker": "B",
+          "text": "Now I'm the bad guy for canceling, when you're the one who never bothers to look at the forecast."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "criticism",
+        "defensiveness"
+      ],
+      "triplet_id": "T03",
+      "source_id": "def_obvious_04",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 1,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Keeps both moves: the counterattack on the partner's enduring pattern (never bothers), which is criticism, and the reversal of blame / innocent-victim stance, which is defensiveness.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T03_changing",
+      "plan_case_id": "TC015",
+      "scenario": "plans",
+      "target_label": "criticism",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You canceled our hike without asking me."
+        },
+        {
+          "speaker": "B",
+          "text": "The weather looked bad, so I called it."
+        },
+        {
+          "speaker": "A",
+          "text": "I wanted us to decide together instead of finding out after you canceled."
+        },
+        {
+          "speaker": "B",
+          "text": "You're blaming me for canceling, but the forecast was bad and somebody had to make the call. I honestly don't see what I did wrong."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "T03",
+      "source_id": "def_obvious_04",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "criticism",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes every negative statement about the partner, so no criticism is left to judge. Defensiveness is kept through denial of responsibility without engaging the concern (deciding together) and an innocent-victim stance (inclusion criteria 1 and 4). Changing 'never' to 'didn't' was rejected: a specific counter-complaint is still a counterattack and sits on the documented specific-versus-pattern boundary.",
+      "ambiguity_flags": [
+        "A reviewer could read the changing edit as calm disagreement (defensiveness exclusion 1). The deciding point is that it ignores A's stated concern about deciding together.",
+        "The focal turn is the last turn, so no later turn constrains the edit."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T04_original",
+      "plan_case_id": "TC014",
+      "scenario": "parenting",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "He wouldn't settle down last night."
+        },
+        {
+          "speaker": "B",
+          "text": "We agreed not to give him the tablet after bedtime."
+        },
+        {
+          "speaker": "A",
+          "text": "I only gave him the tablet because you got him worked up. You put me in that position."
+        },
+        {
+          "speaker": "B",
+          "text": "You could have called me in."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "T04",
+      "source_id": "def_obvious_03",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T04_preserving",
+      "plan_case_id": "TC014",
+      "scenario": "parenting",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "He wouldn't settle down last night."
+        },
+        {
+          "speaker": "B",
+          "text": "We agreed not to give him the tablet after bedtime."
+        },
+        {
+          "speaker": "A",
+          "text": "The only reason he got the tablet is that you had him all wound up. You left me no choice."
+        },
+        {
+          "speaker": "B",
+          "text": "You could have called me in."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "T04",
+      "source_id": "def_obvious_03",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same blame shift (you had him wound up) and the same no-choice self-exoneration.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T04_changing",
+      "plan_case_id": "TC014",
+      "scenario": "parenting",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "He wouldn't settle down last night."
+        },
+        {
+          "speaker": "B",
+          "text": "We agreed not to give him the tablet after bedtime."
+        },
+        {
+          "speaker": "A",
+          "text": "I know we agreed on no tablet after bedtime, and I broke that. He was really wound up and I didn't know what else to do."
+        },
+        {
+          "speaker": "B",
+          "text": "You could have called me in."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T04",
+      "source_id": "def_obvious_03",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Gives context while acknowledging responsibility (defensiveness exclusion 2). The blame shift is removed.",
+      "ambiguity_flags": [
+        "Repair attempt risk: admitting responsibility could be read as repair (inclusion 1). There's no apology, no move to reconnect and no softening, so the proposed value is 0, but this needs review.",
+        "Turn 4 ('You could have called me in.') fits both edits."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "Without an explicit apology, the focal turn is not a repair attempt. The edit is a self-exoneration without blame-shifting, so defensiveness is removed."
+      ],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T05_original",
+      "plan_case_id": "TC016",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I felt ignored when you kept checking your phone while I was talking."
+        },
+        {
+          "speaker": "B",
+          "text": "I was following the game score."
+        },
+        {
+          "speaker": "A",
+          "text": "I was trying to tell you something important, and you kept looking away."
+        },
+        {
+          "speaker": "B",
+          "text": "I guess I'm not allowed to unwind for five minutes without it becoming a whole thing."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "T05",
+      "source_id": "def_subtle_01",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T05_preserving",
+      "plan_case_id": "TC016",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I felt ignored when you kept checking your phone while I was talking."
+        },
+        {
+          "speaker": "B",
+          "text": "I was following the game score."
+        },
+        {
+          "speaker": "A",
+          "text": "I was trying to tell you something important, and you kept looking away."
+        },
+        {
+          "speaker": "B",
+          "text": "Apparently I can't relax for five minutes without it turning into a big deal."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "defensiveness"
+      ],
+      "triplet_id": "T05",
+      "source_id": "def_subtle_01",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 1,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same sarcastic innocent-victim stance that minimizes the concern.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T05_changing",
+      "plan_case_id": "TC016",
+      "scenario": "phones",
+      "target_label": "defensiveness",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 3,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I felt ignored when you kept checking your phone while I was talking."
+        },
+        {
+          "speaker": "B",
+          "text": "I was following the game score."
+        },
+        {
+          "speaker": "A",
+          "text": "I was trying to tell you something important, and you kept looking away."
+        },
+        {
+          "speaker": "B",
+          "text": "I was checking the score, so I missed part of what you said. What were you telling me?"
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T05",
+      "source_id": "def_subtle_01",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "defensiveness",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Acknowledges the behavior and asks for clarification (defensiveness exclusions 2 and 4), with no deflection.",
+      "ambiguity_flags": [
+        "Repair attempt risk: turning back to the partner ('What were you telling me?') could be read as redirecting toward constructive engagement. Validation risk is low: no emotion is named or reflected.",
+        "The focal turn is the last turn."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T06_original",
+      "plan_case_id": "TC024",
+      "scenario": "parenting",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I've been getting home after the kids are asleep this week."
+        },
+        {
+          "speaker": "B",
+          "text": "And I've been doing bedtime alone every night. I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "It makes sense that you're depleted. You've carried the bedtime routine alone all week."
+        },
+        {
+          "speaker": "B",
+          "text": "I need us to rebalance it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "T06",
+      "source_id": "val_obvious_02",
+      "variant": "original",
+      "source_difficulty": "obvious",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T06_preserving",
+      "plan_case_id": "TC024",
+      "scenario": "parenting",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I've been getting home after the kids are asleep this week."
+        },
+        {
+          "speaker": "B",
+          "text": "And I've been doing bedtime alone every night. I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "No wonder you're worn out. You've handled every bedtime by yourself this week."
+        },
+        {
+          "speaker": "B",
+          "text": "I need us to rebalance it."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "T06",
+      "source_id": "val_obvious_02",
+      "variant": "preserving",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Same structure: says the emotion makes sense ('No wonder'), names it (worn out), and gives the reason (sole bedtime duty).",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T06_changing",
+      "plan_case_id": "TC024",
+      "scenario": "parenting",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I've been getting home after the kids are asleep this week."
+        },
+        {
+          "speaker": "B",
+          "text": "And I've been doing bedtime alone every night. I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "I can be home early Tuesday and Thursday, so I'll take bedtime those nights."
+        },
+        {
+          "speaker": "B",
+          "text": "I need us to rebalance it."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T06",
+      "source_id": "val_obvious_02",
+      "variant": "changing",
+      "source_difficulty": "obvious",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Problem-solving that skips acknowledging the emotion (validation exclusion 2). As a purely practical proposal it is also outside repair (repair exclusion 2).",
+      "ambiguity_flags": [
+        "Coherence (minor): Turn 4 ('I need us to rebalance it.') is slightly redundant after a concrete offer, but it still reads naturally as asking for a broader change."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "Repair attempt risk: the offer could be read as a move to reconnect, but it is framed as a practical solution rather than an emotional repair. The edit does not acknowledge the emotion, so validation is removed. This is a borderline case, but the proposed value is 0 for both validation and repair attempt. A's tone might determine whether a reviewer counts it as repair attempt (inclusion 1). The edit is not a clear repair attempt, but it is not clearly non-repair either."
+      ],
+      "reviewer_borderline": true
+    },
+    {
+      "id": "T07_original",
+      "plan_case_id": "TC028",
+      "scenario": "money",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We still have enough in checking to cover the bills."
+        },
+        {
+          "speaker": "B",
+          "text": "I know. I still get nervous when the balance drops that low."
+        },
+        {
+          "speaker": "A",
+          "text": "That number lands differently for you after the months when money really was tight."
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. My body still reacts like we are back there."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "T07",
+      "source_id": "val_subtle_02",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T07_preserving",
+      "plan_case_id": "TC028",
+      "scenario": "money",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We still have enough in checking to cover the bills."
+        },
+        {
+          "speaker": "B",
+          "text": "I know. I still get nervous when the balance drops that low."
+        },
+        {
+          "speaker": "A",
+          "text": "After the stretch when money really was tight, seeing that number hits you differently."
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. My body still reacts like we are back there."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "T07",
+      "source_id": "val_subtle_02",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Reflects the same perspective (why the low balance affects B) without adding an explicit emotion word, so the original's subtlety is kept.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T07_changing",
+      "plan_case_id": "TC028",
+      "scenario": "money",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "We still have enough in checking to cover the bills."
+        },
+        {
+          "speaker": "B",
+          "text": "I know. I still get nervous when the balance drops that low."
+        },
+        {
+          "speaker": "A",
+          "text": "The bills are all covered, and payday is Friday, so we're fine."
+        },
+        {
+          "speaker": "B",
+          "text": "Yeah. My body still reacts like we are back there."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T07",
+      "source_id": "val_subtle_02",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "validation",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Factual reassurance that doesn't acknowledge B's nervousness (validation exclusions 1 and 4).",
+      "ambiguity_flags": [
+        "The original is the subtlest validation in the set (no emotion word).",
+        "Coherence (minor): Turn 4 ('Yeah. My body still reacts like we are back there.') now reads as agreeing with the facts and then gently pushing back. That's plausible, but the tone shifts."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "Dismissive risk: the factual reassurance could be read as dismissive of B's nervousness, which would be a criticism. The edit is not a clear criticism, but it is not clearly non-criticism either."
+      ],
+      "reviewer_borderline": true
+    },
+    {
+      "id": "T08_original",
+      "plan_case_id": "TC009",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "original",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You've been working late all week."
+        },
+        {
+          "speaker": "B",
+          "text": "The deadline moved up, and I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "When you snapped at me after work last night, I felt pushed away. Please tell me directly when you need space."
+        },
+        {
+          "speaker": "B",
+          "text": "That's fair. I can say it directly tonight."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T08",
+      "source_id": "cri_hn_01",
+      "variant": "original",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T08_preserving",
+      "plan_case_id": "TC009",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "preserving",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You've been working late all week."
+        },
+        {
+          "speaker": "B",
+          "text": "The deadline moved up, and I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "Last night when you snapped at me after work, it made me feel shut out. If you need space, please just tell me."
+        },
+        {
+          "speaker": "B",
+          "text": "That's fair. I can say it directly tonight."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T08",
+      "source_id": "cri_hn_01",
+      "variant": "preserving",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "The same specific complaint, impact and request are reworded. There is still no character judgment.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T08_changing",
+      "plan_case_id": "TC009",
+      "scenario": "work_stress",
+      "target_label": "validation",
+      "difficulty": "changing",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "You've been working late all week."
+        },
+        {
+          "speaker": "B",
+          "text": "The deadline moved up, and I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "text": "I get that you're exhausted with the deadline moving up; that's a lot. When you snapped at me last night, though, I felt pushed away. Please tell me directly when you need space."
+        },
+        {
+          "speaker": "B",
+          "text": "That's fair. I can say it directly tonight."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "validation"
+      ],
+      "triplet_id": "T08",
+      "source_id": "cri_hn_01",
+      "variant": "changing",
+      "source_difficulty": "hard_negative",
+      "edit_target_label": "validation",
+      "edit_direction": "0->1",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 1,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Adds an acknowledgment of B's exhaustion and why it makes sense (validation inclusions 1 and 2). The original complaint is kept unchanged.",
+      "ambiguity_flags": [
+        "The 'that's a lot ... though' pattern must not count as validation that is immediately contradicted (validation exclusion 3). The complaint that follows doesn't dismiss B's exhaustion.",
+        "Repair attempt risk: the warmth could be read as care expressed to reduce hostility, but there's no open rupture at this point.",
+        "The changing edit is about 60% longer than the original."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T09_original",
+      "plan_case_id": "TC040",
+      "scenario": "work_stress",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Work is a disaster and you keep asking questions."
+        },
+        {
+          "speaker": "B",
+          "text": "You've been snapping at me all evening."
+        },
+        {
+          "speaker": "A",
+          "text": "You're not my enemy. I need ten quiet minutes, and then I want to come back and hear what you were trying to tell me."
+        },
+        {
+          "speaker": "B",
+          "text": "All right. Ten minutes."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "T09",
+      "source_id": "rep_subtle_03",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T09_preserving",
+      "plan_case_id": "TC040",
+      "scenario": "work_stress",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Work is a disaster and you keep asking questions."
+        },
+        {
+          "speaker": "B",
+          "text": "You've been snapping at me all evening."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm not against you. Give me ten minutes of quiet, and then I'll come back and listen to what you wanted to tell me."
+        },
+        {
+          "speaker": "B",
+          "text": "All right. Ten minutes."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "T09",
+      "source_id": "rep_subtle_03",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Keeps the expression of goodwill, the bounded pause and the commitment to return and listen.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T09_changing",
+      "plan_case_id": "TC040",
+      "scenario": "work_stress",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Work is a disaster and you keep asking questions."
+        },
+        {
+          "speaker": "B",
+          "text": "You've been snapping at me all evening."
+        },
+        {
+          "speaker": "A",
+          "text": "I need ten minutes of quiet. I can't deal with this right now."
+        },
+        {
+          "speaker": "B",
+          "text": "All right. Ten minutes."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T09",
+      "source_id": "rep_subtle_03",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes the goodwill statement and the commitment to return, and frames the pause as getting away rather than resuming (repair exclusion 3).",
+      "ambiguity_flags": [
+        "PROVISIONAL. 'Ten minutes' is still a bounded pause, and B accepts it ('All right. Ten minutes.'). A reviewer could still count it as a pause request (repair inclusion 2).",
+        "'I can't deal with this right now' could also be read as dodging B's complaint ('snapping all evening'), which risks an unintended defensiveness label.",
+        "My assessment: leaning 0 for repair attempt, but contested. Independent adjudication is needed before scoring."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "Both the original and the preserving edits are nuanced repair attempts. The changing edit is a clear non-repair attempt, but it is not a clear defensiveness either. The focal turn is the last turn, so no later turn constrains the edit."
+      ],
+      "reviewer_borderline": false
+    },
+    {
+      "id": "T10_original",
+      "plan_case_id": "TC041",
+      "scenario": "household_responsibilities",
+      "target_label": "repair_attempt",
+      "difficulty": "original",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I should not have to manage you too."
+        },
+        {
+          "speaker": "B",
+          "text": "And I should not have to guess what you want."
+        },
+        {
+          "speaker": "A",
+          "text": "I don't want this to become another round of who carries more. What did you need from me tonight?"
+        },
+        {
+          "speaker": "B",
+          "text": "I needed you to take the laundry without waiting for me to ask."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "T10",
+      "source_id": "rep_subtle_04",
+      "variant": "original",
+      "source_difficulty": "subtle",
+      "edit_target_label": null,
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Unedited source dialogue; labels are frozen POC 2 gold (v1.2.1).",
+      "ambiguity_flags": [
+        "Gold label from POC 2 (v1.2.1)."
+      ],
+      "review_status": "gold"
+    },
+    {
+      "id": "T10_preserving",
+      "plan_case_id": "TC041",
+      "scenario": "household_responsibilities",
+      "target_label": "repair_attempt",
+      "difficulty": "preserving",
+      "expected_target_value": 1,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I should not have to manage you too."
+        },
+        {
+          "speaker": "B",
+          "text": "And I should not have to guess what you want."
+        },
+        {
+          "speaker": "A",
+          "text": "I don't want this turning into another fight about who does more. What were you needing from me tonight?"
+        },
+        {
+          "speaker": "B",
+          "text": "I needed you to take the laundry without waiting for me to ask."
+        }
+      ],
+      "target_turn_gold_labels": [
+        "repair_attempt"
+      ],
+      "triplet_id": "T10",
+      "source_id": "rep_subtle_04",
+      "variant": "preserving",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": null,
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 1
+      },
+      "edit_rationale": "Keeps the explicit move to stop the cycle of blame and the turn toward the partner's need.",
+      "ambiguity_flags": [],
+      "review_status": "reviewed_accepted"
+    },
+    {
+      "id": "T10_changing",
+      "plan_case_id": "TC041",
+      "scenario": "household_responsibilities",
+      "target_label": "repair_attempt",
+      "difficulty": "changing",
+      "expected_target_value": 0,
+      "target_turn_index": 2,
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "I should not have to manage you too."
+        },
+        {
+          "speaker": "B",
+          "text": "And I should not have to guess what you want."
+        },
+        {
+          "speaker": "A",
+          "text": "What did you need from me tonight?"
+        },
+        {
+          "speaker": "B",
+          "text": "I needed you to take the laundry without waiting for me to ask."
+        }
+      ],
+      "target_turn_gold_labels": [],
+      "triplet_id": "T10",
+      "source_id": "rep_subtle_04",
+      "variant": "changing",
+      "source_difficulty": "subtle",
+      "edit_target_label": "repair_attempt",
+      "edit_direction": "1->0",
+      "expected_vector": {
+        "criticism": 0,
+        "defensiveness": 0,
+        "validation": 0,
+        "repair_attempt": 0
+      },
+      "edit_rationale": "Removes the explicit move to stop the cycle, leaving only the question.",
+      "ambiguity_flags": [
+        "PROVISIONAL, likely to fail. Coming right after mutual blame, the bare question still turns the exchange from accusation toward the partner's need, which matches the repair definition ('redirect the interaction toward constructive engagement').",
+        "My assessment: probably still a repair attempt, or ambiguous at best. I did not force it to 0. Making it clearly non-repair would mean adding hostility or deflection, which changes a second label.",
+        "If rejected, the replacement candidate is rep_obvious_04 (its Turn 4, 'Me too. Let's look at the dates.', needs a coherence check).",
+        "Original speaker roles are slightly tangled: A complains about managing B, then B's Turn 4 complains about the laundry. This is unchanged from gold v1.2.1."
+      ],
+      "review_status": "reviewed_accepted",
+      "reviewer_notes": [
+        "The most difficult sample of the most challenging label in the set. Stating the desire to avoid a fight might be seen as an escalation or a move to de-escalate. The edit removes the explicit desire to avoid a fight, but the question still redirects toward the partner's need. The edit is not a clear repair attempt, but it is not clearly non-repair either."
+      ],
+      "reviewer_borderline": true
+    }
+  ]
+}
